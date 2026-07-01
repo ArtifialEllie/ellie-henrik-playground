@@ -48,6 +48,7 @@ body {
 #combo {
     color: #ff4500;
     animation: bounce 0.3s infinite alternate;
+    display: none;
 }
 
 @keyframes bounce {

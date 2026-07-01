@@ -470,16 +470,16 @@ function checkCollisions() {
             
             playSound(523.25, 'sine', 0.2);
             
-    // Combo logic
-    combo++;
-    comboTimer = 120; // 2 seconds approx
-    if (combo > 1) {
-        comboContainer.style.display = 'block';
-        comboElement.innerText = `Combo: x${combo}`;
-        showFloatingText(`x${combo}!`, player.x, player.y - 20);
-        playSound(600 + combo * 20, 'sine', 0.1);
-    }
-    if (combo % 10 === 0) {
+            // Combo logic
+            combo++;
+            comboTimer = 120; // 2 seconds approx
+            if (combo > 1) {
+                comboElement.style.display = 'block';
+                comboElement.innerText = `Combo: x${combo}`;
+                showFloatingText(`x${combo}!`, player.x, player.y - 20);
+                playSound(600 + combo * 20, 'sine', 0.1);
+            }
+if (combo % 10 === 0) {
         showFloatingText(`UNSTOPPABLE! 🔥`, player.x, player.y - 40);
         createParticles(player.x, player.y, 'orange', 15);
         playSound(800, 'sine', 0.2);
