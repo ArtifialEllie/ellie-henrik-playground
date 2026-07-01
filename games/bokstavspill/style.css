@@ -309,15 +309,29 @@ h1 {
     box-shadow: 0 0 0 #ffeb3b;
 }
 
-.home-btn {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
+.powerup-btn {
+    background: #fff;
+    border: 3px solid #ff69b4;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: bold;
     cursor: pointer;
-    transition: transform 0.1s;
+    color: #ff69b4;
+    transition: all 0.2s;
+    box-shadow: 0 5px 0 #ff69b4;
 }
-.home-btn:active {
-    transform: scale(1.2);
+
+.powerup-btn:disabled {
+    filter: grayscale(1);
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: 0 5px 0 #ccc;
+}
+
+.powerup-btn:not(:disabled):active {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 #ff69b4;
 }
 
 .collection-overlay {

@@ -533,11 +533,10 @@ function checkCollisions() {
                 playSound(300, 'sine', 0.2);
                 enemy.reset();
             } else {
-                gameOver();
-                triggerShake(5);
+                    gameOver();
+                    triggerShake(5);
+                }
             }
-            if (frenzyTimer <= 0 && playerStatus.shield <= 0 && playerStatus.invisibility <= 0 && dist < player.radius + enemy.radius) triggerShake(5);
-        }
     });
 
     // Check pearl collection
@@ -584,6 +583,7 @@ function checkCollisions() {
                 playSound(650, 'sine', 0.2);
             }
             createParticles(pu.x, pu.y, 'yellow', 10);
+            powerups.splice(i, 1);
         }
     }
 }

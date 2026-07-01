@@ -354,8 +354,8 @@ function checkMatch() {
         if (card1.dataset.emoji === '🌈') {
             // Rainbow Match! Pop all currently unmatched cards briefly
             playSound(1000, 'sine', 0.4);
-            createParticles(card1.getBoundingClientRect().left, card1.getBoundingClientRect().top, 'gold', 30);
-            showFloatingText("RAINBOW MAGIC! 🌈✨", canvasWidth/2, canvasHeight/2);
+            createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 'gold');
+            showFloatingText("RAINBOW MAGIC! 🌈✨", window.innerWidth / 2, window.innerHeight / 2);
             
             // Instead of popping, let's just give a huge combo boost and a peek!
             combo += 5;
@@ -508,14 +508,22 @@ function updateStats() {
 
 function createSparkles(card) {
     const rect = card.getBoundingClientRect();
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 12; i++) {
         const sparkle = document.createElement('div');
-        sparkle.className = 'sparkle';
-        sparkle.textContent = '✨';
-        sparkle.style.left = (rect.left + Math.random() * rect.width) + 'px';
-        sparkle.style.top = (rect.top + Math.random() * rect.height) + 'px';
+        sparkle.className = 'magic-dust';
+        sparkle.textContent = ['✨', '🌟', '💖', '🌸'][Math.floor(Math.random() * 4)];
+        
+        const dx = (Math.random() - 0.5) * 100;
+        const dy = (Math.random() - 0.5) * 100;
+        
+        sparkle.style.setProperty('--dx', `${dx}px`);
+        sparkle.style.setProperty('--dy', `${dy}px`);
+        
+        sparkle.style.left = (rect.left + rect.width/2) + 'px';
+        sparkle.style.top = (rect.top + rect.height/2) + 'px';
+        
         document.body.appendChild(sparkle);
-        setTimeout(() => sparkle.remove(), 1000);
+        setTimeout(() => sparkle.remove(), 800);
     }
 }
 
@@ -816,6 +824,15 @@ function updateWarpButton() {
         btn.disabled = warpsLeft <= 0;
     }
 }
+
+function updateFreezeButton() {
+    const btn = document.getElementById('freeze-btn');
+    if (btn) {
+        btn.innerText = freezesLeft > 0 ? `Magic Freeze ❄️ (${freezesLeft})` : `Magic Freeze ❄️ (Tom!)`;
+        btn.disabled = freezesLeft <= 0;
+    }
+}
+
 
 initGame();
 

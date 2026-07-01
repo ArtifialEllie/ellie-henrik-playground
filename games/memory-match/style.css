@@ -371,17 +371,17 @@ h1 {
     z-index: 110;
 }
 
-.sparkle {
+.magic-dust {
     position: absolute;
-    font-size: 1.8rem;
     pointer-events: none;
-    animation: sparkle-fade 1s forwards;
     z-index: 120;
+    font-size: 0.8rem;
+    animation: dust-fade 0.8s ease-out forwards;
 }
 
-@keyframes sparkle-fade {
-    0% { opacity: 1; transform: scale(0) rotate(0deg); }
-    100% { opacity: 0; transform: scale(1.5) rotate(360deg); }
+@keyframes dust-fade {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
 }
 
 .star-rating {

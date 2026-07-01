@@ -9,7 +9,7 @@ function levelUp() {
     currentLevel++;
     localStorage.setItem('bokstavspillLevel', currentLevel);
     updateStatus();
-    nextRound();
+    // nextRound() is called by the checkAnswer timeout to avoid double-calling
 }
 
 function updateProgressBar() {

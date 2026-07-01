@@ -1116,7 +1116,7 @@ function triggerGoldenRain() {
             goldBubble.type = 'gold';
             goldBubble.color = '#ffd700';
             goldBubble.y = -goldBubble.radius;
-            goldBubble.speed = -goldBubble.speed;
+            goldBubble.speed = -(Math.random() * 2 + 1);
             bubbles.push(goldBubble);
         }, i * 100);
     }
@@ -2198,18 +2198,19 @@ function handlePop(e, isAutoPop = false) {
                 score += totalPoints;
                floatingTexts.push(new FloatingText(b.x, b.y, `+${totalPoints}`, b.color));
            }
-           
+
            if (b.type !== 'bomb' && b.type !== 'stinky') {
-               didPop = true;
-           }
+                didPop = true;
+            }
            b.popped = true;
-           totalPops++;
-           localStorage.setItem('bubblePopTotalPops', totalPops);
-           updateQuest();
-           didPop = true;
-       }
-   }
-        if (Math.random() < 0.01) triggerParty();
+            totalPops++;
+            localStorage.setItem('bubblePopTotalPops', totalPops);
+            updateQuest();
+        }
+        if (didPop && currentAccessory === 'Cosmic Cape' && Math.random() < 0.002) {
+            triggerFrenzy();
+        }
+    } // end for loop
         if (Math.random() < 0.005) triggerGoldenRain();
         if (Math.random() < 0.008) triggerVortex();
         if (Math.random() < 0.004) triggerCupcakeRain();
@@ -2227,7 +2228,7 @@ function handlePop(e, isAutoPop = false) {
         if (Math.random() < 0.001) triggerGlitterGala();
         if (Math.random() < 0.002) triggerStarfall();
         updateCombo();
-    }
+
 
     const currentMilestone = Math.floor(score / 500);
     const nextBossMilestone = BOSS_MILESTONES.find(m => score >= m.score && lastBossCheckpoint < m.score);
@@ -2275,7 +2276,7 @@ function handlePop(e, isAutoPop = false) {
             }
         }
     }
-}
+ }
 
 function createHeartEffect(x, y) {
     for (let i = 0; i < 10; i++) {

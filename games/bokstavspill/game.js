@@ -138,9 +138,10 @@ const levelData = {
     let currentLevel = parseInt(localStorage.getItem('bokstavspillLevel')) || 1;
     let bestStreak = parseInt(localStorage.getItem('bokstavspillBestStreak')) || 0;
     let streak = 0;
+    let currentQuest = parseInt(localStorage.getItem('bokstavspillQuest')) || 0;
     let currentItem = '';
     let currentRoundItem = null;
-   let totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
+    let totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
    let lastItem = '';
    let isProcessing = false;
    let currentRoundId = 0;
@@ -205,6 +206,8 @@ const letterGrid = document.getElementById('letter-grid');
     const collectionDiv = document.getElementById('collection');
     const hintBtn = document.getElementById('hint-btn');
     const badgesContainer = document.getElementById('badges-container');
+    const powerupBtn = document.getElementById('powerup-btn');
+    const powerupFill = document.getElementById('powerup-fill');
     
     const collectionOverlay = document.getElementById('collection-overlay');
     const closeGalleryBtn = document.getElementById('close-gallery-btn');
@@ -212,12 +215,15 @@ const letterGrid = document.getElementById('letter-grid');
     const challengeBtn = document.getElementById('challenge-btn');
     const challengeRestartBtn = document.getElementById('challenge-restart-btn');
     const timerDisplay = document.getElementById('timer-display');
-   const highScoreDisplay = document.getElementById('high-score-display');
-   
-   let challengeTimer = null;
-   let challengeHighScore = parseInt(localStorage.getItem('bokstavspillChallengeHighScore')) || 0;
-   let isChallengeMode = false;
-   const zenModeCheckbox = document.getElementById('zen-mode');
+    const highScoreDisplay = document.getElementById('high-score-display');
+    
+    let challengeTimer = null;
+    let challengeHighScore = parseInt(localStorage.getItem('bokstavspillChallengeHighScore')) || 0;
+    let isChallengeMode = false;
+    let isZenMode = false;
+    let powerupProgress = 0;
+    const ZEN_MODE_CHECKBOX = document.getElementById('zen-mode');
+
     function speak(text) {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
@@ -455,6 +461,7 @@ function checkAnswer(letter, btn) {
             speak(`${feedback} ${successText}`);
         
         updateStatus();
+        updatePowerupProgress();
        
        if(streak >= 5 && unlockedInLevel >= 10 && currentLevel < 3) {
            levelUp(); 
@@ -478,6 +485,7 @@ function checkAnswer(letter, btn) {
         
         streak = 0;
         updateStatus();
+        updatePowerupProgress();
         const feedback = ellieFeedback.wrong[Math.floor(Math.random() * ellieFeedback.wrong.length)];
         speak(feedback);
         
@@ -545,6 +553,7 @@ function updateStatus() {
     starsText.innerText = `Stjerner: ${totalStars} ⭐`;
     updateProgressBar();
     updateBadges();
+    updateQuest();
 }
 
 function updateBadges() {
@@ -733,9 +742,59 @@ function renderExplorer() {
     }
 };
 
-   startBtn.onclick = () => {
-       if (sfxCtx.state === 'suspended') sfxCtx.resume();
-       startScreen.style.display = 'none';
-       levelScreen.style.display = 'flex';
-       renderLevelButtons();
-   };
+    startBtn.onclick = () => {
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        startScreen.style.display = 'none';
+        levelScreen.style.display = 'flex';
+        renderLevelButtons();
+    };
+
+    function updatePowerupProgress() {
+        if (isChallengeMode) return;
+        
+        // Powerup fills based on current streak
+        // Requires 5 correct in a row to activate
+        const goal = 5;
+        powerupProgress = Math.min(100, (streak / goal) * 100);
+        powerupFill.style.width = `${powerupProgress}%`;
+        
+        if (powerupProgress >= 100) {
+            powerupBtn.disabled = false;
+        } else {
+            powerupBtn.disabled = true;
+        }
+    }
+
+    powerupBtn.onclick = () => {
+        if (powerupBtn.disabled) return;
+        
+        // Use powerup: remove some wrong options
+        const buttons = Array.from(document.querySelectorAll('.letter-btn'));
+        const correctBtn = buttons.find(btn => btn.innerText === currentItem);
+        
+        if (correctBtn) {
+            let removed = 0;
+            const maxToRemove = Math.max(1, buttons.length - 2);
+            
+            // Shuffle and remove buttons that aren't the correct one
+            const wrongButtons = buttons.filter(btn => btn !== correctBtn);
+            const shuffledWrong = wrongButtons.sort(() => Math.random() - 0.5);
+            
+            for (let btn of shuffledWrong) {
+                if (removed < maxToRemove) {
+                    btn.style.visibility = 'hidden';
+                    removed++;
+                }
+            }
+            
+            playSfx('correct');
+            speak("Magisk hjelp! Jeg har fjernet noen av de feil bokstavene for deg! ✨");
+            
+            // Reset powerup progress
+            streak = 0; 
+            powerupProgress = 0;
+            updatePowerupProgress();
+            updateStatus();
+        }
+    };
+
