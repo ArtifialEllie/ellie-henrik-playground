@@ -29,6 +29,8 @@ let tideY = 0;
 let lastBossTriggerCount = 0;
 let bossActive = false;
 let boss = null;
+let lastBossHitTime = 0;
+const BOSS_HIT_COOLDOWN = 500; // ms
 
 const ellieFeedback = {
     rescue: [
@@ -512,9 +514,13 @@ if (combo % 10 === 0) {
         const bossDist = Math.hypot(player.x - boss.x, player.y - boss.y);
         if (bossDist < boss.radius + player.radius) {
             if (boss.vulnerable) {
-                damageBoss(10);
-                showFloatingText("-10", boss.x, boss.y);
-                playSound(200, 'sine', 0.2);
+                const now = Date.now();
+                if (now - lastBossHitTime > BOSS_HIT_COOLDOWN) {
+                    damageBoss(10);
+                    showFloatingText("-10", boss.x, boss.y);
+                    playSound(200, 'sine', 0.2);
+                    lastBossHitTime = now;
+                }
             } else {
                 showFloatingText("INVULNERABLE! 🛡️", boss.x, boss.y);
                 playSound(100, 'sine', 0.1);
@@ -594,6 +600,7 @@ if (combo % 10 === 0) {
 }
 
 function gameOver() {
+    gameActive = false;
     if (score > highscore) {
         highscore = score;
         localStorage.setItem('rainbowReefHighscore', highscore);

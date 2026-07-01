@@ -587,26 +587,27 @@ window.addEventListener('load', () => {
     renderSkinSelector();
 });
 
-    const countdownEl = document.getElementById('countdown');
-    startBtn.addEventListener('click', () => {
-        startBtn.style.display = 'none';
-        let count = 3;
-        countdownEl.style.display = 'block';
-        countdownEl.innerText = count;
-        
-        const timer = setInterval(() => {
-            count--;
-            if (count > 0) {
-                countdownEl.innerText = count;
-            } else {
-                clearInterval(timer);
-                countdownEl.style.display = 'none';
-                startOverlay.style.display = 'none';
-                gameActive = true;
-                resetGame();
-            }
-        }, 1000);
-    });
+const countdownEl = document.getElementById('countdown');
+const startBtn = document.getElementById('start-btn');
+startBtn.addEventListener('click', () => {
+    startBtn.style.display = 'none';
+    let count = 3;
+    countdownEl.style.display = 'block';
+    countdownEl.innerText = count;
+    
+    const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+            countdownEl.innerText = count;
+        } else {
+            clearInterval(timer);
+            countdownEl.style.display = 'none';
+            startOverlay.style.display = 'none';
+            gameActive = true;
+            resetGame();
+        }
+    }, 1000);
+});
 
 function openShop() {
     document.getElementById('shop-overlay').style.display = 'flex';
