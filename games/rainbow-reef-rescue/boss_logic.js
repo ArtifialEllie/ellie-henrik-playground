@@ -6,6 +6,8 @@ class Boss {
         this.vx = 3;
         this.health = 100;
         this.maxHealth = 100;
+        this.vulnerable = false;
+        this.vulnerableTimer = 0;
         this.emoji = '🐡';
         this.isEnraged = false;
     }
@@ -16,16 +18,31 @@ class Boss {
         if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) {
             this.vx *= -1;
         }
+
+        // Vulnerability logic
+        this.vulnerableTimer--;
+        if (this.vulnerableTimer <= 0) {
+            this.vulnerable = !this.vulnerable;
+            this.vulnerableTimer = this.vulnerable ? 180 : 300; // 3s vulnerable, 5s invulnerable
+            if (this.vulnerable) {
+                showFloatingText("BOSS IS VULNERABLE! ⚡", this.x, this.y - 50);
+            }
+        }
     }
 
     draw() {
         ctx.save();
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = this.isEnraged ? '#ff4500' : '#8b4513';
+        let baseColor = this.isEnraged ? '#ff4500' : '#8b4513';
+        ctx.fillStyle = this.vulnerable ? '#00ff00' : baseColor;
         ctx.fill();
         ctx.strokeStyle = 'white';
         ctx.lineWidth = 5;
+        if (this.vulnerable) {
+            ctx.strokeStyle = '#ffff00';
+            ctx.lineWidth = 10;
+        }
         ctx.stroke();
         ctx.font = '40px Arial';
         ctx.textAlign = 'center';

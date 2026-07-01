@@ -511,9 +511,14 @@ if (combo % 10 === 0) {
     if (bossActive && boss) {
         const bossDist = Math.hypot(player.x - boss.x, player.y - boss.y);
         if (bossDist < boss.radius + player.radius) {
-            damageBoss(10);
-            showFloatingText("-10", boss.x, boss.y);
-            playSound(200, 'sine', 0.2);
+            if (boss.vulnerable) {
+                damageBoss(10);
+                showFloatingText("-10", boss.x, boss.y);
+                playSound(200, 'sine', 0.2);
+            } else {
+                showFloatingText("INVULNERABLE! 🛡️", boss.x, boss.y);
+                playSound(100, 'sine', 0.1);
+            }
         }
     }
 
