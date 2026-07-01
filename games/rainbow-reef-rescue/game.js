@@ -479,27 +479,33 @@ function checkCollisions() {
                 comboElement.style.display = 'block';
                 comboElement.innerText = `Combo: x${combo}`;
                 showFloatingText(`x${combo}!`, player.x, player.y - 20);
-                playSound(600 + combo * 20, 'sine', 0.1);
-            }
-if (combo % 10 === 0) {
+            playSound(600 + combo * 20, 'sine', 0.1);
+        }
+    if (combo > 0 && combo % 10 === 0) {
         showFloatingText(`UNSTOPPABLE! 🔥`, player.x, player.y - 40);
         createParticles(player.x, player.y, 'orange', 15);
         playSound(800, 'sine', 0.2);
     }
-    if (combo % 25 === 0) {
+    if (combo > 0 && combo % 25 === 0) {
         showFloatingText(`REEF MASTER! 🌟`, player.x, player.y - 40);
         createParticles(player.x, player.y, 'gold', 20);
         playSound(1000, 'sine', 0.3);
     }
 
-            // Trigger Frenzy Mode every 10 rescues
-            if (rescuedCount > 0 && rescuedCount % 10 === 0) {
-                combo += 5;
-                frenzyTimer = 300; // 5 seconds approx
-                playSound(880, 'sine', 0.5); 
-                createParticles(player.x, player.y, 'gold', 30);
-                showFloatingText("FRENZY MODE! 🌟⚡", player.x, player.y);
-            }
+    // Trigger Frenzy Mode every 10 rescues
+    if (rescuedCount > 0 && rescuedCount % 10 === 0) {
+        combo += 5;
+        frenzyTimer = 300; // 5 seconds approx
+        playSound(880, 'sine', 0.5); 
+        createParticles(player.x, player.y, 'gold', 30);
+        showFloatingText("FRENZY MODE! 🌟⚡", player.x, player.y);
+        
+        // Randomly grant a power-up during frenzy start
+        const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE'];
+        const randomType = types[Math.floor(Math.random() * types.length)];
+        playerStatus[randomType.toLowerCase()] = 300;
+        showFloatingText(`Bonus ${randomType}! ✨`, player.x, player.y - 40);
+    }
 
             friend.reset();
             // Add a pearl as a reward

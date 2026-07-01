@@ -330,7 +330,7 @@ function speakPrompt() {
         // men be brukeren lytte etter lyden i ordet som følger.
         audioText = `Hvilken lyd starter dette ordet med? ... ${data.name}`;
     } else {
-        audioText = `Hvilket ord er dette?`;
+        audioText = `Hvilket ord er dette? ... ${data.name}`;
     }
 
     if (isZenMode) {

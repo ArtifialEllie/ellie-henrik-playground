@@ -58,6 +58,9 @@ function checkBossMilestones() {
     const milestone = BOSS_MILESTONES.find(m => score >= m.score && lastBossCheckpoint < m.score);
     if (milestone) {
         floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, milestone.text, 'orange'));
+        if (!bossActive) {
+            triggerBossFight();
+        }
         lastBossCheckpoint = milestone.score;
     }
 }
@@ -2228,15 +2231,6 @@ function handlePop(e, isAutoPop = false) {
         if (Math.random() < 0.001) triggerGlitterGala();
         if (Math.random() < 0.002) triggerStarfall();
         updateCombo();
-
-
-    const currentMilestone = Math.floor(score / 500);
-    const nextBossMilestone = BOSS_MILESTONES.find(m => score >= m.score && lastBossCheckpoint < m.score);
-    if (nextBossMilestone && !bossActive) {
-        triggerBossFight();
-        lastBossCheckpoint = nextBossMilestone.score;
-    }
-    
     updateScore();
     level = Math.floor(score / 200) + 1;
 

@@ -220,6 +220,15 @@ function update() {
     }
 
     drawPlayer();
+    
+    // Update Player Trail
+    playerTrail.push({
+        x: player.x + player.width / 2,
+        y: player.y + player.height / 2,
+        size: 10 + Math.random() * 5,
+        life: 1.0,
+        color: rainbowActive ? getRainbowEffect() : '#ffc1e3'
+    });
 
     if (magnetActive) {
         magnetTimer--;
@@ -474,6 +483,7 @@ function triggerStarShower() {
 }
 
 let particles = [];
+let playerTrail = [];
 function createParticles(x, y, color) {
     const colors = color === 'rainbow' ? ['#ff80ab', '#ffd700', '#b2e2f2', '#d1b3ff', '#a5d6a7'] : [color];
     for (let i = 0; i < 12; i++) {
@@ -488,6 +498,23 @@ function createParticles(x, y, color) {
 }
 
 function drawParticles() {
+    // Draw Player Trail
+    for (let i = playerTrail.length - 1; i >= 0; i--) {
+        const t = playerTrail[i];
+        t.life -= 0.05;
+        if (t.life <= 0) {
+            playerTrail.splice(i, 1);
+            continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = t.life;
+        ctx.fillStyle = t.color;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.size * t.life, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
     for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
