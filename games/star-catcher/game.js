@@ -61,15 +61,17 @@ const player = {
 };
 
 const playerSkins = [
-    { emoji: '🐱', name: 'Katt' },
-    { emoji: '🐰', name: 'Kanin' },
-    { emoji: '🦊', name: 'Rev' },
-    { emoji: '🐼', name: 'Panda' },
-    { emoji: '🐨', name: 'Koala' },
-    { emoji: '🦄', name: 'Enhjørning' },
-    { emoji: '🐲', name: 'Drage' },
-    { emoji: '🧚', name: 'Fe' }
+    { emoji: '🐱', name: 'Katt', cost: 0 },
+    { emoji: '🐰', name: 'Kanin', cost: 50 },
+    { emoji: '🦊', name: 'Rev', cost: 100 },
+    { emoji: '🐼', name: 'Panda', cost: 150 },
+    { emoji: '🐨', name: 'Koala', cost: 200 },
+    { emoji: '🦄', name: 'Enhjørning', cost: 300 },
+    { emoji: '🐲', name: 'Drage', cost: 500 },
+    { emoji: '🧚', name: 'Fe', cost: 1000 }
 ];
+
+let ownedSkins = JSON.parse(localStorage.getItem('starCatcherOwnedSkins')) || ['🐱'];
 
 player.emoji = player.skin;
 
@@ -178,14 +180,23 @@ function renderSkinSelector() {
     if (!selector) return;
     selector.innerHTML = '';
     playerSkins.forEach(skin => {
+        const isOwned = ownedSkins.includes(skin.emoji);
         const btn = document.createElement('button');
         btn.className = 'skin-btn';
         btn.innerText = skin.emoji;
+        if (!isOwned) {
+            btn.style.opacity = '0.5';
+            btn.title = `Koster ${skin.cost} ✨`;
+        }
         btn.onclick = () => {
-            player.emoji = skin.emoji;
-            player.skin = skin.emoji;
-            localStorage.setItem('starCatcherSkin', skin.emoji);
-            playSound(600, 'sine', 0.1);
+            if (isOwned) {
+                player.emoji = skin.emoji;
+                player.skin = skin.emoji;
+                localStorage.setItem('starCatcherSkin', skin.emoji);
+                playSound(600, 'sine', 0.1);
+            } else {
+                playSound(200, 'sawtooth', 0.2);
+            }
         };
         selector.appendChild(btn);
     });
@@ -389,7 +400,57 @@ function update() {
     drawParticles();
     if (shakeAmount > 0) ctx.restore();
     playerScale += (1 - playerScale) * 0.2;
-    requestAnimationFrame(update);
+    function openShop() {
+    document.getElementById('shop-overlay').style.display = 'flex';
+    renderShop();
+}
+
+function closeShop() {
+    document.getElementById('shop-overlay').style.display = 'none';
+}
+
+function renderShop() {
+    const shopGrid = document.getElementById('shop-grid');
+    shopGrid.innerHTML = '';
+    
+    playerSkins.forEach(skin => {
+        const isOwned = ownedSkins.includes(skin.emoji);
+        const btn = document.createElement('div');
+        btn.style.cssText = 'background: white; border: 4px solid #ff69b4; border-radius: 20px; padding: 15px; text-align: center; cursor: pointer; transition: transform 0.2s; box-shadow: 0 4px 0 #d81b60;';
+        
+        if (isOwned) {
+            btn.innerHTML = `<div style="font-size: 3rem;">${skin.emoji}</div><div style="font-weight: bold;">${skin.name}</div><div style="color: green; font-weight: bold;">Eid! ✨</div>`;
+            btn.onclick = () => {
+                player.emoji = skin.emoji;
+                player.skin = skin.emoji;
+                localStorage.setItem('starCatcherSkin', skin.emoji);
+                playSound(600, 'sine', 0.1);
+                closeShop();
+            };
+        } else {
+            btn.innerHTML = `<div style="font-size: 3rem;">${skin.emoji}</div><div style="font-weight: bold;">${skin.name}</div><div style="color: #ff69b4; font-weight: bold;">${skin.cost} ✨</div>`;
+            btn.onclick = () => {
+                if (stardust >= skin.cost) {
+                    stardust -= skin.cost;
+                    ownedSkins.push(skin.emoji);
+                    localStorage.setItem('starCatcherStardust', stardust);
+                    localStorage.setItem('starCatcherOwnedSkins', JSON.stringify(ownedSkins));
+                    stardustEl.innerText = stardust;
+                    playSound(880, 'sine', 0.2);
+                    renderShop();
+                } else {
+                    playSound(200, 'sawtooth', 0.3);
+                    btn.style.transform = 'translateX(10px)';
+                    setTimeout(() => btn.style.transform = 'translateX(-10px)', 50);
+                    setTimeout(() => btn.style.transform = 'translateX(0)', 100);
+                }
+            };
+        }
+        shopGrid.appendChild(btn);
+    });
+}
+
+requestAnimationFrame(update);
 }
 
 function triggerStarShower() {
@@ -526,24 +587,75 @@ window.addEventListener('load', () => {
     renderSkinSelector();
 });
 
-startBtn.addEventListener('click', () => {
-    startBtn.style.display = 'none';
-    let count = 3;
-    countdownEl.style.display = 'block';
-    countdownEl.innerText = count;
-    
-    const timer = setInterval(() => {
-        count--;
-        if (count > 0) {
-            countdownEl.innerText = count;
-        } else {
-            clearInterval(timer);
-            startOverlay.style.display = 'none';
-            gameActive = true;
+    const countdownEl = document.getElementById('countdown');
+    startBtn.addEventListener('click', () => {
+        startBtn.style.display = 'none';
+        let count = 3;
+        countdownEl.style.display = 'block';
+        countdownEl.innerText = count;
+        
+        const timer = setInterval(() => {
+            count--;
+            if (count > 0) {
+                countdownEl.innerText = count;
+            } else {
+                clearInterval(timer);
+                countdownEl.style.display = 'none';
+                startOverlay.style.display = 'none';
+                gameActive = true;
+                resetGame();
+            }
+        }, 1000);
+    });
 
-            resetGame();
+function openShop() {
+    document.getElementById('shop-overlay').style.display = 'flex';
+    renderShop();
+}
+
+function closeShop() {
+    document.getElementById('shop-overlay').style.display = 'none';
+}
+
+function renderShop() {
+    const shopGrid = document.getElementById('shop-grid');
+    shopGrid.innerHTML = '';
+    
+    playerSkins.forEach(skin => {
+        const isOwned = ownedSkins.includes(skin.emoji);
+        const btn = document.createElement('div');
+        btn.style.cssText = 'background: white; border: 4px solid #ff69b4; border-radius: 20px; padding: 15px; text-align: center; cursor: pointer; transition: transform 0.2s; box-shadow: 0 4px 0 #d81b60;';
+        
+        if (isOwned) {
+            btn.innerHTML = `<div style="font-size: 3rem;">${skin.emoji}</div><div style="font-weight: bold;">${skin.name}</div><div style="color: green; font-weight: bold;">Eid! ✨</div>`;
+            btn.onclick = () => {
+                player.emoji = skin.emoji;
+                player.skin = skin.emoji;
+                localStorage.setItem('starCatcherSkin', skin.emoji);
+                playSound(600, 'sine', 0.1);
+                closeShop();
+            };
+        } else {
+            btn.innerHTML = `<div style="font-size: 3rem;">${skin.emoji}</div><div style="font-weight: bold;">${skin.name}</div><div style="color: #ff69b4; font-weight: bold;">${skin.cost} ✨</div>`;
+            btn.onclick = () => {
+                if (stardust >= skin.cost) {
+                    stardust -= skin.cost;
+                    ownedSkins.push(skin.emoji);
+                    localStorage.setItem('starCatcherStardust', stardust);
+                    localStorage.setItem('starCatcherOwnedSkins', JSON.stringify(ownedSkins));
+                    stardustEl.innerText = stardust;
+                    playSound(880, 'sine', 0.2);
+                    renderShop();
+                } else {
+                    playSound(200, 'sawtooth', 0.3);
+                    btn.style.transform = 'translateX(10px)';
+                    setTimeout(() => btn.style.transform = 'translateX(-10px)', 50);
+                    setTimeout(() => btn.style.transform = 'translateX(0)', 100);
+                }
+            };
         }
-    }, 1000);
-});
+        shopGrid.appendChild(btn);
+    });
+}
 
 requestAnimationFrame(update);

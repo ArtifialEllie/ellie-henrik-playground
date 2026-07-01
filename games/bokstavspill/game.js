@@ -702,8 +702,8 @@ function renderExplorer() {
     });
 }
 
-    zenModeCheckbox.onchange = () => {
-        isZenMode = zenModeCheckbox.checked;
+    ZEN_MODE_CHECKBOX.onchange = () => {
+        isZenMode = ZEN_MODE_CHECKBOX.checked;
     };
 
     challengeBtn.onclick = () => {
