@@ -570,6 +570,9 @@ function checkCollisions() {
             } else {
                 const pearlValue = 10 * (combo > 0 ? combo : 1);
                 score += pearlValue;
+                if (combo > 0) {
+                    showFloatingText(`+${pearlValue} 🌟`, pearl.x, pearl.y - 20);
+                }
             }
             scoreElement.innerText = `Pearls: ${score}`;
             createParticles(pearl.x, pearl.y, 'white', 10);
