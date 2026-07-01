@@ -1612,8 +1612,13 @@ function handlePop(e, isAutoPop = false) {
     }
     
     const petDist = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
-
-    // First check if we hit the boss (Direct Hit)
+    if (!isAutoPop && petDist < pet.size) {
+        pet.gainEnergy(1);
+        if (Math.random() < 0.05) {
+            floatingTexts.push(new FloatingText(pet.x, pet.y, 'Purr! ❤️', '#ff80ab'));
+            playSound(600, 'sine', 0.1);
+        }
+    }
     if (!isAutoPop && bossActive && boss) {
         const bossDist = Math.hypot(mouseX - boss.x, mouseY - boss.y);
         if (bossDist < boss.radius + 20) {
