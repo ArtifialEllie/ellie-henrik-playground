@@ -386,24 +386,29 @@ function handleMatch() {
    if (combo >= 3) activateFeverMode();
    // Every 3 matches, you get a peek! ✨
    if ((matches + 1) % 3 === 0) {
+       playSound(880, 'sine', 0.1);
        peeksLeft++;
        updatePeekButton();
    }
    // Every 5 matches, you get a hint! 💡
    if ((matches + 1) % 5 === 0) {
+       playSound(880, 'sine', 0.1);
        hintsLeft++;
        updateHintButton();
    }
    if ((matches + 1) % 7 === 0) {
+       playSound(880, 'sine', 0.1);
        freezesLeft++;
        updateFreezeButton();
    }
    if ((matches + 1) % 12 === 0) {
+       playSound(880, 'sine', 0.1);
        warpsLeft++;
        updateWarpButton();
    }
    // Every 10 matches, you get a shuffle! 🌀
    if ((matches + 1) % 10 === 0) {
+       playSound(880, 'sine', 0.1);
        shufflesLeft++;
        updateShuffleButton();
    }
