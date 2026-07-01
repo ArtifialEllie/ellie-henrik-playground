@@ -527,6 +527,10 @@ function createSparkles(card) {
         sparkle.style.left = (rect.left + rect.width/2) + 'px';
         sparkle.style.top = (rect.top + rect.height/2) + 'px';
         
+        // Add a random color to each sparkle for more variety
+        const colors = ['#fff', '#ffd700', '#ffb6c1', '#add8e6', '#e6e6fa'];
+        sparkle.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
         document.body.appendChild(sparkle);
         setTimeout(() => sparkle.remove(), 800);
     }
