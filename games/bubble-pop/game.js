@@ -307,7 +307,8 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-let bubbles = [];
+window.bubbles = [];
+let bubbles = window.bubbles;
 let particles = [];
 let trail = [];
 let floatingTexts = [];
@@ -2063,8 +2064,8 @@ function handlePop(e, isAutoPop = false) {
                   playSound(100, 'square', 0.5);
                   resetCombo();
                    b.popped = true;
-                  comboBar.style.width = '0%';
-                  comboText.innerText = '';
+
+                  updateCombo();
                   bubbles.forEach(bub => {
                    if (bub !== b && !bub.popped) {
                        bub.popped = true;
@@ -2087,9 +2088,8 @@ function handlePop(e, isAutoPop = false) {
                                 poppedSpecial = true;
                                 b.popped = true;
                                 score = Math.max(0, score - 5);
-                                resetCombo();
-                                comboBar.style.width = '0%';
-                                comboText.innerText = '';
+                               resetCombo();
+                               updateCombo();
                     floatingTexts.push(new FloatingText(b.x, b.y, `-5 💨`, '#666'));
                     document.body.classList.add('shake');
                     setTimeout(() =>                   document.body.classList.remove('shake'), 400);
@@ -2688,8 +2688,24 @@ function checkDailyReward() {
             localStorage.setItem('bubblePopDailyStreak', streak + 1);
             overlay.style.display = 'none';
             playSound(880, 'sine', 0.2);
+            
+            // Visual feedback for claiming reward
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.className = 'star-particle';
+                    star.innerText = '✨';
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.top = '-20px';
+                    star.style.fontSize = Math.random() * 20 + 10 + 'px';
+                    star.style.animationDuration = Math.random() * 2 + 1 + 's';
+                    document.body.appendChild(star);
+                    setTimeout(() => star.remove(), 2000);
+                }, i * 50);
+            }
         };
         
+        overlay.classList.add('daily-reward-overlay');
         overlay.style.display = 'flex';
         overlay.style.alignItems = 'center';
         overlay.style.justifyContent = 'center';

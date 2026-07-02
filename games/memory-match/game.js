@@ -287,6 +287,15 @@ function renderLevelSelector() {
     galleryBtn.style.marginTop = '20px';
     galleryBtn.innerText = 'Mitt Galleri 🖼️';
     galleryBtn.onclick = openGallery;
+
+function showGallery() {
+    openGallery();
+}
+
+function hideGallery() {
+    const overlay = document.getElementById('gallery-overlay');
+    if (overlay) overlay.remove();
+}
     grid.parentElement.appendChild(galleryBtn);
 }
 
@@ -428,6 +437,15 @@ function checkMatch() {
 function handleMatch() {
     combo++;
     updateComboBar();
+
+function updateComboBar() {
+    const bar = document.getElementById('combo-bar');
+    if (!bar) return;
+    const config = levelConfigs[currentLevelIdx];
+    const maxCombo = config.emojis.length;
+    const percentage = Math.min(100, (combo / maxCombo) * 100);
+    bar.style.width = percentage + '%';
+}
     if (combo > bestStreak) bestStreak = combo;
     createComboText();
    if (combo >= 3) activateFeverMode();
@@ -941,7 +959,7 @@ function openGallery() {
     closeBtn.className = 'btn';
     closeBtn.innerText = 'Lukk Galleri 🌸';
     closeBtn.onclick = () => overlay.remove();
-    
+    closeBtn.onclick = hideGallery;
     container.appendChild(grid);
     container.appendChild(closeBtn);
     overlay.appendChild(container);

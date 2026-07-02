@@ -3,18 +3,18 @@ const levelData = {
         name: "Enkel",
         items: {
             'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }],
-            'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }],
+            'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }],
             'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cykel', emoji: '🚲' }, { name: 'Camel', emoji: '🐫' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }],
-            'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }],
+            'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }, { name: 'Dromedar', emoji: '🐪' }],
             'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }],
             'F': [{ name: 'Fisk', emoji: '🐟' }, { name: 'Fugl', emoji: '🐦' }, { name: 'Frosk', emoji: '🐸' }, { name: 'Fjell', emoji: '🏔️' }, { name: 'Frukt', emoji: '🍐' }, { name: 'Flue', emoji: '🪰' }, { name: 'Flagg', emoji: '🚩' }, { name: 'Farge', emoji: '🎨' }, { name: 'Fløyte', emoji: '🪈' }],
             'G': [{ name: 'Giraff', emoji: '🦒' }, { name: 'Gresskar', emoji: '🎃' }, { name: 'Gule', emoji: '💛' }, { name: 'Gris', emoji: '🐷' }, { name: 'Gave', emoji: '🎁' }, { name: 'Gull', emoji: '💰' }, { name: 'Gress', emoji: '🌿' }, { name: 'Gitar', emoji: '🎸' }],
-            'H': [{ name: 'Hund', emoji: '🐶' }, { name: 'Hest', emoji: '🐴' }, { name: 'Hatt', emoji: '🎩' }, { name: 'Hval', emoji: '🐋' }, { name: 'Hjerte', emoji: '❤️' }, { name: 'Hus', emoji: '🏠' }, { name: 'Hanske', emoji: '🧤' }, { name: 'Honeykake', emoji: '🍯' }],
+            'H': [{ name: 'Hund', emoji: '🐶' }, { name: 'Hest', emoji: '🐴' }, { name: 'Hatt', emoji: '🎩' }, { name: 'Hval', emoji: '🐋' }, { name: 'Hjerte', emoji: '❤️' }, { name: 'Hus', emoji: '🏠' }, { name: 'Hanske', emoji: '🧤' }, { name: 'Honeykake', emoji: '🍯' }, { name: 'Hage', emoji: '🏡' }],
             'I': [{ name: 'Igle', emoji: '🐛' }, { name: 'Is', emoji: '🍦' }, { name: 'Isbjørn', emoji: '🐻‍❄️' }, { name: 'Ild', emoji: '🔥' }, { name: 'Ibis', emoji: '🐦' }],
             'J': [{ name: 'Jaguar', emoji: '🐆' }, { name: 'Juletre', emoji: '🎄' }, { name: 'Jordbær', emoji: '🍓' }, { name: 'Jernbane', emoji: '🚂' }, { name: 'Jakke', emoji: '🧥' }, { name: 'Jojo', emoji: '🪀' }, { name: 'Jern', emoji: '⛓️' }, { name: 'Julelys', emoji: '💡' }],
             'K': [{ name: 'Katt', emoji: '🐱' }, { name: 'Kake', emoji: '🍰' }, { name: 'Kanin', emoji: '🐰' }, { name: 'Ko', emoji: '🐮' }, { name: 'Kameleon', emoji: '🦎' }, { name: 'Krone', emoji: '👑' }, { name: 'Kopp', emoji: '☕' }, { name: 'Klovn', emoji: '🤡' }],
             'L': [{ name: 'Løve', emoji: '🦁' }, { name: 'Lam', emoji: '🐑' }, { name: 'Lilla', emoji: '💜' }, { name: 'Laks', emoji: '🐟' }, { name: 'Lykke', emoji: '🍀' }, { name: 'Lampe', emoji: '💡' }, { name: 'Lønn', emoji: '🍁' }],
-            'M': [{ name: 'Mus', emoji: '🐭' }, { name: 'Melon', emoji: '🍈' }, { name: 'Måne', emoji: '🌙' }, { name: 'Maur', emoji: '🐜' }, { name: 'Mat', emoji: '🍱' }, { name: 'Moped', emoji: '🛵' }, { name: 'Mango', emoji: '🥭' }],
+            'M': [{ name: 'Mus', emoji: '🐭' }, { name: 'Melon', emoji: '🍈' }, { name: 'Måne', emoji: '🌙' }, { name: 'Maur', emoji: '🐜' }, { name: 'Mat', emoji: '🍱' }, { name: 'Moped', emoji: '🛵' }, { name: 'Mango', emoji: '🥭' }, { name: 'Måke', emoji: '🐦' }],
             'N': [{ name: 'Neshorn', emoji: '🦏' }, { name: 'Nisse', emoji: '🎅' }, { name: 'Nøtt', emoji: '🥜' }, { name: 'Nautilus', emoji: '🐚' }, { name: 'Nøkkel', emoji: '🔑' }, { name: 'Nese', emoji: '👃' }, { name: 'Nål', emoji: '🪡' }],
             'O': [{ name: 'Oter', emoji: '🦦' }, { name: 'Ost', emoji: '🧀' }, { name: 'Oransje', emoji: '🟠' }, { name: 'Orm', emoji: '🐍' }, { name: 'Oks', emoji: '🐂' }, { name: 'Onkel', emoji: '👨' }, { name: 'Okse', emoji: '🐂' }],
             'P': [{ name: 'Panda', emoji: '🐼' }, { name: 'Pære', emoji: '🍐' }, { name: 'Papegøye', emoji: '🦜' }, { name: 'Pingvin', emoji: '🐧' }, { name: 'Pike', emoji: '👧' }, { name: 'Pil', emoji: '🏹' }, { name: 'Pizza', emoji: '🍕' }],
@@ -170,7 +170,13 @@ const levelData = {
             "Helt utrolig! Du har stålkontroll! 💎",
             "Kjempebra! Du lyser opp dagen min! ☀️",
             "Oi! Du er jo en ekte lyd-trollmann! 🪄",
-            "Heia heia! Dette går jo som smurt! 🧈"
+            "Heia heia! Dette går jo som smurt! 🧈",
+            "Du er helt uovervinnelig! 🌈✨",
+            "Halleluja! Det var helt riktig! 🎊",
+            "Du gjør dette så lett! For en geni! 🧠💖",
+            "Boom! Der satt den! 💥",
+            "Sykest! Du er helt rå på bokstaver! 🏄‍♀️",
+            "Ellie danser av glede nå! 💃✨"
         ],
         wrong: [
             "Nesten! Prøv en gang til, du klarer det! 💪",
@@ -190,10 +196,14 @@ const levelData = {
             "Ellie tror på deg! Prøv en annen knapp! 💖",
             "Det var nesten! Prøv å lytte en gang til! 👂",
             "Hehe, den lurte oss! Men vi prøver igjen! 😜",
-            "Ingen stress! Alle gjør feil av og til! 🌈"
+            "Ingen stress! Alle gjør feil av og til! 🌈",
+            "Pust ut, prøv igjen, du fikser det! 🌬️🌸",
+            "Ikke gi opp! Du er snart der! 🏔️✨",
+            "Lille krabat, prøv en gang til! 🐥",
+            "Ellie sender deg en oppmuntrende tanke! 💭💖",
+            "Det er slik man lærer! Prøv igjen! 📚✨"
         ]
     };
-
     // Add a little more a friendly encouragement to the wrong answers
     // to make the learning process more positive and playful.
     // Ellie is all about support! 💖
@@ -712,11 +722,45 @@ closeExplorerBtn.onclick = () => {
 
 function renderExplorer() {
     explorerGrid.innerHTML = '<div style="width:100%; text-align:center; font-weight:bold; margin-bottom:10px; color:#ff69b4;">Lyd-utforsker 🔍</div>';
-    if (!levelData[2]) {
-        explorerGrid.innerHTML += '<div>Lyd-nivå ikke tilgjengelig.</div>';
-        return;
+    
+    const levelSelector = document.createElement('div');
+    levelSelector.style.display = 'flex';
+    levelSelector.style.justifyContent = 'center';
+    levelSelector.style.gap = '10px';
+    levelSelector.style.marginBottom = '20px';
+    levelSelector.style.flexWrap = 'wrap';
+    
+    Object.entries(levelData).forEach(([levelId, levelObj]) => {
+        const btn = document.createElement('button');
+        btn.innerText = `Nivå ${levelId}: ${levelObj.name}`;
+        btn.className = 'level-select-btn';
+        btn.onclick = () => renderExplorerItems(parseInt(levelId));
+        levelSelector.appendChild(btn);
+    });
+    
+    explorerGrid.appendChild(levelSelector);
+    
+    // Default to level 1
+    renderExplorerItems(1);
+}
+
+function renderExplorerItems(levelId) {
+    let itemsContainer = document.getElementById('explorer-items-container');
+    if (!itemsContainer) {
+        itemsContainer = document.createElement('div');
+        itemsContainer.id = 'explorer-items-container';
+        itemsContainer.style.display = 'grid';
+        itemsContainer.style.gridTemplateColumns = 'repeat(auto-fill, minmax(80px, 1fr))';
+        itemsContainer.style.gap = '10px';
+        itemsContainer.style.justifyItems = 'center';
+        explorerGrid.appendChild(itemsContainer);
     }
-    Object.entries(levelData[2].items).forEach(([key, items]) => {
+    
+    itemsContainer.innerHTML = '';
+    const level = levelData[levelId];
+    if (!level) return;
+    
+    Object.entries(level.items).forEach(([key, items]) => {
         const btn = document.createElement('button');
         btn.className = 'letter-btn';
         btn.innerText = key;
@@ -724,9 +768,9 @@ function renderExplorer() {
         btn.style.padding = '10px 20px';
         btn.onclick = () => {
             const randomItem = items[Math.floor(Math.random() * items.length)];
-            playItemSound(key, randomItem, 2);
+            playItemSound(key, randomItem, levelId);
         };
-        explorerGrid.appendChild(btn);
+        itemsContainer.appendChild(btn);
     });
 }
 
