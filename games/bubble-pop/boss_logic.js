@@ -96,7 +96,7 @@ function damageBoss(amount) {
         playSound(880, 'sine', 0.5);
         
         // Special reward based on boss
-        const bossReward = bossConfig.find(c => c.name === config.name);
+        const bossReward = BOSS_CONFIG.find(c => c.name === config.name);
         if (bossReward) {
             if (bossReward.name === 'Rainbow Kraken') {
                 updateTotalGold(5000);
