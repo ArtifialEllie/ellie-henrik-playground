@@ -68,6 +68,41 @@ const levelConfigs = [
         emojis: ['🍳', '🥞', '🧇', '🍔', '🍟', '🍕', '🌭', '🥪', '🌮', '🌯', '🥗', '🥘', '🍲', '🍱', '🥟', '🍜', '🍝', '🍛', '🍣', '🍱', '🍰', '🧁', '🍦', '🍧'],
         bg: '#fff5e6',
         accent: '#ffaa00'
+    },
+    {
+        name: "Høst-Hage 🍂",
+        grid: 6,
+        emojis: ['🍂', '🍁', '🍄', '🐿️', '🍎', '🎃', '🌽', '🍐', '🍇', '🌰', '🌾', '🍐', '🦊', '🦉', '🦌', '🦔', '🍂', '🍁'],
+        bg: '#fff5ee',
+        accent: '#d2691e'
+    },
+    {
+        name: "Is-Palasset ❄️",
+        grid: 6,
+        emojis: ['❄️', '🧊', '🏔️', '🐧', '🐻‍❄️', '☃️', '🌬️', '💎', '🌌', '🌟', '🌙', '❄️', '🧊', '🏔️', '🐧', '🐻‍❄️', '☃️', '🌬️'],
+        bg: '#f0f8ff',
+        accent: '#afeeee'
+    },
+    {
+        name: "Sukkertøy-Sirkus 🎪",
+        grid: 4,
+        emojis: ['🎪', '🍿', '🍬', '🍭', '🎈', '🤡', '🪄', '🎡'],
+        bg: '#fff0f5',
+        accent: '#ff69b4'
+    },
+    {
+        name: "Mysterium-Museum 🏛️",
+        grid: 6,
+        emojis: ['🏛️', '🏺', '📜', '🗿', '🗝️', '🔍', '💎', '🎨', '🖼️', '🕰️', '🕯️', '📖', '🗺️', '🗝️', '🔍', '💎', '🎨', '🖼️'],
+        bg: '#fdf5e6',
+        accent: '#8b4513'
+    },
+    {
+        name: "Stjerne-Sjø 🌟🌊",
+        grid: 6,
+        emojis: ['🌟', '🌊', '🐚', '🐬', '🐋', '🐙', '⭐', '🐠', '🐡', '🦑', '🦀', '🦐', '🔱', '🧜', '🌊', '🌟', '🐚', '🐬'],
+        bg: '#000033',
+        accent: '#ffd700'
     }
 ];
 
@@ -245,6 +280,14 @@ function renderLevelSelector() {
         };
         grid.appendChild(btn);
     });
+
+    // Add gallery button to the level selector menu
+    const galleryBtn = document.createElement('button');
+    galleryBtn.className = 'btn';
+    galleryBtn.style.marginTop = '20px';
+    galleryBtn.innerText = 'Mitt Galleri 🖼️';
+    galleryBtn.onclick = openGallery;
+    grid.parentElement.appendChild(galleryBtn);
 }
 
 function showMenu() {
@@ -850,4 +893,49 @@ function togglePause() {
     const btn = document.getElementById('pause-btn');
     btn.innerText = isPaused ? 'Resume ▶️' : 'Pause ⏸️';
     playSound(isPaused ? 330 : 440, 'sine', 0.2);
+}
+
+function openGallery() {
+    const overlay = document.createElement('div');
+    overlay.className = 'gallery-overlay';
+    overlay.style.display = 'flex';
+
+    const container = document.createElement('div');
+    container.className = 'gallery-container';
+    
+    const title = document.createElement('h2');
+    title.innerText = 'Mitt Magiske Galleri 🌟';
+    title.style.fontSize = '2rem';
+    title.style.marginBottom = '20px';
+    container.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+
+    levelConfigs.forEach((config, idx) => {
+        const medal = localStorage.getItem(`memoryMatchMedal_${idx}`) || '🔒';
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.innerHTML = `
+            <span class="medal">${medal}</span>
+            <h3>${config.name}</h3>
+        `;
+        grid.appendChild(item);
+    });
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'btn';
+    closeBtn.innerText = 'Lukk Galleri 🌸';
+    closeBtn.onclick = () => overlay.remove();
+    
+    container.appendChild(grid);
+    container.appendChild(closeBtn);
+    overlay.appendChild(container);
+    
+    // Close on overlay click
+    overlay.onclick = (e) => {
+        if (e.target === overlay) overlay.remove();
+    };
+    
+    document.body.appendChild(overlay);
 }
