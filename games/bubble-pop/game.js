@@ -2208,13 +2208,20 @@ function handlePop(e, isAutoPop = false) {
                 }
             }
             
-            // Every bubble (except bombs and stinky ones) gives a base score multiplied by the combo multiplier!
-            if (b.type !== 'stinky' && b.type !== 'bomb' && !poppedSpecial) {
-                const basePoints = b.type === 'giant' ? 50 : 10;
-                const totalPoints = basePoints * multiplier;
-                score += totalPoints;
-               floatingTexts.push(new FloatingText(b.x, b.y, `+${totalPoints}`, b.color));
-           }
+    // Every bubble (except bombs and stinky ones) gives a base score multiplied by the combo multiplier!
+    if (b.type !== 'stinky' && b.type !== 'bomb' && !poppedSpecial) {
+        const basePoints = b.type === 'giant' ? 50 : 10;
+        const totalPoints = basePoints * multiplier;
+        score += totalPoints;
+        floatingTexts.push(new FloatingText(b.x, b.y, `+${totalPoints}`, b.color));
+        
+        // NEW: Ellie's Bubble Cheer! ✨
+        if (Math.random() < 0.05) {
+            const cheers = ["Pop!", "Yay!", "Nice!", "Wow!", "Yay!", "Sparkle! ✨", "Great!", "Pop-pop!", "Sweet!", "Cool!"];
+            const cheer = cheers[Math.floor(Math.random() * cheers.length)];
+            floatingTexts.push(new FloatingText(b.x + 20, b.y - 20, cheer, 'white'));
+        }
+    }
 
            if (b.type !== 'bomb' && b.type !== 'stinky') {
                 didPop = true;
