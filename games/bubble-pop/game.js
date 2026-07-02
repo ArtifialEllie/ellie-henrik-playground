@@ -82,6 +82,7 @@ function updateQuest() {
     if (!quest) {
         questText.innerText = 'All Quests Complete! 🏆';
         questFill.style.width = '100%';
+        questText.style.color = 'gold';
         return;
     }
 
@@ -126,12 +127,30 @@ function completeQuest() {
     updateTotalGold(quest.rewardGold);
     
     floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, `QUEST COMPLETE! +${quest.reward} 🌟`, 'gold'));
+    createParticles(canvasWidth / 2, canvasHeight / 2, 'gold', 20);
     playSound(880, 'sine', 0.3);
     
     currentQuest++;
     localStorage.setItem('bubblePopQuest', currentQuest);
     updateQuest();
     updateScore();
+}
+
+function createParticles(x, y, color, count) {
+    for (let i = 0; i < count; i++) {
+        particles.push(new Particle(x, y, color));
+    }
+}
+
+function createAlert(id, text) {
+    const alert = document.getElementById(id);
+    if (alert) {
+        alert.innerText = text;
+        alert.style.display = 'block';
+        setTimeout(() => {
+            alert.style.display = 'none';
+        }, 3000);
+    }
 }
 
 function updateScore() {

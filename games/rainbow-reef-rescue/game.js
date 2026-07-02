@@ -48,7 +48,17 @@ const ellieFeedback = {
         "Deep sea delight! You're great! 🌊",
         "Wow! You're a rescue master! 🏆",
         "Pure magic under the sea! ✨",
-        "Your kindness shines like a pearl! 🐚"
+        "Your kindness shines like a pearl! 🐚",
+        "You're making the ocean smile! 😊🌊",
+        "A wave of happiness! You're great! 🌊✨",
+        "Bubbling with excitement! You did it! 🫧💖",
+        "The reef is glowing thanks to you! 🌟🐠",
+        "Splendid swimming! A true hero! 🐬✨",
+        "You've got the magic touch! 🪄🐠",
+        "Heart of gold, heart of the ocean! 💛🌊",
+        "Simply marvelous rescue! 🌈⭐",
+        "You're a shimmering beacon of hope! 💎✨",
+        "The fishies love you! 🐠🥰"
     ],
     companionHelp: [
         "Look! Your fishy friend helped! 🐠✨",
@@ -61,7 +71,13 @@ const ellieFeedback = {
         "More friends to save! 🐠",
         "Super swimmer! ⚡",
         "You're diving deep into success! 🌊",
-        "Unbelievable skills! ✨"
+        "Unbelievable skills! ✨",
+        "You're ascending the reef! 🐠⬆️",
+        "Deeper and better! Keep going! 🌊🚀",
+        "A true master of the currents! 🌊👑",
+        "Your rescue power is growing! ⚡🌟",
+        "Absolutely amazing progress! 🌈✨",
+        "You're a diving legend in the making! 🐬🏆"
     ]
 };
 
@@ -413,6 +429,109 @@ class Pearl {
     }
 }
 
+class Bubble {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + this.radius;
+        this.radius = Math.random() * 10 + 5;
+        this.speed = Math.random() * 1 + 0.5;
+        this.vx = (Math.random() - 0.5) * 0.5;
+    }
+    update() {
+        this.y -= this.speed;
+        this.x += this.vx;
+        if (this.y < -this.radius) {
+            this.y = canvas.height + this.radius;
+            this.x = Math.random() * canvas.width;
+        }
+    }
+    draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(this.x - this.radius * 0.3, this.y - this.radius * 0.3, this.radius * 0.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+class Seaweed {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height;
+        this.height = Math.random() * 100 + 50;
+        this.width = Math.random() * 10 + 5;
+        this.offset = Math.random() * Math.PI * 2;
+        this.color = `hsl(${120 + Math.random() * 40}, 70%, ${30 + Math.random() * 20}%)`;
+    }
+    draw(time) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        const sway = Math.sin(time * 0.002 + this.offset) * 20;
+        ctx.quadraticCurveTo(this.x + sway, this.y - this.height / 2, this.x, this.y - this.height);
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = this.width;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.restore();
+    }
+}
+
+class BossBubble {
+    constructor(x, y, targetX, targetY) {
+        this.x = x;
+        this.y = y;
+        this.radius = 12;
+        const angle = Math.atan2(targetY - y, targetX - x);
+        this.speed = 3;
+        this.vx = Math.cos(angle) * this.speed;
+        this.vy = Math.sin(angle) * this.speed;
+        this.life = 300;
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life--;
+    }
+    draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(139, 0, 0, 0.6)';
+        ctx.strokeStyle = 'darkred';
+        ctx.lineWidth = 2;
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+    }
+}
+
+class Coral {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 20 + 10;
+        this.color = `hsl(${Math.random() * 360}, 60%, 60%)`;
+    }
+    draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+    }
+}
+
 function spawnEntities(isInitial = false) {
     friends = [];
     enemies = [];
@@ -529,6 +648,19 @@ function checkCollisions() {
         const randomType = types[Math.floor(Math.random() * types.length)];
         playerStatus[randomType.toLowerCase()] = 300;
         showFloatingText(`Bonus ${randomType}! ✨`, player.x, player.y - 40);
+    }
+    
+    // NEW: Combo Milestones for rescue
+    if (combo > 0 && combo % 5 === 0) {
+        showFloatingText(`Nice! x${combo} 🌸`, player.x, player.y - 20);
+        playSound(600 + combo * 10, 'sine', 0.1);
+    }
+
+    // NEW: Extra points for rescue streaks
+    const streakBonus = Math.floor(combo / 5) * 20;
+    score += streakBonus;
+    if (streakBonus > 0) {
+        showFloatingText(`Streak Bonus: +${streakBonus} 💎`, player.x, player.y - 80);
     }
 
             friend.reset();

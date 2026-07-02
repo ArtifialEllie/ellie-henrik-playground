@@ -176,7 +176,14 @@ var levelData = {
             "Du gjør dette så lett! For en geni! 🧠💖",
             "Boom! Der satt den! 💥",
             "Sykest! Du er helt rå på bokstaver! 🏄‍♀️",
-            "Ellie danser av glede nå! 💃✨"
+            "Ellie danser av glede nå! 💃✨",
+            "Du er en ekte magiker med bokstaver! 🪄✨",
+            "Helt utrolig! Du flyr gjennom dette! 🎈🚀",
+            "Du er så flink at stjernene blinker for deg! 🌟💖",
+            "Kjempebra! Du har helt kontroll på lydene! 🎧🌈",
+            "Wow! Du er jo en bokstav-superhelt! 🦸‍♂️✨",
+            "Helt fantastisk! Du gjør meg så glad! 🥰🌸",
+            "Suksess! Du er en ekte mester! 🏆✨"
         ],
         wrong: [
             "Nesten! Prøv en gang til, du klarer det! 💪",
@@ -201,7 +208,14 @@ var levelData = {
             "Ikke gi opp! Du er snart der! 🏔️✨",
             "Lille krabat, prøv en gang til! 🐥",
             "Ellie sender deg en oppmuntrende tanke! 💭💖",
-            "Det er slik man lærer! Prøv igjen! 📚✨"
+            "Det er slik man lærer! Prøv igjen! 📚✨",
+            "Ingen fare! Selv Ellie gjør feil av og til! 🌸",
+            "Nesten! Lytt en gang til, så finner vi det! 👂✨",
+            "Helt innafor! Prøv en annen knapp, du er nær! 🌈",
+            "Pust ut, smil, og prøv igjen! Du fikser det! 😊✨",
+            "Lille venn, bare et lite forsøk til! 🍭",
+            "Ikke gi opp nå! Du er nesten i mål! 🚀",
+            "Det var en lure-bokstav! Prøv igjen! 😜✨"
         ]
     };
     // Add a little more a friendly encouragement to the wrong answers
@@ -578,6 +592,132 @@ function spawnStarParticles() {
     }
 }
 
+function levelUp() {
+    const banner = document.getElementById('level-up-banner');
+    if (banner) {
+        banner.style.display = 'block';
+        setTimeout(() => {
+            banner.style.display = 'none';
+        }, 3000);
+    }
+    currentLevel++;
+    localStorage.setItem('bokstavspillLevel', currentLevel);
+    updateStatus();
+}
+
+function updateProgressBar() {
+    const bar = document.getElementById('progress-bar');
+    if (!bar) return;
+    if (!levelData[currentLevel]) return;
+    const pool = levelData[currentLevel].items;
+    
+    let totalItemsInLevel = 0;
+    let unlockedItemsInLevel = 0;
+
+    Object.entries(pool).forEach(([letter, items]) => {
+        totalItemsInLevel += items.length;
+        items.forEach(item => {
+            if (unlockedItems.includes(`${letter}_${item.name}`)) {
+                unlockedItemsInLevel++;
+            }
+        });
+    });
+    const progress = totalItemsInLevel > 0 ? (unlockedItemsInLevel / totalItemsInLevel) * 100 : 0;
+    bar.style.width = `${progress}%`;
+}
+
+function triggerBonusRound() {
+    const banner = document.getElementById('bonus-banner');
+    if (banner) {
+        banner.style.display = 'block';
+        setTimeout(() => {
+            banner.style.display = 'none';
+        }, 2000);
+    }
+    totalStars += 5;
+    localStorage.setItem('bokstavspillStars', totalStars);
+    updateStatus();
+    playSfx('correct');
+}
+
+function spawnConfetti() {
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.position = 'absolute';
+        confetti.style.zIndex = '1000';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+    }
+}
+
+function renderCollection() {
+    const container = document.getElementById('collection');
+    if (!container) return;
+    container.innerHTML = '<div style="width:100%; text-align:center; font-weight:bold; margin-bottom:20px; color:#ff69b4; font-size:1.5rem;">Min Samling 🦄</div>';
+    
+    const grid = document.createElement('div');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(100px, 1fr))';
+    grid.style.gap = '15px';
+    grid.style.padding = '20px';
+
+    const allItems = [];
+    const seenIds = new Set();
+
+    Object.entries(levelData).forEach(([levelId, levelObj]) => {
+        Object.entries(levelObj.items).forEach(([letter, items]) => {
+            items.forEach(item => {
+                const id = `${letter}_${item.name}`;
+                if (!seenIds.has(id)) {
+                    allItems.push({ id, letter, name: item.name, emoji: item.emoji });
+                    seenIds.add(id);
+                }
+            });
+        });
+    });
+
+    allItems.sort((a, b) => a.letter.localeCompare(b.letter));
+
+    allItems.forEach(item => {
+        const itemEl = document.createElement('div');
+        const isUnlocked = unlockedItems.includes(item.id);
+        itemEl.className = `collection-item ${isUnlocked ? 'unlocked' : ''}`;
+        
+        itemEl.innerHTML = `
+            <div style="font-size:2rem;">${isUnlocked ? item.emoji : '❓'}</div>
+            <div style="font-size:0.8rem;">${isUnlocked ? item.name : '???'}</div>
+        `;
+
+        if (isUnlocked) {
+            itemEl.style.cursor = 'pointer';
+            itemEl.onclick = () => {
+                for (const [levelId, levelObj] of Object.entries(levelData)) {
+                    for (const [letter, items] of Object.entries(levelObj.items)) {
+                        const foundItem = items.find(i => `${letter}_${i.name}` === item.id);
+                        if (foundItem) {
+                            playItemSound(letter, foundItem, parseInt(levelId));
+                            itemEl.style.transform = 'scale(1.2)';
+                            setTimeout(() => itemEl.style.transform = 'scale(1)', 200);
+                            break;
+                        }
+                    }
+                }
+            };
+        }
+
+        grid.appendChild(itemEl);
+    });
+    container.appendChild(grid);
+}
+
 function updateStatus() {
     levelText.innerText = `Nivå: ${currentLevel} (${levelData[currentLevel].name})`;
     streakText.innerText = `Streak: ${streak} 🔥`;
@@ -603,6 +743,12 @@ function updateBadges() {
     if (totalStars >= 200) badges.push('Galaktisk Samler 🌌');
     if (bestStreak >= 50) badges.push('Legendarisk Lyd-helt 👑');
     if (unlockedItems.length >= 100) badges.push('Kunnskaps-arkiv 📖');
+    if (totalStars >= 500) badges.push('Stjerne-Keiser 👑⭐');
+    if (bestStreak >= 100) badges.push('Uendelig Streak ♾️🔥');
+    if (unlockedItems.length >= 200) badges.push('Bokstav-Bibliotekar 🏛️📚');
+    if (totalStars >= 1000) badges.push('Kosmisk Lys 🌌✨');
+    if (bestStreak >= 10) badges.push('Combo-Kongen 💥');
+    if (currentLevel === 3 && unlockedItems.length >= 50) badges.push('Lyd-Lærling 🎓');
     
     badges.forEach(b => {
         const span = document.createElement('span');
@@ -868,7 +1014,6 @@ function renderExplorerItems(levelId) {
             speak("Magisk hjelp! Jeg har fjernet noen av de feil bokstavene for deg! ✨");
             
             // Reset powerup progress
-            streak = 0; 
             powerupProgress = 0;
             updatePowerupProgress();
             updateStatus();
