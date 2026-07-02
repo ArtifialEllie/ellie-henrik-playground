@@ -706,10 +706,12 @@ function start() {
     currentLevel = 1;
     difficultyMultiplier = 1;
     lastBossTriggerCount = 0;
+    bossActive = false;
+    boss = null;
+    bossBubbles = [];
     levelElement.innerText = `Level: 1`;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     rescuedCount = 0;
-    playerStatus.timeWarp = 0;
     combo = 0;
     scoreElement.innerText = `Pearls: 0`;
     rescuedElement.innerText = `Friends Rescued: 0`;
@@ -717,6 +719,8 @@ function start() {
     playerStatus.timeWarp = 0;
     playerStatus.turbo = 0;
     playerStatus.invisibility = 0;
+    playerStatus.magnet = 0;
+    playerStatus.freeze = 0;
     overlay.style.opacity = '0';
     overlay.style.pointerEvents = 'none';
     companion = new Companion();
