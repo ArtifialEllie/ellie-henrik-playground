@@ -57,5 +57,4 @@ function completeQuest() {
     currentQuest++;
     localStorage.setItem('bokstavspillQuest', currentQuest);
     updateQuest();
-    updateStatus();
 }

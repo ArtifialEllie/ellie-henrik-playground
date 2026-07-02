@@ -28,8 +28,8 @@ function updateProgressBar() {
             }
         });
     });
-
-    bar.style.width = `${(unlockedItemsInLevel / totalItemsInLevel) * 100}%`;
+    const progress = totalItemsInLevel > 0 ? (unlockedItemsInLevel / totalItemsInLevel) * 100 : 0;
+    bar.style.width = `${progress}%`;
 }
 
 function triggerBonusRound() {

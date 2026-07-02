@@ -45,7 +45,10 @@ const ellieFeedback = {
         "Bubbles of joy! You did it! 🫧",
         "A shimmering success! 💎",
         "You're a natural sea-saver! 🐬",
-        "Deep sea delight! You're great! 🌊"
+        "Deep sea delight! You're great! 🌊",
+        "Wow! You're a rescue master! 🏆",
+        "Pure magic under the sea! ✨",
+        "Your kindness shines like a pearl! 🐚"
     ],
     companionHelp: [
         "Look! Your fishy friend helped! 🐠✨",
@@ -138,6 +141,7 @@ class Fish {
         this.speed = this.isEnemy ? (2 + Math.random() * 2) : (1 + Math.random() * 1.5);
         if (!this.isEnemy && this.type === 'FAST') this.speed *= 1.8;
         if (!this.isEnemy && this.type === 'RARE') this.speed *= 0.7;
+        this.baseSpeed = this.speed;
 
         this.angle = Math.atan2(player.y - this.y, player.x - this.x);
         this.color = this.isEnemy ? '#4B0082' : 
@@ -726,6 +730,9 @@ function gameLoop() {
         tideX = 0;
         tideY = 0;
         player.speed = player.baseSpeed;
+        friends.forEach(f => {
+            f.speed = f.baseSpeed;
+        });
     }
 
     // Update combo timer
@@ -738,19 +745,40 @@ function gameLoop() {
 
     // Update Powerup HUD
     const hud = document.getElementById('powerup-hud');
-    hud.innerHTML = '';
-    const activePowerups = [
-        { id: 'SHIELD', emoji: '🛡️', active: playerStatus.shield > 0 },
-        { id: 'TURBO', emoji: '⚡', active: playerStatus.turbo > 0 },
-        { id: 'INVISIBILITY', emoji: '👻', active: playerStatus.invisibility > 0 },
-        { id: 'MAGNET', emoji: '🧲', active: playerStatus.magnet > 0 },
-        { id: 'FREEZE', emoji: '❄️', active: playerStatus.freeze > 0 },
+    if (hud && hud.children.length === 0) {
+        const activePowerups = [
+            { id: 'SHIELD', emoji: '🛡️' },
+            { id: 'TURBO', emoji: '⚡' },
+            { id: 'INVISIBILITY', emoji: '👻' },
+            { id: 'MAGNET', emoji: '🧲' },
+            { id: 'FREEZE', emoji: '❄️' },
+        ];
+        activePowerups.forEach(pu => {
+            const div = document.createElement('div');
+            div.id = `pu-icon-${pu.id}`;
+            div.className = 'powerup-icon';
+            div.innerText = pu.emoji;
+            hud.appendChild(div);
+        });
+    }
+    
+    const powerupConfigs = [
+        { id: 'SHIELD', key: 'shield' },
+        { id: 'TURBO', key: 'turbo' },
+        { id: 'INVISIBILITY', key: 'invisibility' },
+        { id: 'MAGNET', key: 'magnet' },
+        { id: 'FREEZE', key: 'freeze' },
     ];
-    activePowerups.forEach(pu => {
-        const div = document.createElement('div');
-        div.className = `powerup-icon ${pu.active ? 'active' : ''}`;
-        div.innerText = pu.emoji;
-        hud.appendChild(div);
+    
+    powerupConfigs.forEach(cfg => {
+        const el = document.getElementById(`pu-icon-${cfg.id}`);
+        if (el) {
+            if (playerStatus[cfg.key] > 0) {
+                el.classList.add('active');
+            } else {
+                el.classList.remove('active');
+            }
+        }
     });
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -936,4 +964,7 @@ function togglePause() {
     const btn = document.getElementById('pause-btn');
     if (btn) btn.innerText = isPaused ? 'Resume ▶️' : 'Pause ⏸️';
     playSound(isPaused ? 330 : 440, 'sine', 0.2);
+    if (!isPaused) {
+        requestAnimationFrame(gameLoop);
+    }
 }

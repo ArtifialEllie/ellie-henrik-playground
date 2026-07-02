@@ -7,11 +7,11 @@ const levelData = {
             'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cykel', emoji: '🚲' }, { name: 'Camel', emoji: '🐫' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }],
             'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }],
             'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }],
-            'F': [{ name: 'Fisk', emoji: '🐟' }, { name: 'Fugl', emoji: '🐦' }, { name: 'Frosk', emoji: '🐸' }, { name: 'Fjell', emoji: '🏔️' }, { name: 'Frukt', emoji: '🍐' }, { name: 'Flue', emoji: '🪰' }, { name: 'Flagg', emoji: '🚩' }, { name: 'Farge', emoji: '🎨' }],
+            'F': [{ name: 'Fisk', emoji: '🐟' }, { name: 'Fugl', emoji: '🐦' }, { name: 'Frosk', emoji: '🐸' }, { name: 'Fjell', emoji: '🏔️' }, { name: 'Frukt', emoji: '🍐' }, { name: 'Flue', emoji: '🪰' }, { name: 'Flagg', emoji: '🚩' }, { name: 'Farge', emoji: '🎨' }, { name: 'Fløyte', emoji: '🪈' }],
             'G': [{ name: 'Giraff', emoji: '🦒' }, { name: 'Gresskar', emoji: '🎃' }, { name: 'Gule', emoji: '💛' }, { name: 'Gris', emoji: '🐷' }, { name: 'Gave', emoji: '🎁' }, { name: 'Gull', emoji: '💰' }, { name: 'Gress', emoji: '🌿' }, { name: 'Gitar', emoji: '🎸' }],
             'H': [{ name: 'Hund', emoji: '🐶' }, { name: 'Hest', emoji: '🐴' }, { name: 'Hatt', emoji: '🎩' }, { name: 'Hval', emoji: '🐋' }, { name: 'Hjerte', emoji: '❤️' }, { name: 'Hus', emoji: '🏠' }, { name: 'Hanske', emoji: '🧤' }, { name: 'Honeykake', emoji: '🍯' }],
             'I': [{ name: 'Igle', emoji: '🐛' }, { name: 'Is', emoji: '🍦' }, { name: 'Isbjørn', emoji: '🐻‍❄️' }, { name: 'Ild', emoji: '🔥' }, { name: 'Ibis', emoji: '🐦' }],
-            'J': [{ name: 'Jaguar', emoji: '🐆' }, { name: 'Juletre', emoji: '🎄' }, { name: 'Jordbær', emoji: '🍓' }, { name: 'Jernbane', emoji: '🚂' }, { name: 'Jakke', emoji: '🧥' }, { name: 'Jojo', emoji: '🪀' }, { name: 'Jern', emoji: '⛓️' }],
+            'J': [{ name: 'Jaguar', emoji: '🐆' }, { name: 'Juletre', emoji: '🎄' }, { name: 'Jordbær', emoji: '🍓' }, { name: 'Jernbane', emoji: '🚂' }, { name: 'Jakke', emoji: '🧥' }, { name: 'Jojo', emoji: '🪀' }, { name: 'Jern', emoji: '⛓️' }, { name: 'Julelys', emoji: '💡' }],
             'K': [{ name: 'Katt', emoji: '🐱' }, { name: 'Kake', emoji: '🍰' }, { name: 'Kanin', emoji: '🐰' }, { name: 'Ko', emoji: '🐮' }, { name: 'Kameleon', emoji: '🦎' }, { name: 'Krone', emoji: '👑' }, { name: 'Kopp', emoji: '☕' }, { name: 'Klovn', emoji: '🤡' }],
             'L': [{ name: 'Løve', emoji: '🦁' }, { name: 'Lam', emoji: '🐑' }, { name: 'Lilla', emoji: '💜' }, { name: 'Laks', emoji: '🐟' }, { name: 'Lykke', emoji: '🍀' }, { name: 'Lampe', emoji: '💡' }, { name: 'Lønn', emoji: '🍁' }],
             'M': [{ name: 'Mus', emoji: '🐭' }, { name: 'Melon', emoji: '🍈' }, { name: 'Måne', emoji: '🌙' }, { name: 'Maur', emoji: '🐜' }, { name: 'Mat', emoji: '🍱' }, { name: 'Moped', emoji: '🛵' }, { name: 'Mango', emoji: '🥭' }],
@@ -24,7 +24,7 @@ const levelData = {
             'U': [{ name: 'Ugle', emoji: '🦉' }, { name: 'Ur', emoji: '⌚' }, { name: 'Underbukse', emoji: '🩲' }, { name: 'Ulv', emoji: '🐺' }, { name: 'Ull', emoji: '🧶' }, { name: 'Utgang', emoji: '🚪' }, { name: 'UFO', emoji: '🛸' }],
             'V': [{ name: 'Vannlilje', emoji: '🪷' }, { name: 'Vaffel', emoji: '🧇' }, { name: 'Vinter', emoji: '❄️' }, { name: 'Vann', emoji: '💧' }, { name: 'Vogn', emoji: '🛒' }, { name: 'Vind', emoji: '💨' }, { name: 'Vampyr', emoji: '🧛' }],
             'Y': [{ name: 'Yak', emoji: '🐂' }, { name: 'Ytterdør', emoji: '🚪' }, { name: 'Yoyo', emoji: '🪀' }, { name: 'Yoghurt', emoji: '🍦' }, { name: 'Ymse', emoji: '🌀' }],
-            'Z': [{ name: 'Zebra', emoji: '🦓' }, { name: 'Zipp', emoji: '🤐' }, { name: 'Zulu', emoji: '🇿🇼' }, { name: 'Zink', emoji: '⚙️' }, { name: 'Zen', emoji: '🧘' }, { name: 'Zoom', emoji: '🔍' }],
+            'Z': [{ name: 'Zebra', emoji: '🦓' }, { name: 'Zipp', emoji: '🤐' }, { name: 'Zulu', emoji: '🇿🇼' }, { name: 'Zink', emoji: '⚙️' }, { name: 'Zen', emoji: '🧘' }, { name: 'Zoom', emoji: '🔍' }, { name: 'Zink-plate', emoji: '⬜' }],
             'W': [{ name: 'Waffle', emoji: '🧇' }, { name: 'Web', emoji: '🕸️' }, { name: 'Wifi', emoji: '📶' }, { name: 'Walkman', emoji: '🎧' }, { name: 'Watt', emoji: '💡' }],
             'X': [{ name: 'Xylofon', emoji: '🎹' }, { name: 'X-ray', emoji: '🩻' }, { name: 'Xenia', emoji: '👩' }, { name: 'Xenon', emoji: '💡' }, { name: 'Xylitol', emoji: '🍬' }],
             'Q': [{ name: 'Quiz', emoji: '❓' }, { name: 'Quiche', emoji: '🥧' }, { name: 'Qatar', emoji: '🇶🇦' }, { name: 'Quinoa', emoji: '🌾' }, { name: 'Quark', emoji: '🧀' }, { name: 'Quartz', emoji: '💎' }],
@@ -142,6 +142,7 @@ const levelData = {
     let currentItem = '';
     let currentRoundItem = null;
     let totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
+    let roundStartTime = 0;
    let lastItem = '';
    let isProcessing = false;
    let currentRoundId = 0;
@@ -159,14 +160,18 @@ const levelData = {
             "Ja! Du traff blink! 🎯",
             "Utrolig! Du er en ekte bokstav-mester! 📚",
             "Helt perfekt! Du er helt rå! 🌟",
-           "Super! Du får en virtuell klem! 🤗",
-           "Fantastisk! Du er ustopperlig! ⚡",
-           "Ja ja ja! Du er en ekte proff! 🎓",
-           "Helt magisk! Du stråler! ✨",
-           "Oi! Se på deg! En ekte bokstav-helt! 🦸‍♀️",
-           "Sukkertopp! Det var helt riktig! 🍭",
-           "Du er så flink at jeg nesten hopper av glede! 🐰"
-       ],
+            "Super! Du får en virtuell klem! 🤗",
+            "Fantastisk! Du er ustopperlig! ⚡",
+            "Ja ja ja! Du er en ekte proff! 🎓",
+            "Helt magisk! Du stråler! ✨",
+            "Oi! Se på deg! En ekte bokstav-helt! 🦸‍♀️",
+            "Sukkertopp! Det var helt riktig! 🍭",
+            "Du er så flink at jeg nesten hopper av glede! 🐰",
+            "Helt utrolig! Du har stålkontroll! 💎",
+            "Kjempebra! Du lyser opp dagen min! ☀️",
+            "Oi! Du er jo en ekte lyd-trollmann! 🪄",
+            "Heia heia! Dette går jo som smurt! 🧈"
+        ],
         wrong: [
             "Nesten! Prøv en gang til, du klarer det! 💪",
             "Ikke helt, men du er på god vei! ✨",
@@ -182,9 +187,12 @@ const levelData = {
             "Lille venn, prøv en gang til! 🌟",
             "Du er så nær! Bare ett lite forsøk til! 🎈",
             "Ingenting er umulig for deg! Prøv igjen! ✨",
-            "Ellie tror på deg! Prøv en annen knapp! 💖"
+            "Ellie tror på deg! Prøv en annen knapp! 💖",
+            "Det var nesten! Prøv å lytte en gang til! 👂",
+            "Hehe, den lurte oss! Men vi prøver igjen! 😜",
+            "Ingen stress! Alle gjør feil av og til! 🌈"
         ]
-   };
+    };
 
     // Add a little more a friendly encouragement to the wrong answers
     // to make the learning process more positive and playful.
@@ -346,6 +354,7 @@ function speakPrompt() {
 }
 
    function nextRound() {
+       roundStartTime = Date.now();
        resultDiv.innerText = '';
        nameDiv.innerText = '';
        letterGrid.innerHTML = '';
@@ -408,6 +417,12 @@ function checkAnswer(letter, btn) {
    if(letter === currentItem) {
            btn.classList.add('correct');
            const rect = btn.getBoundingClientRect();
+           const elapsed = (Date.now() - roundStartTime) / 1000;
+           let speedBonus = 0;
+           if (elapsed < 3) {
+               speedBonus = 1;
+               floatingTexts.push(new FloatingText(rect.left + rect.width / 2, rect.top - 20, 'Súperrask! ⚡', '#ffeb3b'));
+           }
            spawnCorrectParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
            floatingTexts.push(new FloatingText(rect.left + rect.width / 2, rect.top, 'Super!', '#ff69b4'));
 
@@ -431,10 +446,10 @@ function checkAnswer(letter, btn) {
            createComboPopup(btn);
            }
            
-           playSfx('correct');
-           
-           totalStars++;
-        localStorage.setItem('bokstavspillStars', totalStars);
+            playSfx('correct');
+            
+            totalStars += (1 + speedBonus);
+            localStorage.setItem('bokstavspillStars', totalStars);
         const item = currentRoundItem;
         resultDiv.innerText = item.emoji;
 
@@ -570,6 +585,9 @@ function updateBadges() {
     if (currentLevel >= 2) badges.push('Lyd-utforsker 🎧');
     if (currentLevel >= 3) badges.push('Ord-ekspert 📚');
     if (bestStreak >= 20) badges.push('Uknuselig Streak 🏆');
+    if (totalStars >= 200) badges.push('Galaktisk Samler 🌌');
+    if (bestStreak >= 50) badges.push('Legendarisk Lyd-helt 👑');
+    if (unlockedItems.length >= 100) badges.push('Kunnskaps-arkiv 📖');
     
     badges.forEach(b => {
         const span = document.createElement('span');
@@ -595,9 +613,10 @@ function createBackgroundBubbles() {
            isProcessing = true;
            currentRoundId++; // Invalidate any pending nextRound calls
            speak(`Tiden er ute! Du klarte ${streak} riktige på rad! Fantastisk innsats!`);
-           if (streak > challengeHighScore) {
-               challengeHighScore = streak;
-            localStorage.setItem('bokstavspillChallengeHighScore', challengeHighScore);
+            if (streak > challengeHighScore) {
+                challengeHighScore = streak;
+                localStorage.setItem('bokstavspillChallengeHighScore', challengeHighScore);
+                highScoreDisplay.innerText = `Beste utfordring: ${challengeHighScore} 🔥`;
         }
         
         const endScreen = document.getElementById('challenge-end-screen');
@@ -693,6 +712,10 @@ closeExplorerBtn.onclick = () => {
 
 function renderExplorer() {
     explorerGrid.innerHTML = '<div style="width:100%; text-align:center; font-weight:bold; margin-bottom:10px; color:#ff69b4;">Lyd-utforsker 🔍</div>';
+    if (!levelData[2]) {
+        explorerGrid.innerHTML += '<div>Lyd-nivå ikke tilgjengelig.</div>';
+        return;
+    }
     Object.entries(levelData[2].items).forEach(([key, items]) => {
         const btn = document.createElement('button');
         btn.className = 'letter-btn';

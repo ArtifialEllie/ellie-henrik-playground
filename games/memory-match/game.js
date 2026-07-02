@@ -365,10 +365,12 @@ function startThemeParticles() {
 }
 
 function flipCard() {
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    if (isLockBoard || isPaused) return;
-    if (this === flippedCards[0]) return;
-    if (this.classList.contains('matched')) return;
+   if (audioCtx.state === 'suspended') audioCtx.resume();
+   if (isLockBoard || isPaused) return;
+   if (this === flippedCards[0]) return;
+   if (this.classList.contains('matched')) return;
+
+    if (moves === 0) updateEllieSpeech("Finn parene! Du klarer det! ✨");
 
     playSound(440, 'sine', 0.1);
     this.classList.add('flipped');
@@ -393,32 +395,34 @@ function checkMatch() {
     const [card1, card2] = flippedCards;
     const isMatch = card1.dataset.emoji === card2.dataset.emoji;
  
-    if (isMatch) {
-        if (card1.dataset.emoji === '🌈') {
-            // Rainbow Match! Pop all currently unmatched cards briefly
-            playSound(1000, 'sine', 0.4);
-            createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 'gold');
-            showFloatingText("RAINBOW MAGIC! 🌈✨", window.innerWidth / 2, window.innerHeight / 2);
-            
-            // Instead of popping, let's just give a huge combo boost and a peek!
-            combo += 5;
-            peeksLeft++;
-            updatePeekButton();
-        }
-        handleMatch();
-        disableCards();
-        matchHistory.push([...flippedCards]);
-    } else {
-        combo = 0;
-        updateComboBar();
-        unflipCards();
-        
-        // Small penalty for wrong match: shake the cards
-        flippedCards.forEach(card => {
-            card.classList.add('shake');
-            setTimeout(() => card.classList.remove('shake'), 400);
-        });
-    }
+   if (isMatch) {
+       if (card1.dataset.emoji === '🌈') {
+           // Rainbow Match! Pop all currently unmatched cards briefly
+           playSound(1000, 'sine', 0.4);
+           createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 'gold');
+           showFloatingText("RAINBOW MAGIC! 🌈✨", window.innerWidth / 2, window.innerHeight / 2);
+           
+           // Instead of popping, let's just give a huge combo boost and a peek!
+           combo += 5;
+           peeksLeft++;
+           updatePeekButton();
+       }
+       updateEllieSpeech("Yippie! Et par! ✨");
+       handleMatch();
+       disableCards();
+       matchHistory.push([...flippedCards]);
+   } else {
+       combo = 0;
+       updateComboBar();
+       unflipCards();
+       
+       // Small penalty for wrong match: shake the cards
+       flippedCards.forEach(card => {
+           card.classList.add('shake');
+           setTimeout(() => card.classList.remove('shake'), 400);
+       });
+       updateEllieSpeech("Nesten! Prøv igjen! 🌸");
+   }
 }
 
 function handleMatch() {
@@ -549,9 +553,19 @@ function activateFeverMode() {
 }
 
 function updateStats() {
-    document.getElementById('moves').textContent = moves;
-    document.getElementById('matches').textContent = matches;
-    document.getElementById('combo').textContent = combo;
+   document.getElementById('moves').textContent = moves;
+   document.getElementById('matches').textContent = matches;
+   document.getElementById('combo').textContent = combo;
+}
+
+function updateEllieSpeech(text) {
+    const speech = document.getElementById('ellie-speech');
+    if (speech) {
+        speech.innerText = text;
+        speech.style.animation = 'none';
+        speech.offsetHeight; // trigger reflow
+        speech.style.animation = 'bubble-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    }
 }
 
 function createSparkles(card) {
