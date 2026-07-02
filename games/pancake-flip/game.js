@@ -286,6 +286,12 @@ const canvas = document.getElementById('gameCanvas');
             activePancake.vy = -12 - Math.random() * 4;
             activePancake.vx = (Math.random() - 0.5) * 2;
             activePancake.vr = (Math.random() - 0.5) * 0.2;
+            
+            // Ellie's Encouragement! 🌸
+            const cheers = ["Hopp! 🥞", "Sving! ✨", "Flyy! 🎈", "Heia! 🚀", "Suksess! 🌟"];
+            const cheer = cheers[Math.floor(Math.random() * cheers.length)];
+            showFloatingText(cheer, activePancake.x + activePancake.width/2, activePancake.y, 'normal');
+            playSound(440, 'sine', 0.1);
         }
 
         function showFloatingText(text, x, y, style = 'normal') {
