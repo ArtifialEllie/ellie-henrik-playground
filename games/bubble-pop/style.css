@@ -346,4 +346,13 @@ h1 {
 @keyframes fallDown {
     from { transform: translateY(0); opacity: 1; }
     to { transform: translateY(100vh); opacity: 0; }
+*}
+
+.fever-mode {
+    animation: feverPulse 0.3s infinite alternate;
+}
+
+@keyframes feverPulse {
+    from { filter: saturate(1) contrast(1); }
+    to { filter: saturate(1.5) contrast(1.2) hue-rotate(10deg); }
 }

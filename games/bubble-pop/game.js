@@ -40,6 +40,7 @@ let isFrenzy = false;
 let isVortex = false;
 let isRibbonActive = false;
 let ribbon = { x: 0, y: 0, vx: 0, vy: 0 };
+let isFever = false;
 let isMagnetic = false;
 let isGlitterGala = false;
 let glitterGalaTimer = 0;
@@ -1572,6 +1573,20 @@ function updateCombo() {
     }
     comboContainer.style.display = combo > 0 ? 'block' : 'none';
     comboBar.style.width = `${Math.min(100, (combo / 20) * 100)}%`;
+
+    if (combo >= 20) {
+        isFever = true;
+        document.body.classList.add('fever-mode');
+        comboText.style.color = 'gold';
+        comboText.style.textShadow = '0 0 15px gold';
+    } else {
+        isFever = false;
+        document.body.classList.remove('fever-mode');
+        if (!comboShieldActive) {
+            comboText.style.color = '';
+            comboText.style.textShadow = '';
+        }
+    }
 
     if (combo > 1) {
         // Combo Milestones! ✨

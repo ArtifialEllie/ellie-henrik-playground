@@ -147,3 +147,9 @@ const TREATS = [
     { name: 'Rainbow Candy', emoji: '🍭', cost: 150, friendship: 50, energy: 50 },
     { name: 'Golden Fish', emoji: '🐟', cost: 500, friendship: 150, energy: 100 },
 ];
+
+const BOSS_MILESTONES = [
+    { score: 1000, text: 'The Stinky Behemoth awakes! 💨' },
+    { score: 5000, text: 'The Glitter Goliath descends! 💎' },
+    { score: 15000, text: 'THE RAINBOW KRAKEN RISES! 🐙🌈' },
+];

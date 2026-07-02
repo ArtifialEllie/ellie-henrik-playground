@@ -440,6 +440,7 @@ function spawnEntities(isInitial = false) {
     seaweeds = [];
     plankton = [];
     corals = [];
+    let magicCorals = [];
     
     for (let i = 0; i < 6; i++) friends.push(new Fish(false));
     for (let i = 0; i < 3 + Math.floor((score / 50) * 2); i++) enemies.push(new Fish(true));
@@ -447,6 +448,10 @@ function spawnEntities(isInitial = false) {
     for (let i = 0; i < 10; i++) seaweeds.push(new Seaweed());
     for (let i = 0; i < 50; i++) plankton.push(new Plankton());
     for (let i = 0; i < 8; i++) corals.push(new Coral());
+    for (let i = 0; i < 3; i++) {
+        const mc = new MagicCoral();
+        corals.push(mc);
+    }
 }
 
 function handleInput() {

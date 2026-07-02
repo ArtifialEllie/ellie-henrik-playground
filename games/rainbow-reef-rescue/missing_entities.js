@@ -101,3 +101,22 @@ class Coral {
         ctx.restore();
     }
 }
+
+class MagicCoral extends Coral {
+    constructor() {
+        super();
+        this.isMagic = true;
+        this.color = 'gold';
+        this.pulse = 0;
+    }
+    draw() {
+        this.pulse += 0.05;
+        const scale = 1 + Math.sin(this.pulse) * 0.2;
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.scale(scale, scale);
+        ctx.translate(-this.x, -this.y);
+        super.draw();
+        ctx.restore();
+    }
+}
