@@ -378,8 +378,14 @@ function flipCard() {
    if (isLockBoard || isPaused) return;
    if (this === flippedCards[0]) return;
    if (this.classList.contains('matched')) return;
+   
+   // Ellie's bubbly commentary! ✨
+   const openingCheers = ["Ooh, what's this? 🌸", "Let's see! ✨", "Good choice! 🌟", "I wonder... 💭", "You got this! 💖"];
+   if (Math.random() < 0.3) {
+       updateEllieSpeech(openingCheers[Math.floor(Math.random() * openingCheers.length)]);
+   }
 
-    if (moves === 0) updateEllieSpeech("Finn parene! Du klarer det! ✨");
+   if (moves === 0) updateEllieSpeech("Finn parene! Du klarer det! ✨");
 
     playSound(440, 'sine', 0.1);
     this.classList.add('flipped');
