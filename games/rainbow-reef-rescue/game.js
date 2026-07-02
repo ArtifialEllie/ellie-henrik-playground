@@ -421,12 +421,14 @@ function spawnEntities(isInitial = false) {
     particles = [];
     seaweeds = [];
     plankton = [];
+    corals = [];
     
     for (let i = 0; i < 6; i++) friends.push(new Fish(false));
     for (let i = 0; i < 3 + Math.floor((score / 50) * 2); i++) enemies.push(new Fish(true));
     for (let i = 0; i < 15; i++) bubbles.push(new Bubble());
     for (let i = 0; i < 10; i++) seaweeds.push(new Seaweed());
     for (let i = 0; i < 50; i++) plankton.push(new Plankton());
+    for (let i = 0; i < 8; i++) corals.push(new Coral());
 }
 
 function handleInput() {
@@ -787,6 +789,11 @@ function gameLoop() {
     // Draw background seaweeds
     seaweeds.forEach(seaweed => {
         seaweed.draw(time);
+    });
+
+    // Draw corals
+    corals.forEach(coral => {
+        coral.draw();
     });
 
     // Draw background bubbles

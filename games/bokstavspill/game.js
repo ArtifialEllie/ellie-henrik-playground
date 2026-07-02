@@ -1,4 +1,4 @@
-const levelData = {
+var levelData = {
     1: {
         name: "Enkel",
         items: {
@@ -135,20 +135,20 @@ const levelData = {
     }
 };
 
-    let currentLevel = parseInt(localStorage.getItem('bokstavspillLevel')) || 1;
-    let bestStreak = parseInt(localStorage.getItem('bokstavspillBestStreak')) || 0;
-    let streak = 0;
-    let currentQuest = parseInt(localStorage.getItem('bokstavspillQuest')) || 0;
-    let currentItem = '';
-    let currentRoundItem = null;
-    let totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
-    let roundStartTime = 0;
-   let lastItem = '';
-   let isProcessing = false;
-   let currentRoundId = 0;
-   let unlockedItems = JSON.parse(localStorage.getItem('bokstavspillUnlocked')) || [];
-   let levelProgress = 0;
-   let floatingTexts = [];
+    var currentLevel = parseInt(localStorage.getItem('bokstavspillLevel')) || 1;
+    var bestStreak = parseInt(localStorage.getItem('bokstavspillBestStreak')) || 0;
+    var streak = 0;
+    var currentQuest = parseInt(localStorage.getItem('bokstavspillQuest')) || 0;
+    var currentItem = '';
+    var currentRoundItem = null;
+    var totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
+    var roundStartTime = 0;
+   var lastItem = '';
+   var isProcessing = false;
+   var currentRoundId = 0;
+   var unlockedItems = JSON.parse(localStorage.getItem('bokstavspillUnlocked')) || [];
+   var levelProgress = 0;
+   var floatingTexts = [];
     
     const ellieFeedback = {
         correct: [
@@ -241,10 +241,10 @@ const letterGrid = document.getElementById('letter-grid');
     const highScoreDisplay = document.getElementById('high-score-display');
     
     let challengeTimer = null;
-    let challengeHighScore = parseInt(localStorage.getItem('bokstavspillChallengeHighScore')) || 0;
-    let isChallengeMode = false;
-    let isZenMode = false;
-    let powerupProgress = 0;
+    var challengeHighScore = parseInt(localStorage.getItem('bokstavspillChallengeHighScore')) || 0;
+    var isChallengeMode = false;
+    var isZenMode = false;
+    var powerupProgress = 0;
     const ZEN_MODE_CHECKBOX = document.getElementById('zen-mode');
 
     function speak(text) {
@@ -493,10 +493,15 @@ function checkAnswer(letter, btn) {
         updateStatus();
         updatePowerupProgress();
        
-       if(streak >= 5 && unlockedInLevel >= 10 && currentLevel < 3) {
-           levelUp(); 
-           // We don't call nextRound() in levelUp() anymore to avoid double-calling
-       }
+    if (streak >= 5 && unlockedInLevel >= 10 && currentLevel < 3) {
+        levelUp(); 
+        // We don't call nextRound() in levelUp() anymore to avoid double-calling
+    } else if (streak >= 5 && unlockedInLevel >= 10 && currentLevel === 3) {
+        // Special reward for completing the final level
+        if (Math.random() < 0.1) {
+            triggerBonusRound();
+        }
+    }
        
        isProcessing = true;
        const roundIdAtCall = currentRoundId;

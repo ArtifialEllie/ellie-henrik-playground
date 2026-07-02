@@ -15,6 +15,7 @@ function levelUp() {
 function updateProgressBar() {
     const bar = document.getElementById('progress-bar');
     if (!bar) return;
+    if (!levelData[currentLevel]) return;
     const pool = levelData[currentLevel].items;
     
     let totalItemsInLevel = 0;
