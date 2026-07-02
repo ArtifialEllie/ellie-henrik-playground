@@ -116,10 +116,10 @@ class Fish {
             else this.behavior = 'patrol';
             this.radius = 15;
         } else {
-            this.type = Math.random() < 0.1 ? 'RARE' : (Math.random() < 0.2 ? 'FAST' : 'NORMAL');
+            this.type = Math.random() < 0.05 ? 'RARE' : (Math.random() < 0.15 ? 'FAST' : (Math.random() < 0.25 ? 'SHY' : 'NORMAL'));
             this.isRare = this.type === 'RARE';
             this.behavior = 'wander';
-            this.radius = this.type === 'RARE' ? 14 : (this.type === 'FAST' ? 10 : 12);
+            this.radius = this.type === 'RARE' ? 14 : (this.type === 'FAST' ? 10 : (this.type === 'SHY' ? 11 : 12));
         }
         this.reset();
     }
@@ -137,8 +137,7 @@ class Fish {
 
         this.angle = Math.atan2(player.y - this.y, player.x - this.x);
         this.color = this.isEnemy ? '#4B0082' : 
-                     (this.type === 'RARE' ? '#FFD700' : 
-                      (this.type === 'FAST' ? '#00FFFF' : COLORS[Math.floor(Math.random() * COLORS.length)]));
+                     (this.type === 'RARE' ? '#FFD700' : (this.type === 'SHY' ? '#E0FFFF' : (this.type === 'FAST' ? '#00FFFF' : COLORS[Math.floor(Math.random() * COLORS.length)])));
     }
 
     update() {
@@ -177,7 +176,22 @@ class Fish {
         }
     } else {
             // Friends wander
-            this.x += Math.cos(this.angle) * this.speed;
+            if (this.type === 'SHY') {
+                const dx = this.x - player.x;
+                const dy = this.y - player.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 100) {
+                    this.angle = Math.atan2(dy, dx);
+                    this.x += Math.cos(this.angle) * this.speed * 2;
+                    this.y += Math.sin(this.angle) * this.speed * 2;
+                } else {
+                    this.x += Math.cos(this.angle) * this.speed;
+                    this.y += Math.sin(this.angle) * this.speed;
+                }
+            } else {
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed;
+            }
             this.y += Math.sin(this.angle) * this.speed;
             if (Math.random() < 0.01) {
                 this.angle += (Math.random() - 0.5) * 0.5;
