@@ -94,5 +94,20 @@ function damageBoss(amount) {
         createBigExplosion(canvasWidth / 2, 100);
         triggerFrenzy();
         playSound(880, 'sine', 0.5);
+        
+        // Special reward based on boss
+        const bossReward = bossConfig.find(c => c.name === config.name);
+        if (bossReward) {
+            if (bossReward.name === 'Rainbow Kraken') {
+                updateTotalGold(5000);
+                floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2 + 50, `ULTIMATE TREASURE! +5000 Gold! 💰`, "gold"));
+            } else if (bossReward.name === 'Glitter Goliath') {
+                updateTotalGold(2000);
+                floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2 + 50, `GLITTER BOUNTY! +2000 Gold! 💎`, "gold"));
+            } else {
+                updateTotalGold(1000);
+                floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2 + 50, `STINKY SPOILS! +1000 Gold! 💨`, "gold"));
+            }
+        }
     }
 }
