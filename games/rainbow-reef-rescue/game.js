@@ -41,7 +41,11 @@ const ellieFeedback = {
         "Another one rescued! 🌟",
         "You're simply amazing! 🌈",
         "Ellie is so proud of you! 🌸",
-        "Splish splash, you're a star! ⭐"
+        "Splish splash, you're a star! ⭐",
+        "Bubbles of joy! You did it! 🫧",
+        "A shimmering success! 💎",
+        "You're a natural sea-saver! 🐬",
+        "Deep sea delight! You're great! 🌊"
     ],
     companionHelp: [
         "Look! Your fishy friend helped! 🐠✨",
@@ -548,6 +552,27 @@ function checkCollisions() {
         }
     }
 
+    // Check boss bubble collisions
+    if (bossActive) {
+        for (let i = bossBubbles.length - 1; i >= 0; i--) {
+            const bb = bossBubbles[i];
+            const dist = Math.hypot(player.x - bb.x, player.y - bb.y);
+            if (dist < player.radius + bb.radius) {
+                if (frenzyTimer > 0) {
+                    // Invincible during frenzy
+                } else if (playerStatus.shield > 0) {
+                    playerStatus.shield = 0;
+                    createParticles(bb.x, bb.y, 'white', 15);
+                    playSound(300, 'sine', 0.2);
+                } else {
+                    gameOver();
+                    triggerShake(5);
+                }
+                bossBubbles.splice(i, 1);
+            }
+        }
+    }
+
     // Check enemy collision
     enemies.forEach(enemy => {
         const dist = Math.hypot(player.x - enemy.x, player.y - enemy.y);
@@ -788,6 +813,15 @@ function gameLoop() {
     if (bossActive && boss) {
         boss.update();
         boss.draw();
+    }
+
+    // Update and draw boss bubbles
+    if (bossActive) {
+        for (let i = bossBubbles.length - 1; i >= 0; i--) {
+            bossBubbles[i].update();
+            bossBubbles[i].draw();
+            if (bossBubbles[i].life <= 0) bossBubbles.splice(i, 1);
+        }
     }
 
     // Draw enemies

@@ -16,14 +16,20 @@ function updateProgressBar() {
     const bar = document.getElementById('progress-bar');
     if (!bar) return;
     const pool = levelData[currentLevel].items;
-    const totalItems = Object.values(pool).flat().length;
-    const unlockedCount = unlockedItems.length; 
-    // This is a simple approximation. A better one would count only items in the current level.
-    const levelUnlocked = Object.keys(pool).filter(k => {
-        return pool[k].some(item => unlockedItems.includes(`${k}_${item.name}`));
-    }).length;
-    const totalKeys = Object.keys(pool).length;
-    bar.style.width = `${(levelUnlocked / totalKeys) * 100}%`;
+    
+    let totalItemsInLevel = 0;
+    let unlockedItemsInLevel = 0;
+
+    Object.entries(pool).forEach(([letter, items]) => {
+        totalItemsInLevel += items.length;
+        items.forEach(item => {
+            if (unlockedItems.includes(`${letter}_${item.name}`)) {
+                unlockedItemsInLevel++;
+            }
+        });
+    });
+
+    bar.style.width = `${(unlockedItemsInLevel / totalItemsInLevel) * 100}%`;
 }
 
 function triggerBonusRound() {
@@ -97,6 +103,26 @@ function renderCollection() {
             <div style="font-size:2rem;">${isUnlocked ? item.emoji : '❓'}</div>
             <div style="font-size:0.8rem;">${isUnlocked ? item.name : '???'}</div>
         `;
+
+        if (isUnlocked) {
+            itemEl.style.cursor = 'pointer';
+            itemEl.onclick = () => {
+                // Find the item data from levelData to get the actual item object
+                for (const [levelId, levelObj] of Object.entries(levelData)) {
+                    for (const [letter, items] of Object.entries(levelObj.items)) {
+                        const foundItem = items.find(i => `${letter}_${i.name}` === item.id);
+                        if (foundItem) {
+                            playItemSound(letter, foundItem, parseInt(levelId));
+                            // Small pop animation
+                            itemEl.style.transform = 'scale(1.2)';
+                            setTimeout(() => itemEl.style.transform = 'scale(1)', 200);
+                            break;
+                        }
+                    }
+                }
+            };
+        }
+
         grid.appendChild(itemEl);
     });
     container.appendChild(grid);

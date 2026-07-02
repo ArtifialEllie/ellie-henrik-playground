@@ -52,3 +52,32 @@ class Seaweed {
         ctx.restore();
     }
 }
+
+class BossBubble {
+    constructor(x, y, targetX, targetY) {
+        this.x = x;
+        this.y = y;
+        this.radius = 12;
+        const angle = Math.atan2(targetY - y, targetX - x);
+        this.speed = 3;
+        this.vx = Math.cos(angle) * this.speed;
+        this.vy = Math.sin(angle) * this.speed;
+        this.life = 300;
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life--;
+    }
+    draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(139, 0, 0, 0.6)';
+        ctx.strokeStyle = 'darkred';
+        ctx.lineWidth = 2;
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+    }
+}

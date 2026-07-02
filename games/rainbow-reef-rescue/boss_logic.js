@@ -21,13 +21,18 @@ class Boss {
 
         // Vulnerability logic
         this.vulnerableTimer--;
-        if (this.vulnerableTimer <= 0) {
-            this.vulnerable = !this.vulnerable;
-            this.vulnerableTimer = this.vulnerable ? 180 : 300; // 3s vulnerable, 5s invulnerable
-            if (this.vulnerable) {
-                showFloatingText("BOSS IS VULNERABLE! ⚡", this.x, this.y - 50);
-            }
+    if (this.vulnerableTimer <= 0) {
+        this.vulnerable = !this.vulnerable;
+        this.vulnerableTimer = this.vulnerable ? 180 : 300; // 3s vulnerable, 5s invulnerable
+        if (this.vulnerable) {
+            showFloatingText("BOSS IS VULNERABLE! ⚡", this.x, this.y - 50);
         }
+    }
+
+    // Boss Attack: Shoot bubbles at player
+    if (!this.vulnerable && Math.random() < 0.02) {
+        bossBubbles.push(new BossBubble(this.x, this.y, player.x, player.y));
+    }
     }
 
     draw() {
@@ -51,6 +56,8 @@ class Boss {
         ctx.restore();
     }
 }
+
+let bossBubbles = [];
 
 function triggerBossFight() {
     bossActive = true;

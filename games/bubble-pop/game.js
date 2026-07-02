@@ -1610,6 +1610,12 @@ function handlePop(e, isAutoPop = false) {
     if (audioCtx.state === 'suspended') {
         audioCtx.resume();
     }
+
+    if (!isAutoPop) {
+        const rect = canvas.getBoundingClientRect();
+        const mouseXRaw = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+        const mouseYRaw = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+    }
     
     const petDist = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
     if (!isAutoPop && petDist < pet.size) {
@@ -2053,12 +2059,13 @@ function handlePop(e, isAutoPop = false) {
              localStorage.setItem('bubblePopEmotionPops', emotionPops);
              floatingTexts.push(new FloatingText(b.x, b.y, `EMOTION POP! ${b.emoji} +50`, b.color));
                createPopEffect(b.x, b.y, b.color);
-           } else if (b.type === 'bomb') {
-               playSound(100, 'square', 0.5);
-               resetCombo();
-               comboBar.style.width = '0%';
-               comboText.innerText = '';
-               bubbles.forEach(bub => {
+              } else if (b.type === 'bomb') {
+                  playSound(100, 'square', 0.5);
+                  resetCombo();
+                   b.popped = true;
+                  comboBar.style.width = '0%';
+                  comboText.innerText = '';
+                  bubbles.forEach(bub => {
                    if (bub !== b && !bub.popped) {
                        bub.popped = true;
                        totalPops++;
@@ -2070,13 +2077,15 @@ function handlePop(e, isAutoPop = false) {
                } else if (b.type === 'stinky') {
                     if (shieldActive) {
                         playPopSound(true, false);
-                   poppedSpecial = true;
-                   floatingTexts.push(new FloatingText(b.x, b.y, 'SHIELDED! 🛡️', '#b2dfdb'));
+                        poppedSpecial = true;
+                        b.popped = true;
+                        floatingTexts.push(new FloatingText(b.x, b.y, 'SHIELDED! 🛡️', '#b2dfdb'));
                                 createPopEffect(b.x, b.y, '#b2dfdb');
                                 shieldActive = false;
                             } else {
                                 playPopSound(false, true);
                                 poppedSpecial = true;
+                                b.popped = true;
                                 score = Math.max(0, score - 5);
                                 resetCombo();
                                 comboBar.style.width = '0%';

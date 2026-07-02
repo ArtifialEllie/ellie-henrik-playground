@@ -36,16 +36,16 @@ const levelData = {
     2: {
         name: "Lure Lyder",
         items: {
-            'Kj': [{ name: 'Kjeks', emoji: '🍪', audioHint: 'lyden i starten av kjeks' }, { name: 'Kjole', emoji: '👗', audioHint: 'lyden i starten av kjole' }, { name: 'Kjele', emoji: '🍲', audioHint: 'lyden i starten av kjele' }, { name: 'Kjeft', emoji: '👄', audioHint: 'lyden i starten av kjeft' }],
-            'Skj': [{ name: 'Skjorte', emoji: '👕', audioHint: 'lyden i starten av skjorte' }, { name: 'Skjold', emoji: '🛡️', audioHint: 'lyden i starten av skjold' }],
-            'Sj': [{ name: 'Sjø', emoji: '🌊', audioHint: 'lyden i starten av sjø' }, { name: 'Sjokolade', emoji: '🍫', audioHint: 'lyden i starten av sjokolade' }, { name: 'Sjiraff', emoji: '🦒', audioHint: 'lyden i starten av sjiraff' }, { name: 'Sjarm', emoji: '🌟', audioHint: 'lyden i starten av sjarm' }],
-            'Ng': [{ name: 'Ring', emoji: '💍', audioHint: 'lyden i slutten av ring' }, { name: 'Sang', emoji: '🎶', audioHint: 'lyden i slutten av sang' }, { name: 'Lang', emoji: '📏', audioHint: 'lyden i slutten av lang' }, { name: 'Bang', emoji: '💥', audioHint: 'lyden i slutten av bang' }],
-            'Øy': [{ name: 'Øy', emoji: '🏝️', audioHint: 'lyden i starten av øy' }, { name: 'Øye', emoji: '👁️', audioHint: 'lyden i starten av øye' }],
-            'Hj': [{ name: 'Hjerte', emoji: '❤️', audioHint: 'lyden i starten av hjerte' }, { name: 'Hjelm', emoji: '🪖', audioHint: 'lyden i starten av hjelm' }, { name: 'Hjul', emoji: '🎡', audioHint: 'lyden i starten av hjul' }],
-            'Kv': [{ name: 'Kveld', emoji: '🌙', audioHint: 'lyden i starten av kveld' }, { name: 'Kvist', emoji: '🌿', audioHint: 'lyden i starten av kvist' }, { name: 'Kvinne', emoji: '👩', audioHint: 'lyden i starten av kvinne' }],
-            'Tj': [{ name: 'Tjære', emoji: '🪵', audioHint: 'lyden i starten av tjære' }, { name: 'Tjeneste', emoji: '🤝', audioHint: 'lyden i starten av tjeneste' }],
-            'Hv': [{ name: 'Hva', emoji: '❓', audioHint: 'lyden i starten av hva' }, { name: 'Hvit', emoji: '⬜', audioHint: 'lyden i starten av hvit' }, { name: 'Hvor', emoji: '📍', audioHint: 'lyden i starten av hvor' }],
-            'Gj': [{ name: 'Gjøk', emoji: '🐦', audioHint: 'lyden i starten av gjøk' }, { name: 'Gjørme', emoji: '💩', audioHint: 'lyden i starten av gjørme' }],
+            'Kj': [{ name: 'Kjeks', emoji: '🍪', audioHint: 'lyden i starten av kjeks' }, { name: 'Kjole', emoji: '👗', audioHint: 'lyden i starten av kjole' }, { name: 'Kjele', emoji: '🍲', audioHint: 'lyden i starten av kjele' }, { name: 'Kjeft', emoji: '👄', audioHint: 'lyden i starten av kjeft' }, { name: 'Kjærlighet', emoji: '❤️', audioHint: 'lyden i starten av kjærlighet' }, { name: 'Kjelke', emoji: '🛷', audioHint: 'lyden i starten av kjelke' }],
+            'Skj': [{ name: 'Skjorte', emoji: '👕', audioHint: 'lyden i starten av skjorte' }, { name: 'Skjold', emoji: '🛡️', audioHint: 'lyden i starten av skjold' }, { name: 'Skje', emoji: '🥄', audioHint: 'lyden i starten av skje' }, { name: 'Skjema', emoji: '📝', audioHint: 'lyden i starten av skjema' }],
+            'Sj': [{ name: 'Sjø', emoji: '🌊', audioHint: 'lyden i starten av sjø' }, { name: 'Sjokolade', emoji: '🍫', audioHint: 'lyden i starten av sjokolade' }, { name: 'Sjiraff', emoji: '🦒', audioHint: 'lyden i starten av sjiraff' }, { name: 'Sjarm', emoji: '🌟', audioHint: 'lyden i starten av sjarm' }, { name: 'Sjåfør', emoji: '👨‍✈️', audioHint: 'lyden i starten av sjåfør' }, { name: 'Sjampansje', emoji: '🐒', audioHint: 'lyden i starten av sjampansje' }],
+            'Ng': [{ name: 'Ring', emoji: '💍', audioHint: 'lyden i slutten av ring' }, { name: 'Sang', emoji: '🎶', audioHint: 'lyden i slutten av sang' }, { name: 'Lang', emoji: '📏', audioHint: 'lyden i slutten av lang' }, { name: 'Bang', emoji: '💥', audioHint: 'lyden i slutten av bang' }, { name: 'Kongle', emoji: '🌲', audioHint: 'lyden i starten av kongle' }],
+            'Øy': [{ name: 'Øy', emoji: '🏝️', audioHint: 'lyden i starten av øy' }, { name: 'Øye', emoji: '👁️', audioHint: 'lyden i starten av øye' }, { name: 'Øyeblikk', emoji: '⏱️', audioHint: 'lyden i starten av øyeblikk' }],
+            'Hj': [{ name: 'Hjerte', emoji: '❤️', audioHint: 'lyden i starten av hjerte' }, { name: 'Hjelm', emoji: '🪖', audioHint: 'lyden i starten av hjelm' }, { name: 'Hjul', emoji: '🎡', audioHint: 'lyden i starten av hjul' }, { name: 'Hjelp', emoji: '🆘', audioHint: 'lyden i starten av hjelp' }],
+            'Kv': [{ name: 'Kveld', emoji: '🌙', audioHint: 'lyden i starten av kveld' }, { name: 'Kvist', emoji: '🌿', audioHint: 'lyden i starten av kvist' }, { name: 'Kvinne', emoji: '👩', audioHint: 'lyden i starten av kvinne' }, { name: 'Kval', emoji: '🐋', audioHint: 'lyden i starten av kval' }],
+            'Tj': [{ name: 'Tjære', emoji: '🪵', audioHint: 'lyden i starten av tjære' }, { name: 'Tjeneste', emoji: '🤝', audioHint: 'lyden i starten av tjeneste' }, { name: 'Tjukk', emoji: '🐘', audioHint: 'lyden i starten av tjukk' }],
+            'Hv': [{ name: 'Hva', emoji: '❓', audioHint: 'lyden i starten av hva' }, { name: 'Hvit', emoji: '⬜', audioHint: 'lyden i starten av hvit' }, { name: 'Hvor', emoji: '📍', audioHint: 'lyden i starten av hvor' }, { name: 'Hvem', emoji: '👤', audioHint: 'lyden i starten av hvem' }],
+            'Gj': [{ name: 'Gjøk', emoji: '🐦', audioHint: 'lyden i starten av gjøk' }, { name: 'Gjørme', emoji: '💩', audioHint: 'lyden i starten av gjørme' }, { name: 'Gjøre', emoji: '🛠️', audioHint: 'lyden i starten av gjøre' }],
             'Sk': [{ name: 'Skole', emoji: '🏫', audioHint: 'lyden i starten av skole' }, { name: 'Skip', emoji: '🚢', audioHint: 'lyden i starten av skip' }, { name: 'Skje', emoji: '🥄', audioHint: 'lyden i starten av skje' }],
             'St': [{ name: 'Stjerne', emoji: '⭐', audioHint: 'lyden i starten av stjerne' }, { name: 'Stol', emoji: '🪑', audioHint: 'lyden i starten av stol' }, { name: 'Stein', emoji: '🪨', audioHint: 'lyden i starten av stein' }],
             'Fl': [{ name: 'Flue', emoji: '🪰', audioHint: 'lyden i starten av flue' }, { name: 'Flagg', emoji: '🚩', audioHint: 'lyden i starten av flagg' }, { name: 'Flaske', emoji: '🍼', audioHint: 'lyden i starten av flaske' }],
@@ -167,18 +167,23 @@ const levelData = {
            "Sukkertopp! Det var helt riktig! 🍭",
            "Du er så flink at jeg nesten hopper av glede! 🐰"
        ],
-       wrong: [
-           "Nesten! Prøv en gang til, du klarer det! 💪",
-           "Ikke helt, men du er på god vei! ✨",
-           "Ups! Prøv igjen, jeg heier på deg! 🌸",
-           "Liten bommert, men vi prøver bare igjen! 🎈",
-           "Helt greit! Prøv en annen bokstav! 🌈",
-           "Ingen fare! Vi lærer sammen! 🦄",
-           "Nesten der! Prøv en gang til! 🍭",
+        wrong: [
+            "Nesten! Prøv en gang til, du klarer det! 💪",
+            "Ikke helt, men du er på god vei! ✨",
+            "Ups! Prøv igjen, jeg heier på deg! 🌸",
+            "Liten bommert, men vi prøver bare igjen! 🎈",
+            "Helt greit! Prøv en annen bokstav! 🌈",
+            "Ingen fare! Vi lærer sammen! 🦄",
+            "Nesten der! Prøv en gang til! 🍭",
             "Ikke tenk på det! Du er fortsatt super! 💖",
             "Prøv en gang til, jeg vet du kan! 🌟",
-            "Bare en liten glipp! Du fikser det nå! 🚀"
-       ]
+            "Bare en liten glipp! Du fikser det nå! 🚀",
+            "Helt innafor! Prøv en annen lyd! 🍬",
+            "Lille venn, prøv en gang til! 🌟",
+            "Du er så nær! Bare ett lite forsøk til! 🎈",
+            "Ingenting er umulig for deg! Prøv igjen! ✨",
+            "Ellie tror på deg! Prøv en annen knapp! 💖"
+        ]
    };
 
     // Add a little more a friendly encouragement to the wrong answers

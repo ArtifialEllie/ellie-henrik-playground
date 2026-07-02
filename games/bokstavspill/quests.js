@@ -13,10 +13,12 @@ const QUESTS = [
 ];
 
 function updateQuest() {
+    const questText = document.getElementById('quest-text');
+    const questFill = document.getElementById('quest-progress-fill');
     const quest = QUESTS[currentQuest];
     if (!quest) {
-        questText.innerText = 'Alle oppdrag fullført! 🏆';
-        questFill.style.width = '100%';
+        if (questText) questText.innerText = 'Alle oppdrag fullført! 🏆';
+        if (questFill) questFill.style.width = '100%';
         return;
     }
 
@@ -33,8 +35,8 @@ function updateQuest() {
         progress = 0;
     }
 
-    questText.innerText = `Oppdrag: ${quest.text}`;
-    questFill.style.width = `${Math.min(100, progress)}%`;
+    if (questText) questText.innerText = `Oppdrag: ${quest.text}`;
+    if (questFill) questFill.style.width = `${Math.min(100, progress)}%`;
 
     if (progress >= 100) {
         completeQuest();

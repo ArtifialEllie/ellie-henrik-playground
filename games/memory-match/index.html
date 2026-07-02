@@ -30,6 +30,7 @@
             <button class="btn start-game-btn" onclick="startGame()">Start Eventyret! 🚀</button>
 
         <div class="menu-footer">
+                <button class="btn gallery-btn" onclick="showGallery()">Min Magiske Samling 📖</button>
                 <p>Kan du finne alle parene?</p>
                 <div id="global-best">Oppdag nye verdener! ✨</div>
             </div>
@@ -58,6 +59,14 @@
             <button class="btn" id="reset-btn" onclick="initGame()">Start på nytt! 🌸</button>
         </div>
         <div class="game-container" id="grid"></div>
+    </div>
+
+    <div class="gallery-overlay" id="gallery-overlay">
+        <div class="gallery-container">
+            <h2>Min Magiske Samling 📖</h2>
+            <div id="gallery-grid" class="gallery-grid"></div>
+            <button class="btn" onclick="hideGallery()">Tilbake til Palasset 🏰</button>
+        </div>
     </div>
 
     <div class="win-message" id="win-message">
