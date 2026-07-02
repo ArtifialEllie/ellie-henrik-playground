@@ -1642,6 +1642,13 @@ function handlePop(e, isAutoPop = false) {
             damageBoss(20);
             floatingTexts.push(new FloatingText(boss.x, boss.y, 'DIRECT HIT! -20', 'white'));
             playSound(200, 'sine', 0.3);
+            
+            // Add a "critical hit" chance for bosses
+            if (Math.random() < 0.1) {
+                damageBoss(30);
+                floatingTexts.push(new FloatingText(boss.x, boss.y, 'CRITICAL HIT! -30 💥', 'gold'));
+                playSound(400, 'sine', 0.3);
+            }
             return; // Don't pop bubbles or pet the pet if we hit the boss
         }
     }
