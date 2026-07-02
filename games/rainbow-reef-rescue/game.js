@@ -196,7 +196,6 @@ class Fish {
                 this.x += Math.cos(this.angle) * this.speed;
                 this.y += Math.sin(this.angle) * this.speed;
             }
-            this.y += Math.sin(this.angle) * this.speed;
             if (Math.random() < 0.01) {
                 this.angle += (Math.random() - 0.5) * 0.5;
             }
