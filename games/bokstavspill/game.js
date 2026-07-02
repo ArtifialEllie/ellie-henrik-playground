@@ -749,6 +749,11 @@ function updateBadges() {
     if (totalStars >= 1000) badges.push('Kosmisk Lys 🌌✨');
     if (bestStreak >= 10) badges.push('Combo-Kongen 💥');
     if (currentLevel === 3 && unlockedItems.length >= 50) badges.push('Lyd-Lærling 🎓');
+    if (totalStars >= 2000) badges.push('Stjerne-Gud ☀️');
+    if (unlockedItems.length >= 300) badges.push('Leksikon-Mester 📕');
+    if (bestStreak >= 150) badges.push('Utopisk Streak 🌈');
+    if (totalStars >= 5000) badges.push('Universell Lyskilde 🎆');
+
     
     badges.forEach(b => {
         const span = document.createElement('span');
