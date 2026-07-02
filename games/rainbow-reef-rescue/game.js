@@ -416,6 +416,7 @@ function spawnEntities(isInitial = false) {
     bubbles = [];
     particles = [];
     seaweeds = [];
+    plankton = [];
     
     for (let i = 0; i < 6; i++) friends.push(new Fish(false));
     for (let i = 0; i < 3 + Math.floor((score / 50) * 2); i++) enemies.push(new Fish(true));
