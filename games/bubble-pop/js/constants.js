@@ -60,10 +60,43 @@ const DAILY_REWARDS = [
     { day: 3, rewardGold: 500, rewardText: 'Du er på rull! 🚀' },
 ];
 
-const BOSS_MILESTONES = [
-    { score: 1000, text: 'A stinky presence is looming... 💨' },
-    { score: 5000, text: 'The Behemoth is waking up! 😡' },
-    { score: 15000, text: 'Legendary Stinkiness approaching! ☣️' }
+const BOSS_CONFIG = [
+    { 
+        score: 1000, 
+        name: 'Stinky Behemoth', 
+        emoji: '💨', 
+        health: 100, 
+        color: '#9e9e9e', 
+        enrageColor: '#ff4500', 
+        enrageEmoji: '😡',
+        spawnType: 'stinky',
+        spawnInterval: 800,
+        text: 'A stinky presence is looming... 💨' 
+    },
+    { 
+        score: 5000, 
+        name: 'Glitter Goliath', 
+        emoji: '💎', 
+        health: 200, 
+        color: '#e0f7fa', 
+        enrageColor: '#00ffff', 
+        enrageEmoji: '🌟',
+        spawnType: 'gold',
+        spawnInterval: 600,
+        text: 'The Glitter Goliath emerges from the crystals! 💎' 
+    },
+    { 
+        score: 15000, 
+        name: 'Rainbow Kraken', 
+        emoji: '🐙', 
+        health: 400, 
+        color: '#ff00ff', 
+        enrageColor: '#ffffff', 
+        enrageEmoji: '🌈',
+        spawnType: 'rainbow-burst',
+        spawnInterval: 500,
+        text: 'THE RAINBOW KRAKEN RISES! 🐙🌈' 
+    }
 ];
 
 const SKINS = [

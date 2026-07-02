@@ -1,15 +1,16 @@
 class Boss {
-    constructor() {
+    constructor(config) {
+        this.config = config;
         this.radius = 80;
         this.x = canvasWidth / 2;
         this.y = 150;
         this.vx = 3;
         this.pulse = 0;
         this.pulseDir = 1;
-        this.emoji = '💨';
+        this.emoji = config.emoji;
         this.isEnraged = false;
-        this.enrageColor = '#ff4500';
-        this.normalColor = '#9e9e9e';
+        this.enrageColor = config.enrageColor;
+        this.normalColor = config.color;
     }
 
     update() {
@@ -28,7 +29,7 @@ class Boss {
         ctx.beginPath();
         ctx.arc(this.x, this.y, currentRadius, 0, Math.PI * 2);
         let grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, currentRadius);
-        const colorStart = this.isEnraged ? '#ff8c00' : '#9e9e9e';
+        const colorStart = this.isEnraged ? this.enrageColor : this.normalColor;
         const colorEnd = this.isEnraged ? '#ff0000' : '#666';
         grad.addColorStop(0, colorStart);
         grad.addColorStop(1, colorEnd);
@@ -46,12 +47,15 @@ class Boss {
 }
 
 function triggerBossFight() {
+    const config = BOSS_CONFIG.find(c => score >= c.score && lastBossCheckpoint < c.score) || BOSS_CONFIG[0];
     bossActive = true;
-    bossHealth = 100;
+    bossHealth = config.health;
+    bossMaxHealth = config.health;
     document.getElementById('boss-ui').style.display = 'block';
-    floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, "OH NO! STINKY BEHEMOTH APPEARS! 💨", "orange"));
+    const bossName = config.name;
+    floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, `OH NO! ${bossName.toUpperCase()} APPEARS! ${config.emoji}`, "orange"));
     playSound(100, 'sawtooth', 0.5);
-    boss = new Boss();
+    boss = new Boss(config);
     
     // Boss spawns a lot of stinky bubbles
     const bossInterval = setInterval(() => {
@@ -62,25 +66,21 @@ function triggerBossFight() {
         if (isPaused) return;
 
         const b = new Bubble(false);
-        b.type = 'stinky';
+        b.type = config.spawnType;
         b.radius = 40;
         b.speed = 2;
         bubbles.push(b);
-    }, 800);
-
-    // Boss moves across the top
-    // We'll handle damage in handlePop
-}
-
+    }, config.spawnInterval);
+    } // End triggerBossFight
 function damageBoss(amount) {
     bossHealth -= amount;
     const fill = document.getElementById('boss-health-fill');
     if (fill) fill.style.width = `${Math.max(0, (bossHealth / bossMaxHealth) * 100)}%`;
     
-    if (bossHealth <= 50 && !boss.isEnraged) {
+    if (bossHealth <= boss.config.health * 0.5 && !boss.isEnraged) {
         boss.isEnraged = true;
-        boss.emoji = '😡';
-        floatingTexts.push(new FloatingText(canvasWidth / 2, 100, "STINKY BEHEMOTH IS ENRAGED! 😡🔥", "red"));
+        boss.emoji = boss.config.enrageEmoji;
+        floatingTexts.push(new FloatingText(canvasWidth / 2, 100, `${boss.config.name.toUpperCase()} IS ENRAGED! 😡🔥`, "red"));
         playSound(150, 'sawtooth', 0.5);
     }
 
@@ -88,7 +88,7 @@ function damageBoss(amount) {
         bossActive = false;
         boss = null;
         document.getElementById('boss-ui').style.display = 'none';
-        floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, "STINKY BEHEMOTH DEFEATED! 🏆", "gold"));
+        floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, `BOSS DEFEATED! 🏆`, "gold"));
         score += 1000;
         updateTotalGold(500);
         createBigExplosion(canvasWidth / 2, 100);

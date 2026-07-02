@@ -142,16 +142,7 @@ function createParticles(x, y, color, count) {
     }
 }
 
-function createAlert(id, text) {
-    const alert = document.getElementById(id);
-    if (alert) {
-        alert.innerText = text;
-        alert.style.display = 'block';
-        setTimeout(() => {
-            alert.style.display = 'none';
-        }, 3000);
-    }
-}
+
 
 function updateScore() {
     scoreEl.innerText = score;

@@ -18,7 +18,7 @@ let score = 0;
 let highscore = parseInt(localStorage.getItem('rainbowReefHighscore')) || 0;
 let difficultyMultiplier = 1;
 let currentLevel = 1;
-let playerStatus = { shield: 0, turbo: 0, invisibility: 0, magnet: 0, freeze: 0 };
+let playerStatus = { shield: 0, turbo: 0, invisibility: 0, magnet: 0, freeze: 0, timeWarp: 0 };
 let frenzyTimer = 0; // Frenzy mode grants invincibility and speed
 let combo = 0;
 let comboTimer = 0;
@@ -124,6 +124,7 @@ let powerups = [];
 let particles = [];
 let plankton = [];
 let seaweeds = [];
+let corals = [];
 let companion = null;
 
 const COLORS = ['#FF69B4', '#00FF7F', '#00BFFF', '#FFD700', '#FF4500', '#DA70D6'];
@@ -302,7 +303,7 @@ function showFloatingText(text, x, y) {
 
 class PowerUp {
     constructor() {
-        const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE'];
+        const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE', 'TIMEWARP'];
         this.type = types[Math.floor(Math.random() * types.length)];
         
         const emojiMap = { 
@@ -310,7 +311,8 @@ class PowerUp {
             'TURBO': '⚡', 
             'INVISIBILITY': '👻', 
             'MAGNET': '🧲',
-            'FREEZE': '❄️'
+            'FREEZE': '❄️',
+            'TIMEWARP': '⏳'
         };
         this.emoji = emojiMap[this.type];
         this.radius = 15;
@@ -429,109 +431,6 @@ class Pearl {
     }
 }
 
-class Bubble {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = canvas.height + this.radius;
-        this.radius = Math.random() * 10 + 5;
-        this.speed = Math.random() * 1 + 0.5;
-        this.vx = (Math.random() - 0.5) * 0.5;
-    }
-    update() {
-        this.y -= this.speed;
-        this.x += this.vx;
-        if (this.y < -this.radius) {
-            this.y = canvas.height + this.radius;
-            this.x = Math.random() * canvas.width;
-        }
-    }
-    draw() {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(this.x - this.radius * 0.3, this.y - this.radius * 0.3, this.radius * 0.2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-        ctx.fill();
-        ctx.restore();
-    }
-}
-
-class Seaweed {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = canvas.height;
-        this.height = Math.random() * 100 + 50;
-        this.width = Math.random() * 10 + 5;
-        this.offset = Math.random() * Math.PI * 2;
-        this.color = `hsl(${120 + Math.random() * 40}, 70%, ${30 + Math.random() * 20}%)`;
-    }
-    draw(time) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(this.x, this.y);
-        const sway = Math.sin(time * 0.002 + this.offset) * 20;
-        ctx.quadraticCurveTo(this.x + sway, this.y - this.height / 2, this.x, this.y - this.height);
-        ctx.strokeStyle = this.color;
-        ctx.lineWidth = this.width;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-        ctx.restore();
-    }
-}
-
-class BossBubble {
-    constructor(x, y, targetX, targetY) {
-        this.x = x;
-        this.y = y;
-        this.radius = 12;
-        const angle = Math.atan2(targetY - y, targetX - x);
-        this.speed = 3;
-        this.vx = Math.cos(angle) * this.speed;
-        this.vy = Math.sin(angle) * this.speed;
-        this.life = 300;
-    }
-    update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.life--;
-    }
-    draw() {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(139, 0, 0, 0.6)';
-        ctx.strokeStyle = 'darkred';
-        ctx.lineWidth = 2;
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-    }
-}
-
-class Coral {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.radius = Math.random() * 20 + 10;
-        this.color = `hsl(${Math.random() * 360}, 60%, 60%)`;
-    }
-    draw() {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(0,0,0,0.3)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.restore();
-    }
-}
-
 function spawnEntities(isInitial = false) {
     friends = [];
     enemies = [];
@@ -622,51 +521,52 @@ function checkCollisions() {
                 comboElement.style.display = 'block';
                 comboElement.innerText = `Combo: x${combo}`;
                 showFloatingText(`x${combo}!`, player.x, player.y - 20);
-            playSound(600 + combo * 20, 'sine', 0.1);
-        }
-    if (combo > 0 && combo % 10 === 0) {
-        showFloatingText(`UNSTOPPABLE! 🔥`, player.x, player.y - 40);
-        createParticles(player.x, player.y, 'orange', 15);
-        playSound(800, 'sine', 0.2);
-    }
-    if (combo > 0 && combo % 25 === 0) {
-        showFloatingText(`REEF MASTER! 🌟`, player.x, player.y - 40);
-        createParticles(player.x, player.y, 'gold', 20);
-        playSound(1000, 'sine', 0.3);
-    }
+                playSound(600 + combo * 20, 'sine', 0.1);
+            }
 
-    // Trigger Frenzy Mode every 10 rescues
-    if (rescuedCount > 0 && rescuedCount % 10 === 0) {
-        combo += 5;
-        frenzyTimer = 300; // 5 seconds approx
-        playSound(880, 'sine', 0.5); 
-        createParticles(player.x, player.y, 'gold', 30);
-        showFloatingText("FRENZY MODE! 🌟⚡", player.x, player.y);
-        
-        // Randomly grant a power-up during frenzy start
-        const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE'];
-        const randomType = types[Math.floor(Math.random() * types.length)];
-        playerStatus[randomType.toLowerCase()] = 300;
-        showFloatingText(`Bonus ${randomType}! ✨`, player.x, player.y - 40);
-    }
-    
-    // NEW: Combo Milestones for rescue
-    if (combo > 0 && combo % 5 === 0) {
-        showFloatingText(`Nice! x${combo} 🌸`, player.x, player.y - 20);
-        playSound(600 + combo * 10, 'sine', 0.1);
-    }
+            if (combo > 0 && combo % 10 === 0) {
+                showFloatingText(`UNSTOPPABLE! 🔥`, player.x, player.y - 40);
+                createParticles(player.x, player.y, 'orange', 15);
+                playSound(800, 'sine', 0.2);
+            }
+            if (combo > 0 && combo % 25 === 0) {
+                showFloatingText(`REEF MASTER! 🌟`, player.x, player.y - 40);
+                createParticles(player.x, player.y, 'gold', 20);
+                playSound(1000, 'sine', 0.3);
+            }
 
-    // NEW: Extra points for rescue streaks
-    const streakBonus = Math.floor(combo / 5) * 20;
-    score += streakBonus;
-    if (streakBonus > 0) {
-        showFloatingText(`Streak Bonus: +${streakBonus} 💎`, player.x, player.y - 80);
-    }
+            // Trigger Frenzy Mode every 10 rescues
+            if (rescuedCount > 0 && rescuedCount % 10 === 0) {
+                combo += 5;
+                frenzyTimer = 300; // 5 seconds approx
+                playSound(880, 'sine', 0.5); 
+                createParticles(player.x, player.y, 'gold', 30);
+                showFloatingText("FRENZY MODE! 🌟⚡", player.x, player.y);
+                
+                // Randomly grant a power-up during frenzy start
+                const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE'];
+                const randomType = types[Math.floor(Math.random() * types.length)];
+                playerStatus[randomType.toLowerCase()] = 300;
+                showFloatingText(`Bonus ${randomType}! ✨`, player.x, player.y - 40);
+            }
+            
+            // NEW: Combo Milestones for rescue
+            if (combo > 0 && combo % 5 === 0) {
+                showFloatingText(`Nice! x${combo} 🌸`, player.x, player.y - 20);
+                playSound(600 + combo * 10, 'sine', 0.1);
+            }
+
+            // NEW: Extra points for rescue streaks
+            const streakBonus = Math.floor(combo / 5) * 20;
+            score += streakBonus;
+            if (streakBonus > 0) {
+                showFloatingText(`Streak Bonus: +${streakBonus} 💎`, player.x, player.y - 80);
+            }
 
             friend.reset();
             // Add a pearl as a reward
             if (Math.random() < 0.3) {
-            pearls.push(new Pearl());
+                pearls.push(new Pearl());
             }
         }
     });
@@ -809,10 +709,12 @@ function start() {
     levelElement.innerText = `Level: 1`;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     rescuedCount = 0;
+    playerStatus.timeWarp = 0;
     combo = 0;
     scoreElement.innerText = `Pearls: 0`;
     rescuedElement.innerText = `Friends Rescued: 0`;
     playerStatus.shield = 0;
+    playerStatus.timeWarp = 0;
     playerStatus.turbo = 0;
     playerStatus.invisibility = 0;
     overlay.style.opacity = '0';
@@ -884,6 +786,7 @@ function gameLoop() {
             { id: 'SHIELD', emoji: '🛡️' },
             { id: 'TURBO', emoji: '⚡' },
             { id: 'INVISIBILITY', emoji: '👻' },
+            { id: 'TIMEWARP', emoji: '⏳' },
             { id: 'MAGNET', emoji: '🧲' },
             { id: 'FREEZE', emoji: '❄️' },
         ];

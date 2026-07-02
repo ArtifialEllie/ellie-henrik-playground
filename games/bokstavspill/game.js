@@ -1006,6 +1006,18 @@ function renderExplorerItems(levelId) {
             for (let btn of shuffledWrong) {
                 if (removed < maxToRemove) {
                     btn.style.visibility = 'hidden';
+                    
+                    // Add magic sparkles when removing a button
+                    const rect = btn.getBoundingClientRect();
+                    for (let i = 0; i < 5; i++) {
+                        const s = document.createElement('div');
+                        s.className = 'magic-sparkle';
+                        s.innerText = '✨';
+                        s.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                        s.style.top = (rect.top + Math.random() * rect.height) + 'px';
+                        document.body.appendChild(s);
+                        setTimeout(() => s.remove(), 800);
+                    }
                     removed++;
                 }
             }
