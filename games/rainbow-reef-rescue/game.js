@@ -854,15 +854,6 @@ function gameLoop() {
         coral.draw();
     });
 
-    function updateComboBar() {
-    const bar = document.getElementById('combo-bar');
-    if (bar) {
-        const maxCombo = 50;
-        const percentage = Math.min(100, (combo / maxCombo) * 100);
-        bar.style.width = percentage + '%';
-    }
-}
-
     plankton.forEach(p => {
         p.update();
         p.draw();

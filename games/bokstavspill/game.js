@@ -143,9 +143,10 @@ var levelData = {
     var currentRoundItem = null;
     var totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
     var roundStartTime = 0;
-   var lastItem = '';
-   var isProcessing = false;
-   var currentRoundId = 0;
+    var totalGold = parseInt(localStorage.getItem('bokstavspillGold')) || 0;
+    var lastItem = '';
+    var isProcessing = false;
+    var currentRoundId = 0;
    var unlockedItems = JSON.parse(localStorage.getItem('bokstavspillUnlocked')) || [];
    var levelProgress = 0;
    var floatingTexts = [];
@@ -439,11 +440,12 @@ function speakPrompt() {
    options.forEach(k => {
        const btn = document.createElement('button');
        btn.className = 'letter-btn';
-       btn.innerText = k;
-        
-        const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#FF9FF3', '#A29BFE', '#55E6C1'];
-        btn.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        btn.style.boxShadow = `0 8px 0 ${colors[Math.floor(Math.random() * colors.length)]}`;
+      btn.innerText = k;
+       
+      const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#FF9FF3', '#A29BFE', '#55E6C1'];
+       const color = colors[Math.floor(Math.random() * colors.length)];
+       btn.style.backgroundColor = color;
+       btn.style.boxShadow = `0 8px 0 ${color}`;
 
        btn.onclick = () => checkAnswer(k, btn);
        letterGrid.appendChild(btn);
@@ -739,13 +741,14 @@ function renderCollection() {
     container.appendChild(grid);
 }
 
-function updateStatus() {
-    levelText.innerText = `Nivå: ${currentLevel} (${levelData[currentLevel].name})`;
-    streakText.innerText = `Streak: ${streak} 🔥`;
-    if (streak > bestStreak) {
-        bestStreak = streak;
-        localStorage.setItem('bokstavspillBestStreak', bestStreak);
-    }
+    function updateStatus() {
+        levelText.innerText = `Nivå: ${currentLevel} (${levelData[currentLevel].name})`;
+        streakText.innerText = `Streak: ${streak} 🔥`;
+        document.getElementById('gold-text').innerText = `Gull: ${totalGold} 💰`;
+        if (streak > bestStreak) {
+            bestStreak = streak;
+            localStorage.setItem('bokstavspillBestStreak', bestStreak);
+        }
     starsText.innerText = `Stjerner: ${totalStars} ⭐`;
     updateProgressBar();
     updateBadges();

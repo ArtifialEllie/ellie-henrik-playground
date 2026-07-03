@@ -65,21 +65,21 @@ const levelConfigs = [
     {
         name: "Kjøkken-Kaos 🍳",
         grid: 6,
-        emojis: ['🍳', '🥞', '🧇', '🍔', '🍟', '🍕', '🌭', '🥪', '🌮', '🌯', '🥗', '🥘', '🍲', '🍱', '🥟', '🍜', '🍝', '🍛', '🍣', '🍱', '🍰', '🧁', '🍦', '🍧'],
+        emojis: ['🍳', '🥞', '🧇', '🍔', '🍟', '🍕', '🌭', '🥪', '🌮', '🌯', '🥗', '🥘', '🍲', '🍱', '🥟', '🍜', '🍝', '🍛', '🍣', '🍰', '🧁', '🍦', '🍧'],
         bg: '#fff5e6',
         accent: '#ffaa00'
     },
     {
         name: "Høst-Hage 🍂",
         grid: 6,
-        emojis: ['🍂', '🍁', '🍄', '🐿️', '🍎', '🎃', '🌽', '🍐', '🍇', '🌰', '🌾', '🍐', '🦊', '🦉', '🦌', '🦔', '🍂', '🍁'],
+        emojis: ['🍂', '🍁', '🍄', '🐿️', '🍎', '🎃', '🌽', '🍐', '🍇', '🌰', '🌾', '🦊', '🦉', '🦌', '🦔'],
         bg: '#fff5ee',
         accent: '#d2691e'
     },
     {
         name: "Is-Palasset ❄️",
         grid: 6,
-        emojis: ['❄️', '🧊', '🏔️', '🐧', '🐻‍❄️', '☃️', '🌬️', '💎', '🌌', '🌟', '🌙', '❄️', '🧊', '🏔️', '🐧', '🐻‍❄️', '☃️', '🌬️'],
+        emojis: ['❄️', '🧊', '🏔️', '🐧', '🐻‍❄️', '☃️', '🌬️', '💎', '🌌', '🌟', '🌙'],
         bg: '#f0f8ff',
         accent: '#afeeee'
     },
@@ -93,14 +93,14 @@ const levelConfigs = [
     {
         name: "Mysterium-Museum 🏛️",
         grid: 6,
-        emojis: ['🏛️', '🏺', '📜', '🗿', '🗝️', '🔍', '💎', '🎨', '🖼️', '🕰️', '🕯️', '📖', '🗺️', '🗝️', '🔍', '💎', '🎨', '🖼️'],
+        emojis: ['🏛️', '🏺', '📜', '🗿', '🗝️', '🔍', '💎', '🎨', '🖼️', '🕰️', '🕯️', '📖', '🗺️'],
         bg: '#fdf5e6',
         accent: '#8b4513'
     },
     {
         name: "Stjerne-Sjø 🌟🌊",
         grid: 6,
-        emojis: ['🌟', '🌊', '🐚', '🐬', '🐋', '🐙', '⭐', '🐠', '🐡', '🦑', '🦀', '🦐', '🔱', '🧜', '🌊', '🌟', '🐚', '🐬'],
+        emojis: ['🌟', '🌊', '🐚', '🐬', '🐋', '🐙', '⭐', '🐠', '🐡', '🦑', '🦀', '🦐', '🔱', '🧜'],
         bg: '#000033',
         accent: '#ffd700'
     }
@@ -484,6 +484,8 @@ function updateComboBar() {
     const percentage = Math.min(100, (combo / maxCombo) * 100);
     bar.style.width = percentage + '%';
 }
+
+function showGameOver() {
     const winMessage = document.getElementById('win-message');
     document.getElementById('win-title').innerText = "Tiden rant ut! ⏰";
     document.getElementById('star-rating').innerText = "☁️";
@@ -501,7 +503,6 @@ function updateComboBar() {
     // Sad sound
     playSound(220, 'sine', 0.5);
 }
-
 function disableCards() {
     playSound(660, 'sine', 0.2);
     setTimeout(() => playSound(880, 'sine', 0.2), 100);

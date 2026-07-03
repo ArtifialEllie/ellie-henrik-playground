@@ -1,3 +1,30 @@
+class Boss {
+    constructor(config) {
+        this.name = config.name;
+        this.emoji = config.emoji;
+        this.health = config.health;
+        this.maxHealth = config.health;
+        this.color = config.color;
+        this.radius = 60;
+        this.x = canvasWidth / 2;
+        this.y = 150;
+        this.vx = 2;
+        this.angle = 0;
+    }
+
+    update() {
+        this.angle += 0.02;
+        this.x = canvasWidth / 2 + Math.sin(this.angle) * 100;
+        this.y = 150 + Math.cos(this.angle * 0.5) * 50;
+    }
+
+    draw() {
+        ctx.font = `${this.radius * 2}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.fillText(this.emoji, this.x, this.y);
+    }
+}
+
 function triggerBossFight() {
     if (bossActive) return;
     
@@ -7,6 +34,7 @@ function triggerBossFight() {
     bossActive = true;
     bossHealth = config.health;
     bossMaxHealth = config.health;
+    boss = new Boss(config);
     
     const bossUI = document.getElementById('boss-ui');
     if (bossUI) {

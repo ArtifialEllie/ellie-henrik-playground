@@ -48,8 +48,10 @@ function completeQuest() {
     if (!quest) return;
 
     totalStars += quest.reward;
-    // Since bokstavspill doesn't have gold, we can just give extra stars or maybe add gold later.
-    // For now, let's just give stars.
+    if (typeof totalGold !== 'undefined') {
+        totalGold += quest.rewardGold;
+        localStorage.setItem('bokstavspillGold', totalGold);
+    }
     
     floatingTexts.push(new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `OPPDRAG FULLFØRT! +${quest.reward} ⭐`, '#ff69b4'));
     playSfx('correct');

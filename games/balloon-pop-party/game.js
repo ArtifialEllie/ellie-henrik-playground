@@ -32,6 +32,45 @@ let lastPopTime = 0;
 let feverMode = false;
 let feverTimer = 0;
 let floatingTexts = [];
+let windX = 0;
+let windStrength = 0;
+let windTimer = 0;
+
+const ellieFeedback = {
+    pop: ["Pop! ✨", "Yay! 🎈", "Got it! 🌸", "Splendid! 🌟", "Bubbly! 🫧"],
+    gold: ["Wow, a golden one! 🌟", "Shiny! ✨", "Pure gold! 🏆", "Lucky you! 💖"],
+    rainbow: ["RAINBOW MAGIC! 🌈✨", "So colorful! 🎨", "Sparkle time! ✨", "Amazing! 🚀"],
+    combo: ["Look at that combo! 🔥", "You're on fire! 🌟", "Unstoppable! 🚀", "Keep it going! 💖"],
+    fever: ["FEVER TIME! 🌈✨", "PARTY MODE ACTIVATED! 🥳", "Go wild! 🚀", "Balloons everywhere! 🎈"],
+    miss: ["Oopsie! 🌸", "Almost had it! ✨", "Don't worry, next one! 💖"],
+    gameOver: ["That was a blast! 🥳", "You're a popping pro! 🎈", "Let's do it again! ✨"]
+};
+
+function updateEllieSpeech(text) {
+    const speech = document.getElementById('ellie-speech');
+    if (speech) {
+        speech.innerText = text;
+        speech.style.animation = 'none';
+        speech.offsetHeight; // trigger reflow
+        speech.style.animation = 'bubble-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    }
+}
+
+function updateWind() {
+    windTimer--;
+    if (windTimer <= 0) {
+        windX = (Math.random() - 0.5) * 2; // -1 to 1
+        windStrength = Math.random() * 0.05;
+        windTimer = 300 + Math.random() * 600;
+        
+        const arrow = document.getElementById('wind-arrow');
+        if (arrow) {
+            if (Math.abs(windX) < 0.2) arrow.innerText = '↕';
+            else if (windX > 0) arrow.innerText = '➡';
+            else arrow.innerText = '⬅';
+        }
+    }
+}
 
 const COLORS = {
     NORMAL: ['#FFADAD', '#FFD6A5', '#FDFFB6', '#CAFFBF', '#9BF6FF', '#A0C4FF', '#BDB2FF', '#FFC6FF'],
@@ -126,7 +165,7 @@ class Balloon {
 
     update() {
         this.y -= this.speed * difficultyMultiplier;
-        this.x += this.vx;
+        this.x += this.vx + (windX * windStrength * 100);
         this.vx += Math.sin(Date.now() / 1000) * 0.01;
     }
 
@@ -322,6 +361,7 @@ function gameLoop() {
         ctx.fillStyle = 'rgba(255, 255, 0, 0.05)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
+    updateWind();
 
     clouds.forEach(cloud => {
         cloud.update();
@@ -337,6 +377,9 @@ function gameLoop() {
             if (balloon.type !== 'BOMB') {
                 misses++;
                 missElement.textContent = misses;
+                if (Math.random() < 0.3) {
+                    updateEllieSpeech(ellieFeedback.miss[Math.floor(Math.random() * ellieFeedback.miss.length)]);
+                }
                 if (misses >= 5) {
                     stopGame();
                 }
@@ -398,11 +441,20 @@ function handleInput(e) {
                     combo = 1;
                 }
                 lastPopTime = now;
+                if (Math.random() < 0.2) {
+                    updateEllieSpeech(ellieFeedback.pop[Math.floor(Math.random() * ellieFeedback.pop.length)]);
+                }
 
                 let multiplier = 1;
                 if (combo >= 10) multiplier = 3;
                 else if (combo >= 5) multiplier = 2;
                 else if (combo >= 2) multiplier = 1.5;
+                
+                if (balloon.type === 'GOLD') {
+                    updateEllieSpeech(ellieFeedback.gold[Math.floor(Math.random() * ellieFeedback.gold.length)]);
+                } else if (balloon.type === 'RAINBOW') {
+                    updateEllieSpeech(ellieFeedback.rainbow[Math.floor(Math.random() * ellieFeedback.rainbow.length)]);
+                }
 
                 score += Math.floor(balloon.points * multiplier);
                 if (score < 0) score = 0;
@@ -421,7 +473,10 @@ function handleInput(e) {
                 if (combo > 1) {
                     comboBoard.classList.remove('hidden');
                     comboElement.textContent = combo;
-                    if (combo % 5 === 0) floatingTexts.push(new FloatingText(x, y, `COMBO x${combo}! 🔥`, '#FFD700'));
+                    if (combo % 5 === 0) {
+                        floatingTexts.push(new FloatingText(x, y, `COMBO x${combo}! 🔥`, '#FFD700'));
+                        updateEllieSpeech(ellieFeedback.combo[Math.floor(Math.random() * ellieFeedback.combo.length)]);
+                    }
                 } else {
                     comboBoard.classList.add('hidden');
                 }
@@ -446,6 +501,7 @@ function triggerFever() {
     if (feverMode) return;
     feverMode = true;
     feverTimer = 300; // Approx 5 seconds at 60fps
+    updateEllieSpeech(ellieFeedback.fever[Math.floor(Math.random() * ellieFeedback.fever.length)]);
     feverBoard.classList.remove('hidden');
     
     document.body.style.backgroundColor = '#fffbe6';
