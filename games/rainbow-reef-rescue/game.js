@@ -533,7 +533,9 @@ function checkCollisions() {
             comboTimer = 120; // 2 seconds approx
             if (combo > 1) {
                 comboElement.style.display = 'block';
+                comboContainer.style.display = 'block';
                 comboElement.innerText = `Combo: x${combo}`;
+                updateComboBar();
                 showFloatingText(`x${combo}!`, player.x, player.y - 20);
                 playSound(600 + combo * 20, 'sine', 0.1);
             }
@@ -795,7 +797,10 @@ function gameLoop() {
     } else {
         combo = 0;
         comboContainer.style.display = 'none';
+        comboElement.style.display = 'none';
+        updateComboBar();
     }
+
 
     // Update Powerup HUD
     const hud = document.getElementById('powerup-hud');
@@ -849,11 +854,14 @@ function gameLoop() {
         coral.draw();
     });
 
-    // Draw background bubbles
-    bubbles.forEach(bubble => {
-        bubble.update();
-        bubble.draw();
-    });
+    function updateComboBar() {
+    const bar = document.getElementById('combo-bar');
+    if (bar) {
+        const maxCombo = 50;
+        const percentage = Math.min(100, (combo / maxCombo) * 100);
+        bar.style.width = percentage + '%';
+    }
+}
 
     plankton.forEach(p => {
         p.update();
