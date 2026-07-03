@@ -10,6 +10,13 @@ const QUESTS = [
     { text: "Nå nivå 3!", goal: 3, type: 'level', reward: 600, rewardGold: 300 },
     { text: "Samle 100 stjerner!", goal: 100, type: 'stars', reward: 1000, rewardGold: 500 },
     { text: "Bli en bokstav-mester (streak 30)!", goal: 30, type: 'streak', reward: 2000, rewardGold: 1000 },
+    { text: "Lås opp 50 ord!", goal: 50, type: 'unlocked', reward: 2500, rewardGold: 1500 },
+    { text: "Samle 250 stjerner!", goal: 250, type: 'stars', reward: 3000, rewardGold: 2000 },
+    { text: "Få en streak på 50!", goal: 50, type: 'streak', reward: 4000, rewardGold: 3000 },
+    { text: "Lås opp 100 ord!", goal: 100, type: 'unlocked', reward: 5000, rewardGold: 4000 },
+    { text: "Samle 500 stjerner!", goal: 500, type: 'stars', reward: 7000, rewardGold: 5000 },
+    { text: "Bli en legende (streak 100)!", goal: 100, type: 'streak', reward: 10000, rewardGold: 10000 },
+    { text: "Lås opp ALT (300+ ord)!", goal: 300, type: 'unlocked', reward: 20000, rewardGold: 20000 },
 ];
 
 function updateQuest() {

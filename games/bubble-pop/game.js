@@ -16,6 +16,7 @@ const questText = document.getElementById('quest-text');
 const questFill = document.getElementById('quest-progress-fill');
 
 let score = 0;
+let ellieFeedback = { correct: ["Flott!", "Wow!", "Kjempebra!", "Helt rått!", "Súper!"], pop: ["Pop!", "Plopp!", "Svisj!", "Bang!", "Knisj!"] };
 let totalPops = parseInt(localStorage.getItem('bubblePopTotalPops')) || 0;
 let emotionPops = parseInt(localStorage.getItem('bubblePopEmotionPops')) || 0;
 let timeLeft = 30; // Default time
@@ -30,6 +31,9 @@ let spawnTimeout;
 let combo = 0;
 let comboShieldActive = false;
 let multiplier = 1;
+let maxCombo = 0;
+let maxMultiplier = 1;
+let lastCombo = 0;
 
 window.isGravityFlipped = false; // Initialise gravity flip state
 
@@ -146,6 +150,8 @@ function createParticles(x, y, color, count) {
 
 
 function updateScore() {
+    const feedback = ellieFeedback.correct[Math.floor(Math.random() * ellieFeedback.correct.length)];
+    showFloatingText(feedback, canvasWidth / 2, canvasHeight / 2 - 50);
     scoreEl.innerText = score;
     scoreEl.style.transform = 'scale(1.2)';
     checkBossMilestones();
@@ -1473,14 +1479,19 @@ function triggerStarfall() {
 
 function triggerMagnetism() {
     isMagnetic = true;
-    const magnetAlert = document.createElement('div');
-    magnetAlert.id = 'magnet-alert';
-    magnetAlert.className = 'alert-text';
-    magnetAlert.innerText = 'MAGNETIC PULL! 🧲';
-    document.body.appendChild(magnetAlert);
+    let magnetAlert = document.getElementById('magnet-alert');
+    if (!magnetAlert) {
+        magnetAlert = document.createElement('div');
+        magnetAlert.id = 'magnet-alert';
+        magnetAlert.className = 'alert-text';
+        magnetAlert.innerText = 'MAGNETIC PULL! 🧲';
+        document.body.appendChild(magnetAlert);
+    } else {
+        magnetAlert.style.display = 'block';
+    }
     
     setTimeout(() => {
-        magnetAlert.remove();
+        magnetAlert.style.display = 'none';
         isMagnetic = false;
     }, 5000);
 
@@ -1500,6 +1511,26 @@ function triggerMagnetism() {
             }
         });
     }, 20);
+}
+
+function triggerGravityFlip() {
+    window.isGravityFlipped = !window.isGravityFlipped;
+    const flipAlert = document.getElementById('gravity-flip-alert') || document.createElement('div');
+    if (!flipAlert.id) {
+        flipAlert.id = 'gravity-flip-alert';
+        flipAlert.className = 'alert-text';
+        document.body.appendChild(flipAlert);
+    }
+    flipAlert.style.display = 'block';
+    flipAlert.innerText = window.isGravityFlipped ? 'GRAVITY FLIPPED! 🙃' : 'GRAVITY RESTORED! 🙂';
+    
+    floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, 'WORLD FLIP! 🌀', 'magenta'));
+    playSound(400, 'sine', 0.2);
+    setTimeout(() => playSound(600, 'sine', 0.2), 100);
+
+    setTimeout(() => {
+        flipAlert.style.display = 'none';
+    }, 3000);
 }
 
 function triggerGlitterGala() {
@@ -1589,20 +1620,23 @@ function updateCombo() {
         }
     }
 
-    if (combo > 1) {
-        // Combo Milestones! ✨
-        if (combo === 10) {
+   if (combo > 1) {
+        // Combo Milestones! ✨ Check if we passed a milestone since last update
+        if (lastCombo < 10 && combo >= 10) {
             floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, 'UNSTOPPABLE! 🔥', 'orange'));
             playSound(600, 'sine', 0.2);
-        } else if (combo === 25) {
+        }
+        if (lastCombo < 25 && combo >= 25) {
             floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, 'BUBBLE MASTER! 🌟', 'gold'));
             playSound(800, 'sine', 0.2);
-        } else if (combo === 50) {
+        }
+        if (lastCombo < 50 && combo >= 50) {
             floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, 'LEGENDARY! 👑', 'magenta'));
             playSound(1000, 'sine', 0.3);
             triggerFrenzy();
         }
-    }
+   }
+    lastCombo = combo;
     
     // Oppdater multiplikator basert på combo og tilbehør
     let accessoryMultiplier = 1;
@@ -1639,11 +1673,6 @@ function handlePop(e, isAutoPop = false) {
     }
 
     if (!isAutoPop) {
-        const rect = canvas.getBoundingClientRect();
-        const mouseXRaw = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
-        const mouseYRaw = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
-    }
-    
     const petDist = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
     if (!isAutoPop && petDist < pet.size) {
         pet.gainEnergy(1);
@@ -2133,7 +2162,7 @@ function handlePop(e, isAutoPop = false) {
               poppedSpecial = true;
               
                const allBubbles = [...bubbles];
-               bubbles = [];
+               bubbles.length = 0;
                allBubbles.forEach(otherBubble => {
                    if (otherBubble !== b) {
                        if (otherBubble.type !== 'bomb' && otherBubble.type !== 'stinky') {
@@ -2667,9 +2696,9 @@ function resetGame() {
     multiplierEl.innerText = 'x1';
     scoreEl.innerText = '0';
     timerEl.innerText = '30';
-    bubbles = [];
-    particles = [];
-    floatingTexts = [];
+    bubbles.length = 0;
+    particles.length = 0;
+   floatingTexts = [];
     singularities = [];
     shockwaves = [];
     magicFlowers = [];

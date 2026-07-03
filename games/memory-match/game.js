@@ -270,33 +270,25 @@ function renderLevelSelector() {
             ? `${idx + 1}. ${config.name} ${bestMedal}` 
             : `${idx + 1}. 🔒 Låst`;
         
-        btn.onclick = () => {
-            if (!isUnlocked) return;
-            currentLevelIdx = idx;
-            // Update selected state
-            document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            initGame();
-        };
-        grid.appendChild(btn);
-    });
-
-    // Add gallery button to the level selector menu
-    const galleryBtn = document.createElement('button');
-    galleryBtn.className = 'btn';
-    galleryBtn.style.marginTop = '20px';
-    galleryBtn.innerText = 'Mitt Galleri 🖼️';
-    galleryBtn.onclick = openGallery;
-
-function showGallery() {
-    openGallery();
-}
-
-function hideGallery() {
-    const overlay = document.getElementById('gallery-overlay');
-    if (overlay) overlay.remove();
-}
-    grid.parentElement.appendChild(galleryBtn);
+       btn.onclick = () => {
+           if (!isUnlocked) return;
+           currentLevelIdx = idx;
+           // Update selected state
+           document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('selected'));
+           btn.classList.add('selected');
+           initGame();
+       };
+       grid.appendChild(btn);
+   });
+   
+   // Add gallery button to the level selector menu
+   const galleryBtn = document.createElement('button');
+   galleryBtn.className = 'btn';
+   galleryBtn.style.marginTop = '20px';
+   galleryBtn.innerText = 'Mitt Galleri 🖼️';
+   galleryBtn.onclick = openGallery;
+   
+   grid.parentElement.appendChild(galleryBtn);
 }
 
 function showMenu() {
@@ -666,12 +658,12 @@ function showWinMessage() {
         bestScoreText = `Ny rekord! 🌈`;
     }
 
-    const medalKey = `memoryMatchMedal_${currentLevelIdx}`;
-    const currentMedalRank = { '💎': 4, '🥇': 3, '🥈': 2, '🥉': 1, '⭐': 0 }[medal];
-    const savedMedalRank = { '💎': 4, '🥇': 3, '🥈': 2, '🥉': 1, '⭐': 0 }[localStorage.getItem(medalKey) || ''];
-    if (currentMedalRank > savedMedalRank) {
-        localStorage.setItem(medalKey, medal);
-    }
+   const medalKey = `memoryMatchMedal_${currentLevelIdx}`;
+   const currentMedalRank = { '💎': 4, '🥇': 3, '🥈': 2, '🥉': 1, '⭐': 0 }[medal];
+   const savedMedalRank = { '💎': 4, '🥇': 3, '🥈': 2, '🥉': 1, '⭐': 0 }[localStorage.getItem(medalKey)] ?? -1;
+   if (currentMedalRank > savedMedalRank) {
+       localStorage.setItem(medalKey, medal);
+   }
 
     document.getElementById('best-score').innerText = bestScoreText;
 
@@ -961,18 +953,23 @@ function openGallery() {
     });
 
     const closeBtn = document.createElement('button');
-    closeBtn.className = 'btn';
-    closeBtn.innerText = 'Lukk Galleri 🌸';
-    closeBtn.onclick = () => overlay.remove();
-    closeBtn.onclick = hideGallery;
-    container.appendChild(grid);
-    container.appendChild(closeBtn);
-    overlay.appendChild(container);
+   closeBtn.className = 'btn';
+   closeBtn.innerText = 'Lukk Galleri 🌸';
+   closeBtn.onclick = hideGallery;
+   container.appendChild(grid);
+   container.appendChild(closeBtn);
+   overlay.appendChild(container);
     
     // Close on overlay click
     overlay.onclick = (e) => {
         if (e.target === overlay) overlay.remove();
     };
-    
-    document.body.appendChild(overlay);
+   
+   document.body.appendChild(overlay);
 }
+
+function hideGallery() {
+    const overlay = document.getElementById('gallery-overlay');
+    if (overlay) overlay.remove();
+}
+

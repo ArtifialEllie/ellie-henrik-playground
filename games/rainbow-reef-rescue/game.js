@@ -14,7 +14,7 @@ canvas.height = 600;
 
 let gameActive = false;
 let isPaused = false;
-let score = 0;
+let score = 0; 
 let highscore = parseInt(localStorage.getItem('rainbowReefHighscore')) || 0;
 let difficultyMultiplier = 1;
 let currentLevel = 1;
@@ -446,6 +446,7 @@ function spawnEntities(isInitial = false) {
     pearls = [];
     bubbles = [];
     particles = [];
+    powerups = [];
     seaweeds = [];
     plankton = [];
     corals = [];
@@ -507,13 +508,12 @@ function checkCollisions() {
             rescuedCount++;
             rescuedElement.innerText = `Friends Rescued: ${rescuedCount}`;
 
-            const feedback = ellieFeedback.rescue[Math.floor(Math.random() * ellieFeedback.rescue.length)];
+            const feedback = ellieFeedback.rescue[Math.floor(Math.random() * ellieFeedback.rescue.length)]; 
             showFloatingText(feedback, friend.x, friend.y - 40);
 
             // Level Up Logic
             if (rescuedCount > 0 && rescuedCount % 5 === 0) {
                 currentLevel++;
-                difficultyMultiplier += 0.2;
                 levelElement.innerText = `Level: ${currentLevel}`;
                 const luFeedback = ellieFeedback.levelUp[Math.floor(Math.random() * ellieFeedback.levelUp.length)];
                 showFloatingText(`${luFeedback} (Lvl ${currentLevel})`, player.x, player.y - 60);
@@ -528,7 +528,7 @@ function checkCollisions() {
             
             playSound(523.25, 'sine', 0.2);
             
-            // Combo logic
+            // Combo logic - added sparkle for combos
             combo++;
             comboTimer = 120; // 2 seconds approx
             if (combo > 1) {
@@ -540,7 +540,8 @@ function checkCollisions() {
                 playSound(600 + combo * 20, 'sine', 0.1);
             }
 
-            if (combo > 0 && combo % 10 === 0) {
+            if (combo > 0 && combo % 10 === 0) { 
+                createParticles(player.x, player.y, 'gold', 20);
                 showFloatingText(`UNSTOPPABLE! 🔥`, player.x, player.y - 40);
                 createParticles(player.x, player.y, 'orange', 15);
                 playSound(800, 'sine', 0.2);
@@ -694,6 +695,9 @@ function checkCollisions() {
             } else if (pu.type === 'MAGNET') {
                 playerStatus.magnet = 300;
                 playSound(650, 'sine', 0.2);
+            } else if (pu.type === 'TIMEWARP') {
+                playerStatus.timeWarp = 300;
+                playSound(500, 'sine', 0.2);
             }
             createParticles(pu.x, pu.y, 'yellow', 10);
             powerups.splice(i, 1);
@@ -731,12 +735,7 @@ function start() {
     combo = 0;
     scoreElement.innerText = `Pearls: 0`;
     rescuedElement.innerText = `Friends Rescued: 0`;
-    playerStatus.shield = 0;
-    playerStatus.timeWarp = 0;
-    playerStatus.turbo = 0;
-    playerStatus.invisibility = 0;
-    playerStatus.magnet = 0;
-    playerStatus.freeze = 0;
+    playerStatus = { shield: 0, turbo: 0, invisibility: 0, magnet: 0, freeze: 0, timeWarp: 0 };
     overlay.style.opacity = '0';
     overlay.style.pointerEvents = 'none';
     companion = new Companion();
@@ -1004,6 +1003,15 @@ function gameLoop() {
     checkCollisions();
 
     // Update player status timers
+    if (playerStatus.timeWarp > 0) {
+        playerStatus.timeWarp--;
+        // Time Warp effect: slow down enemies and fish
+        difficultyMultiplier = 0.5;
+    } else {
+        // Reset difficulty multiplier to a baseline (simplified here)
+        // In a real game, you'd calculate this based on level
+        difficultyMultiplier = 1 + (currentLevel - 1) * 0.2;
+    }
     if (playerStatus.shield > 0) playerStatus.shield--;
     if (playerStatus.turbo > 0) playerStatus.turbo--;
     if (playerStatus.magnet > 0) playerStatus.magnet--;

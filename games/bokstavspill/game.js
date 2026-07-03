@@ -135,6 +135,31 @@ var levelData = {
     }
 };
 
+const itemFacts = {
+    'Ape': 'Aper er kjempeglade i bananer! 🍌',
+    'Ananas': 'Ananas vokser faktisk på en plante, ikke på et tre! 🍍',
+    'Appelsin': 'Appelsiner er fulle av C-vitamin som holder oss friske! 🍊',
+    'Bjørn': 'Noen bjørner går i dvale hele vinteren! 🐻',
+    'Banan': 'Bananer er egentlig bær! 🍌',
+    'Bil': 'Den første bilen ble laget for veldig lenge siden! 🚗',
+    'Delfin': 'Delfiner er kjempesmarte og elsker å leke! 🐬',
+    'Drage': 'Drager finnes bare i eventyr, men de er kule! 🐉',
+    'Elefant': 'Elefanter har den beste hukommelsen i verden! 🐘',
+    'Eple': 'Det finnes tusenvis av forskjellige typer epler! 🍎',
+    'Fisk': 'Fisker puster med gjeller under vann! 🐟',
+    'Frosk': 'Frosker kan hoppe veldig langt! 🐸',
+    'Giraff': 'Giraffer har verdens lengste hals! 🦒',
+    'Hund': 'Hunder er menneskets beste venn! 🐶',
+    'Hest': 'Hester kan sove mens de står oppreist! 🐴',
+    'Is': 'Is smelter hvis det er for varmt! 🍦',
+    'Katt': 'Katter lander nesten alltid på beina! 🐱',
+    'Løve': 'Løven kalles ofte "dyrenes konge"! 🦁',
+    'Mus': 'Mus har veldig fint hørsel! 🐭',
+    'Sykkel': 'Sykling er både gøy og sunt for kroppen! 🚲',
+    'Sol': 'Sola er egentlig en gigantisk stjerne! ☀️',
+    'Måne': 'Månen lyser opp nattehimmelen! 🌙',
+};
+
     var currentLevel = parseInt(localStorage.getItem('bokstavspillLevel')) || 1;
     var bestStreak = parseInt(localStorage.getItem('bokstavspillBestStreak')) || 0;
     var streak = 0;
@@ -493,6 +518,12 @@ function checkAnswer(letter, btn) {
             
             totalStars += (1 + speedBonus);
             localStorage.setItem('bokstavspillStars', totalStars);
+
+            // Award gold for correct answers
+            const goldAwarded = 10 + (speedBonus * 5);
+            totalGold += goldAwarded;
+            localStorage.setItem('bokstavspillGold', totalGold);
+            
         const item = currentRoundItem;
         resultDiv.innerText = item.emoji;
 
@@ -520,8 +551,18 @@ function checkAnswer(letter, btn) {
                 successText = `Det er ${item.name}!`;
             }
             const feedback = ellieFeedback.correct[Math.floor(Math.random() * ellieFeedback.correct.length)];
-            nameDiv.innerText = `${feedback} ${successText}`;
-            speak(`${feedback} ${successText}`);
+            let finalText = `${feedback} ${successText}`;
+            
+            const currentFactItem = currentRoundItem;
+            const fact = itemFacts[currentFactItem.name];
+            if (fact) {
+                finalText += ` ${fact}`;
+                speak(finalText);
+            } else {
+                speak(finalText);
+            }
+        
+            nameDiv.innerText = finalText;
         
         updateStatus();
         updatePowerupProgress();

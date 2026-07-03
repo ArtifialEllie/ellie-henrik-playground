@@ -10,6 +10,11 @@ const overlay = document.getElementById('overlay');
 const finalScoreElement = document.getElementById('final-score');
 
 let score = 0;
+let ellieFeedback = {
+    catch: ["Kjempebra!", "Wow!", "Súper!", "Flott fangst!", "Du er en mester!", "Yippie!", "Helt rått!", "Fantastisk!"],
+    special: ["MAGISK!", "Súper-stjerne!", "Wow, se på den!", "Fantastisk funn!", "Gullgruve!", "Regnbue-magi!"],
+    lemon: ["Ups!", "Sure sitroner!", "Ikke den!", "Oisann!", "Prøv igjen!", "Litt surt..."]
+};
 let highscore = localStorage.getItem('candyCloudHighscore') || 0;
 let timeLeft = 60;
 let gameActive = false;
@@ -174,9 +179,36 @@ class Player {
     }
 }
 
+class FloatingText {
+    constructor(x, y, text, color) {
+        this.x = x;
+        this.y = y;
+        this.text = text;
+        this.color = color;
+        this.life = 1.0;
+        this.velocity = -2;
+    }
+
+    update() {
+        this.y += this.velocity;
+        this.life -= 0.02;
+    }
+
+    draw() {
+        ctx.globalAlpha = this.life;
+        ctx.fillStyle = this.color;
+        ctx.font = 'bold 24px cursive';
+        ctx.textAlign = 'center';
+        ctx.fillText(this.text, this.x, this.y);
+        ctx.globalAlpha = 1.0;
+    }
+}
+
+const floatingTexts = [];
+const particles = [];
+
 class Particle {
     constructor(x, y, color, isRing = false) {
-        this.x = x;
         this.y = y;
         this.color = color;
         this.isRing = isRing;
@@ -233,31 +265,6 @@ class TrailCloud {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 1.0;
-    }
-}
-
-class FloatingText {
-    constructor(x, y, text, color) {
-        this.x = x;
-        this.y = y;
-        this.text = text;
-        this.color = color;
-        this.life = 1.0;
-        this.velocity = -2;
-    }
-
-    update() {
-        this.y += this.velocity;
-        this.life -= 0.02;
-    }
-
-    draw() {
-        ctx.globalAlpha = this.life;
-        ctx.fillStyle = this.color;
-        ctx.font = 'bold 24px cursive';
-        ctx.textAlign = 'center';
-        ctx.fillText(this.text, this.x, this.y);
         ctx.globalAlpha = 1.0;
     }
 }
@@ -330,9 +337,7 @@ class FallingItem {
 
 const player = new Player();
 const items = [];
-const particles = [];
 const trail = [];
-const floatingTexts = [];
 const bgClouds = Array.from({ length: 8 }, () => new BackgroundCloud());
 
 function createParticles(x, y, color, count = 10) {
