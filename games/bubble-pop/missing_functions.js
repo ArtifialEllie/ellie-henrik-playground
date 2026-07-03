@@ -12,6 +12,10 @@ function createAlert(id, text) {
     alert.style.fontWeight = 'bold';
     alert.style.zIndex = '1000';
     alert.style.pointerEvents = 'none';
+    alert.style.textAlign = 'center';
+    alert.style.width = '80%';
+    alert.style.color = 'white';
+    alert.style.textShadow = '2px 2px 4px rgba(0,0,0,0.5)';
     document.body.appendChild(alert);
     return alert;
 }
