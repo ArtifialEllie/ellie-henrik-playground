@@ -8,7 +8,7 @@ var levelData = {
             'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }, { name: 'Dromedar', emoji: '🐪' }],
             'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }],
             'F': [{ name: 'Fisk', emoji: '🐟' }, { name: 'Fugl', emoji: '🐦' }, { name: 'Frosk', emoji: '🐸' }, { name: 'Fjell', emoji: '🏔️' }, { name: 'Frukt', emoji: '🍐' }, { name: 'Flue', emoji: '🪰' }, { name: 'Flagg', emoji: '🚩' }, { name: 'Farge', emoji: '🎨' }, { name: 'Fløyte', emoji: '🪈' }],
-            'G': [{ name: 'Giraff', emoji: '🦒' }, { name: 'Gresskar', emoji: '🎃' }, { name: 'Gule', emoji: '💛' }, { name: 'Gris', emoji: '🐷' }, { name: 'Gave', emoji: '🎁' }, { name: 'Gull', emoji: '💰' }, { name: 'Gress', emoji: '🌿' }, { name: 'Gitar', emoji: '🎸' }],
+            'G': [{ name: 'Gresskar', emoji: '🎃' }, { name: 'Gule', emoji: '💛' }, { name: 'Gris', emoji: '🐷' }, { name: 'Gave', emoji: '🎁' }, { name: 'Gull', emoji: '💰' }, { name: 'Gress', emoji: '🌿' }, { name: 'Gitar', emoji: '🎸' }],
             'H': [{ name: 'Hund', emoji: '🐶' }, { name: 'Hest', emoji: '🐴' }, { name: 'Hatt', emoji: '🎩' }, { name: 'Hval', emoji: '🐋' }, { name: 'Hjerte', emoji: '❤️' }, { name: 'Hus', emoji: '🏠' }, { name: 'Hanske', emoji: '🧤' }, { name: 'Honeykake', emoji: '🍯' }, { name: 'Hage', emoji: '🏡' }],
             'I': [{ name: 'Igle', emoji: '🐛' }, { name: 'Is', emoji: '🍦' }, { name: 'Isbjørn', emoji: '🐻‍❄️' }, { name: 'Ild', emoji: '🔥' }, { name: 'Ibis', emoji: '🐦' }],
             'J': [{ name: 'Jaguar', emoji: '🐆' }, { name: 'Juletre', emoji: '🎄' }, { name: 'Jordbær', emoji: '🍓' }, { name: 'Jernbane', emoji: '🚂' }, { name: 'Jakke', emoji: '🧥' }, { name: 'Jojo', emoji: '🪀' }, { name: 'Jern', emoji: '⛓️' }, { name: 'Julelys', emoji: '💡' }],
@@ -19,7 +19,7 @@ var levelData = {
             'O': [{ name: 'Oter', emoji: '🦦' }, { name: 'Ost', emoji: '🧀' }, { name: 'Oransje', emoji: '🟠' }, { name: 'Orm', emoji: '🐍' }, { name: 'Oks', emoji: '🐂' }, { name: 'Onkel', emoji: '👨' }, { name: 'Okse', emoji: '🐂' }],
             'P': [{ name: 'Panda', emoji: '🐼' }, { name: 'Pære', emoji: '🍐' }, { name: 'Papegøye', emoji: '🦜' }, { name: 'Pingvin', emoji: '🐧' }, { name: 'Pike', emoji: '👧' }, { name: 'Pil', emoji: '🏹' }, { name: 'Pizza', emoji: '🍕' }],
             'R': [{ name: 'Rødrev', emoji: '🦊' }, { name: 'Robot', emoji: '🤖' }, { name: 'Regnbue', emoji: '🌈' }, { name: 'Rake', emoji: '🧹' }, { name: 'Reker', emoji: '🦐' }, { name: 'Rute', emoji: '🏁' }, { name: 'Radio', emoji: '📻' }],
-            'S': [{ name: 'Sel', emoji: '🦭' }, { name: 'Sol', emoji: '☀️' }, { name: 'Slange', emoji: '🐍' }, { name: 'Snegle', emoji: '🐌' }, { name: 'Svane', emoji: '🦢' }, { name: 'Sykkel', emoji: '🚲' }, { name: 'Seng', emoji: '🛏️' }, { name: 'Sugerør', emoji: '🥤' }],
+            'S': [{ name: 'Sel', emoji: '🦭' }, { name: 'Sol', emoji: '☀️' }, { name: 'Slange', emoji: '🐍' }, { name: 'Snegle', emoji: '🐌' }, { name: 'Svane', emoji: '🦢' }, { name: 'Sykkel', emoji: '🚲' }, { name: 'Seng', emoji: '🛏️' }, { name: 'Sugerør', emoji: '🥤' }, { name: 'Sjiraff', emoji: '🦒' }],
             'T': [{ name: 'Tiger', emoji: '🐯' }, { name: 'Tog', emoji: '🚂' }, { name: 'Traktor', emoji: '🚜' }, { name: 'Turteldue', emoji: '🕊️' }, { name: 'Tann', emoji: '🦷' }, { name: 'Telt', emoji: '⛺' }, { name: 'Tromme', emoji: '🥁' }],
             'U': [{ name: 'Ugle', emoji: '🦉' }, { name: 'Ur', emoji: '⌚' }, { name: 'Underbukse', emoji: '🩲' }, { name: 'Ulv', emoji: '🐺' }, { name: 'Ull', emoji: '🧶' }, { name: 'Utgang', emoji: '🚪' }, { name: 'UFO', emoji: '🛸' }],
             'V': [{ name: 'Vannlilje', emoji: '🪷' }, { name: 'Vaffel', emoji: '🧇' }, { name: 'Vinter', emoji: '❄️' }, { name: 'Vann', emoji: '💧' }, { name: 'Vogn', emoji: '🛒' }, { name: 'Vind', emoji: '💨' }, { name: 'Vampyr', emoji: '🧛' }],
@@ -158,6 +158,89 @@ const itemFacts = {
     'Sykkel': 'Sykling er både gøy og sunt for kroppen! 🚲',
     'Sol': 'Sola er egentlig en gigantisk stjerne! ☀️',
     'Måne': 'Månen lyser opp nattehimmelen! 🌙',
+    'Albatros': 'Albatrosen kan fly i utrolig lange tider uten å lande! 🐦',
+    'Avis': 'I gamle dager leste alle avisen på papir! 📰',
+    'Aure': 'Aure er en fisk som ofte lever i kalde elver! 🐟',
+    'Apotek': 'På apoteket får man medisiner for å bli frisk! 💊',
+    'Akvarium': 'Et akvarium er som et lite hav inne i huset! 🐠',
+    'Alve': 'Alver er magiske skapninger fra eventyrene! 🧝‍♀️',
+    'Ball': 'En ball kan sprette høyt hvis den er full av luft! ⚽',
+    'Båt': 'Båter flyter på vannet fordi de er laget for å det! ⛵',
+    'Bok': 'Bøker tar oss med til fantastiske verdener! 📖',
+    'Bille': 'Biller har et hardt skall som beskytter dem! 🐞',
+    'Bær': 'Bær er små, søte frukter som vokser i naturen! 🍓',
+    'Bursdag': 'Bursdager er den beste dagen i året! 🎂',
+    'Buss': 'Bussen frakter mange mennesker til skolen og jobben! 🚌',
+    'Bikube': 'I en bikube bor det tusenvis av flittige bier! 🐝',
+    'Bølge': 'Bølger lages av vinden som blåser over havet! 🌊',
+    'Blyant': 'Med en blyant kan du tegne alt du kan tenke på! ✏️',
+    'Bilde': 'Et bilde fanger et øyeblikk for alltid! 🖼️',
+    'Cirkus': 'I sirkuset er det klovner og akrobater! 🎪',
+    'Cola': 'Cola bobler masse når man åpner flasken! 🥤',
+    'Candy': 'Godteri er kjempegodt, men husk å pusse tennene! 🍬',
+    'Cykel': 'Sykling er en super måte å komme seg rundt på! 🚲',
+    'Camel': 'Kameler kan gå i ørkenen uten vann i mange dager! 🐫',
+    'Cello': 'Celloen har en dyp og vakker lyd! 🎻',
+    'Dukke': 'En dukke kan være en veldig god venn å leke med! 🪆',
+    'Dinosaur': 'Dinosaurene levde på jorda for millioner av år siden! 🦖',
+    'Dør': 'Døren åpner opp til et nytt rom! 🚪',
+    'Dykkermaske': 'Med dykkermaske kan du se under vann! 🤿',
+    'Diamant': 'Diamanter er noen av de hardeste tingene i verden! 💎',
+    'Dromedar': 'Dromedarer har bare én pukkel på ryggen! 🐪',
+    'Egg': 'Noen fugler legger egg som klekker til babyer! 🥚',
+    'Ekorrn': 'Ekorn samler nøtter til vinteren! 🐿️',
+    'Eland': 'Eland er en av de største antilopene i verden! 🦌',
+    'Emu': 'Emuen er en stor fugl som ikke kan fly! 🐦',
+    'Fugl': 'Fugler har fjær og kan fly høyt i lufta! 🐦',
+    'Fjell': 'Noen fjell er så høye at det er snø på toppen hele året! 🏔️',
+    'Frukt': 'Frukt er sunt og gir oss masse energi! 🍐',
+    'Flue': 'Fluer er veldig raske og vanskelige å fange! 🪰',
+    'Flagg': 'Flagg viser hvilket land man kommer fra! 🚩',
+    'Farge': 'Verden hadde vært kjedelig uten alle fargene! 🎨',
+    'Fløyte': 'Man lager lyd med fløyta ved å blåse i den! 🪈',
+    'Gresskar': 'Gresskar blir ofte brukt til å lage lykter på Halloween! 🎃',
+    'Gris': 'Griser elsker å rulle seg i søla! 🐷',
+    'Gave': 'Det er gøy å gi gaver til folk man er glad i! 🎁',
+    'Gull': 'Gull er et veldig dyrt og skinnende metall! 💰',
+    'Gress': 'Gresset er grønt og herlig å ligge i om sommeren! 🌿',
+    'Gitar': 'På gitaren kan man spille både rock og vise! 🎸',
+    'Hatt': 'En hatt kan beskytte deg mot sola! 🎩',
+    'Hval': 'Hvalen er det største dyret i havet! 🐋',
+    'Hjerte': 'Hjertet banker i brystet vårt hver eneste dag! ❤️',
+    'Hus': 'Et hus gir oss ly og varme når det regner! 🏠',
+    'Hanske': 'Hansker holder hendene varme om vinteren! 🧤',
+    'Hage': 'I hagen kan man dyrke blomster og grønnsaker! 🏡',
+    'Igle': 'Iglene lever ofte i vann og suger seg fast! 🐛',
+    'Isbjørn': 'Isbjørnen har tykk pels for å tåle kulda i Arktis! 🐻‍❄️',
+    'Ild': 'Ild gir varme, men man må være veldig forsiktig med den! 🔥',
+    'Ibis': 'Ibis er en fugl med et veldig langt nebb! 🐦',
+    'Jaguar': 'Jaguaren er en av de sterkeste kattene i verden! 🐆',
+    'Juletre': 'Vi pynter juletreet med kuler og lys! 🎄',
+    'Jordbær': 'Jordbær smaker kjempegodt med fløte! 🍓',
+    'Jernbane': 'Toget kjører på skinner over lange avstander! 🚂',
+    'Jakke': 'Husk jakke når det er kaldt ute! 🧥',
+    'Jojo': 'En jojo kan hoppe opp og ned på en snor! 🪀',
+    'Jern': 'Jern er et sterkt metall som brukes til å bygge broer! ⛓️',
+    'Julelys': 'Julelys gjør huset koselig i mørketida! 💡',
+    'Kake': 'Kake er perfekt til bursdager! 🍰',
+    'Kanin': 'Kaniner hopper raskt og elsker gulrøtter! 🐰',
+    'Ko': 'Kua gir oss melk som vi kan lage ost av! 🐮',
+    'Kameleon': 'Kameleonen kan bytte farge for å gjemme seg! 🦎',
+    'Krone': 'En konge eller dronning bruker krone på hodet! 👑',
+    'Kopp': 'I koppen kan man drikke varm kakao! ☕',
+    'Klovn': 'Klovner gjør oss glade med morsomme triks! 🤡',
+    'Lam': 'Lammene er myke og hvite som skyer! 🐑',
+    'Lilla': 'Lilla er en kongelig og vakker farge! 💜',
+    'Laks': 'Laksen svømmer fra havet og opp i elva! 🐟',
+    'Lykke': 'Lykke er den gode følelsen man får i hjertet! 🍀',
+    'Lampe': 'Lampen gir oss lys så vi kan lese bøker! 💡',
+    'Lønn': 'Lønnetreets blader blir kjempefine om høsten! 🍁',
+    'Melon': 'Meloner er store, saftige frukter! 🍈',
+    'Maur': 'Maur er små, men kan bære ting som er mye tyngre enn seg selv! 🐜',
+    'Mat': 'God mat gir oss energi til å leke! 🍱',
+    'Moped': 'En moped er raskere enn en sykkel! 🛵',
+    'Mango': 'Mango er en tropisk frukt som smaker søtt! 🥭',
+    'Måke': 'Måker flyr ofte langs stranda og skriker høyt! 🐦',
 };
 
     var currentLevel = parseInt(localStorage.getItem('bokstavspillLevel')) || 1;
@@ -1101,4 +1184,72 @@ function renderExplorerItems(levelId) {
             updateStatus();
         }
     };
+
+const shopBtn = document.getElementById('shop-btn');
+const shopOverlay = document.getElementById('shop-overlay');
+const closeShopBtn = document.getElementById('close-shop-btn');
+const shopContainer = document.getElementById('shop-container');
+
+const SHOP_ITEMS = [
+    { id: 'rainbow-theme', name: 'Regnbue-tema 🌈', price: 100, description: 'Gjør spillet enda mer fargerikt!', type: 'theme', value: 'rainbow' },
+    { id: 'double-stars', name: 'Dobbelte Stjerner 🌟🌟', price: 500, description: 'Tjen dobbelt så mange stjerner i 10 runder!', type: 'boost', value: 10 },
+    { id: 'golden-letters', name: 'Gylne Bokstaver ✨', price: 1000, description: 'Bokstavene lyser av gull!', type: 'visual', value: 'gold' },
+    { id: 'super-hint', name: 'Super-Hint 💡', price: 200, description: 'Få bedre hint i utfordringene!', type: 'ability', value: 'super-hint' },
+];
+
+shopBtn.onclick = () => {
+    startScreen.style.display = 'none';
+    shopOverlay.style.display = 'flex';
+    renderShop();
+};
+
+closeShopBtn.onclick = () => {
+    shopOverlay.style.display = 'none';
+};
+
+function renderShop() {
+    shopContainer.innerHTML = '<div style="width:100%; text-align:center; font-weight:bold; margin-bottom:20px; color:#ff69b4; font-size:1.5rem;">Ellies Butikk 🛍️</div>';
+    
+    SHOP_ITEMS.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.style.cssText = 'background: white; border: 3px solid #ffeb3b; border-radius: 20px; padding: 15px; margin: 10px; width: 80%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 5px 0 #ddd;';
+        
+        itemDiv.innerHTML = `
+            <div style="text-align: left;">
+                <div style="font-weight: bold; color: #ff69b4; font-size: 1.2rem;">${item.name}</div>
+                <div style="font-size: 0.9rem; color: #666;">${item.description}</div>
+            </div>
+            <button class="level-select-btn" style="box-shadow: 0 4px 0 #ff69b4; color: #ff69b4; border-color: #ff69b4;" onclick="buyShopItem('${item.id}')">
+                ${item.price} 💰
+            </button>
+        `;
+        shopContainer.appendChild(itemDiv);
+    });
+}
+
+window.buyShopItem = (itemId) => {
+    const item = SHOP_ITEMS.find(i => i.id === itemId);
+    if (!item) return;
+
+    if (totalGold >= item.price) {
+        totalGold -= item.price;
+        localStorage.setItem('bokstavspillGold', totalGold);
+        updateStatus();
+        
+        speak(`Wow! Du kjøpte ${item.name}! Så kult! ✨`);
+        playSfx('correct');
+        
+        if (item.type === 'theme') {
+            document.body.style.background = 'linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%)';
+        } else if (item.type === 'visual') {
+            const btns = document.querySelectorAll('.letter-btn');
+            btns.forEach(b => b.style.border = '4px solid gold');
+        }
+        
+        floatingTexts.push(new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `Kjøpt: ${item.name}! 🛍️`, '#ff69b4'));
+    } else {
+        speak("Å nei! Du har ikke nok gull! Spill litt mer for å tjene mer! 💰");
+        playSfx('wrong');
+    }
+};
 
