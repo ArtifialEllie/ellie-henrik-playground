@@ -391,4 +391,22 @@ h1 {
     transform: translateY(4px);
     box-shadow: 0 0 0 #ff69b4;
 }
+
+.explorer-item-btn {
+    font-size: 1.5rem;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background-color: #b2e2f2;
+    color: white;
+    transition: transform 0.1s, background-color 0.2s;
+    box-shadow: 0 4px 0 #0288d1;
+    min-width: 60px;
 }
+
+.explorer-item-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #0288d1;
+}
+

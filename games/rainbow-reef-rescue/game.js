@@ -58,7 +58,16 @@ const ellieFeedback = {
         "Heart of gold, heart of the ocean! 💛🌊",
         "Simply marvelous rescue! 🌈⭐",
         "You're a shimmering beacon of hope! 💎✨",
-        "The fishies love you! 🐠🥰"
+        "The fishies love you! 🐠🥰",
+        "You're a glimmering guardian of the reef! ✨🐠",
+        "Wow! That was a super-save! 🚀🌊",
+        "Ellie is dancing with joy! 💃🫧",
+        "Your heart is as big as the ocean! 💙🌊",
+        "Absolutely wonderful! Keep it up! 🌟🐬",
+        "You're a shimmering sea-star! ✨🐠",
+        "Your skills are flowing like the ocean! 🌊💎",
+        "Ellie is doing a happy dance for you! 💃🫧",
+        "Pure coral-magic! You're amazing! 🪸✨"
     ],
     companionHelp: [
         "Look! Your fishy friend helped! 🐠✨",

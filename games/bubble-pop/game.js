@@ -176,7 +176,7 @@ function playPopSound(isGold = false, isStinky = false, popColor = null) {
     } else {
         // Use the color-coded notes for a more musical experience! 🎵
         const freq = COLOR_NOTES[popColor] || (400 + Math.random() * 400);
-        playSound(freq, 'sine', 0.1);
+        playSound(freq, 'sine', 0.15);
     }
 }
 
@@ -1081,6 +1081,7 @@ function spawnBubble() {
 }
 
 function triggerFrenzy() {
+    if (frenzyAlert) frenzyAlert.style.display = 'block';
     if (!isFrenzy) {
         isFrenzy = true;
         if (frenzyAlert) {

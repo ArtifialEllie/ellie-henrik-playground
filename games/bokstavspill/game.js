@@ -2,8 +2,8 @@ var levelData = {
     1: {
         name: "Enkel",
         items: {
-            'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }],
-            'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }],
+            'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }, { name: 'Akvarium', emoji: '🐠' }, { name: 'Alve', emoji: '🧝‍♀️' }],
+            'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }, { name: 'Blyant', emoji: '✏️' }, { name: 'Bilde', emoji: '🖼️' }],
             'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cykel', emoji: '🚲' }, { name: 'Camel', emoji: '🐫' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }],
             'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }, { name: 'Dromedar', emoji: '🐪' }],
             'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }],
@@ -183,7 +183,17 @@ var levelData = {
             "Kjempebra! Du har helt kontroll på lydene! 🎧🌈",
             "Wow! Du er jo en bokstav-superhelt! 🦸‍♂️✨",
             "Helt fantastisk! Du gjør meg så glad! 🥰🌸",
-            "Suksess! Du er en ekte mester! 🏆✨"
+            "Suksess! Du er en ekte mester! 🏆✨",
+            "Du er helt magisk! Som en liten stjerne! 🌟💖",
+            "Oi! Se på deg! Du flyr jo gjennom bokstavene! 🎈✨",
+            "Kjempebra! Du er en ekte lyd-detektiv! 🕵️‍♀️🔍",
+            "Fantastisk! Du gjør dette med stil! 💃🌈",
+            "Wow! Du er jo helt ustopperlig! 🚀✨",
+            "Helt rått! Du er bokstav-kongen/dronningen! 👑💎",
+            "Du er helt utrolig! Jeg hopper av glede! 🐰✨",
+            "For en superkraft du har med bokstaver! ⚡📚",
+            "Du stråler som en liten sol! Kjempebra! ☀️💖",
+            "Wow! Du gjør dette til en lek! 🎈🌈"
         ],
         wrong: [
             "Nesten! Prøv en gang til, du klarer det! 💪",
@@ -215,7 +225,14 @@ var levelData = {
             "Pust ut, smil, og prøv igjen! Du fikser det! 😊✨",
             "Lille venn, bare et lite forsøk til! 🍭",
             "Ikke gi opp nå! Du er nesten i mål! 🚀",
-            "Det var en lure-bokstav! Prøv igjen! 😜✨"
+            "Det var en lure-bokstav! Prøv igjen! 😜✨",
+            "Ikke tenk på det! Selv Ellie snubler i bokstavene av og til! 🌸",
+            "Nesten! Prøv å lytte med super-ørene dine! 👂✨",
+            "Det var så nære at det nesten ble riktig! Prøv igjen! 🎈",
+            "Helt innafor! Vi prøver bare en annen knapp! 🍬",
+            "Pust ut, smil, og prøv igjen! Du er super! 😊💖",
+            "Lille krabat, denne var litt vanskelig, men du klarer det! 🐥",
+            "Ingen fare! Vi lærer sammen, steg for steg! 🌈✨"
         ]
     };
     // Add a little more a friendly encouragement to the wrong answers
@@ -596,6 +613,10 @@ function levelUp() {
     const banner = document.getElementById('level-up-banner');
     if (banner) {
         banner.style.display = 'block';
+        banner.innerText = `GRATULERER! 🎉 Du har nådd nivå ${currentLevel + 1}!`;
+        spawnConfetti();
+        playSfx('correct');
+        speak(`Gratulerer! Du har nådd nivå ${currentLevel + 1}! Ellie er så stolt av deg!`);
         setTimeout(() => {
             banner.style.display = 'none';
         }, 3000);
@@ -918,7 +939,7 @@ function renderExplorerItems(levelId) {
     
     Object.entries(level.items).forEach(([key, items]) => {
         const btn = document.createElement('button');
-        btn.className = 'letter-btn';
+        btn.className = 'explorer-item-btn';
         btn.innerText = key;
         btn.style.width = 'auto';
         btn.style.padding = '10px 20px';
