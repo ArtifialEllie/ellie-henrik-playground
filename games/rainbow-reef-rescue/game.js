@@ -136,6 +136,7 @@ let player = {
     color: '#ffeb3b',
     targetX: 400,
     targetY: 300,
+    magnetRange: 150,
     angle: 0
 };
 
@@ -184,6 +185,10 @@ class Fish {
         this.baseSpeed = this.speed;
 
         this.angle = Math.atan2(player.y - this.y, player.x - this.x);
+        if (!this.isEnemy && currentEvent === 'GOLDEN_REEF') {
+            this.type = 'RARE';
+            this.isRare = true;
+        }
         this.color = this.isEnemy ? '#4B0082' : 
                      (this.type === 'RARE' ? '#FFD700' : (this.type === 'SHY' ? '#E0FFFF' : (this.type === 'FAST' ? '#00FFFF' : COLORS[Math.floor(Math.random() * COLORS.length)])));
     }
@@ -326,7 +331,7 @@ function showFloatingText(text, x, y) {
 
 class PowerUp {
     constructor() {
-        const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE', 'TIMEWARP'];
+        const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE', 'TIMEWARP', 'SEA_QUAKE'];
         this.type = types[Math.floor(Math.random() * types.length)];
         
         const emojiMap = { 
@@ -335,7 +340,8 @@ class PowerUp {
             'INVISIBILITY': '👻', 
             'MAGNET': '🧲',
             'FREEZE': '❄️',
-            'TIMEWARP': '⏳'
+            'TIMEWARP': '⏳',
+            'SEA_QUAKE': '🌋'
         };
         this.emoji = emojiMap[this.type];
         this.radius = 15;
@@ -516,7 +522,7 @@ function checkCollisions() {
             const dx = player.x - pearl.x;
             const dy = player.y - pearl.y;
             const dist = Math.hypot(dx, dy);
-            if (dist < 150) {
+            if (dist < player.magnetRange) {
                 pearl.x += (dx / dist) * 3;
                 pearl.y += (dy / dist) * 3;
             }
@@ -722,6 +728,11 @@ function checkCollisions() {
             } else if (pu.type === 'TIMEWARP') {
                 playerStatus.timeWarp = 300;
                 playSound(500, 'sine', 0.2);
+            } else if (pu.type === 'SEA_QUAKE') {
+                enemies.forEach(e => createParticles(e.x, e.y, 'white', 10));
+                enemies = [];
+                showFloatingText("SEA QUAKE! 🌋💥", canvas.width/2, canvas.height/2);
+                playSound(100, 'sawtooth', 0.5);
             }
             createParticles(pu.x, pu.y, 'yellow', 10);
             powerups.splice(i, 1);
@@ -781,7 +792,7 @@ function gameLoop() {
         return;
     } else if (Math.random() < 0.001) { // Rare event trigger
         
-        const events = ['PEARL_STORM', 'STRONG_TIDE', 'RAINBOW_RUSH', 'BUBBLE_BARRAGE'];
+        const events = ['PEARL_STORM', 'STRONG_TIDE', 'RAINBOW_RUSH', 'BUBBLE_BARRAGE', 'GOLDEN_REEF'];
         currentEvent = events[Math.floor(Math.random() * events.length)];
         eventTimer = 300; // ~ uma seconds
         
@@ -795,12 +806,15 @@ function gameLoop() {
             showFloatingText("RAINBOW RUSH! 🌈⚡", canvas.width/2, canvas.height/2);
             player.speed = player.baseSpeed * 2;
             friends.forEach(f => f.speed *= 2);
-        } else if (currentEvent === 'BUBBLE_BARRAGE') {
-            showFloatingText("BUBBLE BARRAGE! 🫧💥", canvas.width/2, canvas.height/2);
-            for(let i=0; i<20; i++) {
-                bubbles.push(new Bubble());
+            } else if (currentEvent === 'BUBBLE_BARRAGE') {
+                showFloatingText("BUBBLE BARRAGE! 🫧💥", canvas.width/2, canvas.height/2);
+                for(let i=0; i<20; i++) {
+                    bubbles.push(new Bubble());
+                }
+            } else if (currentEvent === 'GOLDEN_REEF') {
+                showFloatingText("GOLDEN REEF! 🌟🐠", canvas.width/2, canvas.height/2);
+                friends.forEach(f => { f.isRare = true; f.color = '#FFD700'; });
             }
-        }
         playSound(440, 'sine', 0.3);
     }
 
