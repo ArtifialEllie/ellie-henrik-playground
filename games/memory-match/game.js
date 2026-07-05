@@ -409,6 +409,7 @@ function checkMatch() {
     const isMatch = card1.dataset.emoji === card2.dataset.emoji;
  
    if (isMatch) {
+       playSound(880, 'sine', 0.1);
        if (card1.dataset.emoji === '🌈') {
            // Rainbow Match! Pop all currently unmatched cards briefly
            playSound(1000, 'sine', 0.4);
@@ -421,11 +422,13 @@ function checkMatch() {
            updatePeekButton();
        }
        
-       const matchCelebrations = ["Yippie! Et par! ✨", "Fantastisk! 🌸", "Du er superflink! 🌟", "Wow! For et treff! 💖", "Helt rått! 🚀"];
+       const matchCelebrations = ["Yippie! Et parse! ✨", "Fantastisk! 🌸", "Du er superflink! 🌟", "Wow! For et treff! 💖", "Helt rått! 🚀"];
+       const matchSounds = [523.25, 659.25, 783.99, 1046.50];
        updateEllieSpeech(matchCelebrations[Math.floor(Math.random() * matchCelebrations.length)]);
        
        handleMatch();
        disableCards();
+       playSound(matchSounds[Math.floor(Math.random() * matchSounds.length)], 'sine', 0.2);
        matchHistory.push([...flippedCards]);
    } else {
        combo = 0;
