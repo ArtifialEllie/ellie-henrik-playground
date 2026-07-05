@@ -989,17 +989,17 @@ class MagicalPet {
         this.energy = 0;
         floatingTexts.push(new FloatingText(this.x, this.y, 'SUPER POP! 🌟💥', 'gold'));
         
-        // Extra reward for super pop!
-        score += 100;
+        // Extra reward for super pop! Scale with level!
+        score += 100 * this.level;
         updateScore();
         playSound(1200, 'sine', 0.3);
-
         playSound(800, 'sine', 0.3);
         setTimeout(() => playSound(1200, 'sine', 0.3), 100);
         
         createBigExplosion(this.x, this.y);
+        triggerShockwave(this.x, this.y, 'gold'); // Add a gold shockwave!
         
-        const superPopRadius = 300;
+        const superPopRadius = 300 + (this.level * 20); // Scale radius with level!
         bubbles.forEach(b => {
                const dist = Math.hypot(this.x - b.x, this.y - b.y);
                if (dist < superPopRadius) {
