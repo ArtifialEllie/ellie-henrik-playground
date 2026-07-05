@@ -414,7 +414,10 @@ function checkMatch() {
            peeksLeft++;
            updatePeekButton();
        }
-       updateEllieSpeech("Yippie! Et par! ✨");
+       
+       const matchCelebrations = ["Yippie! Et par! ✨", "Fantastisk! 🌸", "Du er superflink! 🌟", "Wow! For et treff! 💖", "Helt rått! 🚀"];
+       updateEllieSpeech(matchCelebrations[Math.floor(Math.random() * matchCelebrations.length)]);
+       
        handleMatch();
        disableCards();
        matchHistory.push([...flippedCards]);
