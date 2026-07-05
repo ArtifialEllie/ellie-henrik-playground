@@ -1223,6 +1223,43 @@ function triggerSneezeEffect() {
     setTimeout(() => playSound(400, 'square', 0.1), 100);
 }
 
+function triggerGiggleStorm() {
+    const giggleAlert = document.getElementById('giggle-alert');
+    if (giggleAlert) {
+        giggleAlert.style.display = 'block';
+        giggleAlert.style.color = '#ff80ab';
+        giggleAlert.style.textShadow = '2px 2px #ffffff';
+    }
+
+    // Giggle Storm: Bubbles start bouncing erratically and spawning miniatures!
+    bubbles.forEach(b => {
+        b.vx += (Math.random() - 0.5) * 10;
+        b.vy += (Math.random() - 0.5) * 10;
+    });
+
+    const giggleInterval = setInterval(() => {
+        if (!gameActive || isPaused) return;
+        
+        const b = new Bubble(true);
+        b.type = 'normal';
+        b.color = '#ff80ab';
+        b.radius = 15;
+        b.x = Math.random() * canvasWidth;
+        b.y = canvasHeight + b.radius;
+        b.speed = Math.random() * 4 + 2;
+        bubbles.push(b);
+    }, 200);
+
+    floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, 'GIGGLE STORM! 🤭✨', '#ff80ab'));
+    playSound(600, 'sine', 0.1);
+    setTimeout(() => playSound(800, 'sine', 0.1), 100);
+
+    setTimeout(() => {
+        clearInterval(giggleInterval);
+        if (giggleAlert) giggleAlert.style.display = 'none';
+    }, 6000);
+}
+
 function triggerGlitterSneeze() {
     triggerSneezeEffect();
     // Also spawn some gold bubbles when sneezing for a "lucky sneeze"! ✨

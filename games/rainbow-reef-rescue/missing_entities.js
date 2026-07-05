@@ -1,12 +1,17 @@
 class Bubble {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = canvas.height + this.radius;
-        this.radius = Math.random() * 10 + 5;
+    constructor(x, y, radius) {
+        this.x = x !== undefined ? x : Math.random() * canvas.width;
+        this.y = y !== undefined ? y : canvas.height + (this.radius || 10);
+        this.radius = radius !== undefined ? radius : Math.random() * 10 + 5;
         this.speed = Math.random() * 1 + 0.5;
         this.vx = (Math.random() - 0.5) * 0.5;
+        this.life = 1.0;
+        this.decay = 0.01;
     }
     update() {
+        if (this.life < 1.0) {
+            this.life -= this.decay;
+        }
         this.y -= this.speed;
         this.x += this.vx;
         if (this.y < -this.radius) {
@@ -16,6 +21,7 @@ class Bubble {
     }
     draw() {
         ctx.save();
+        ctx.globalAlpha = this.life;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';

@@ -350,15 +350,15 @@ class PowerUp {
 }
 
 class Particle {
-    constructor(x, y, color) {
+    constructor(x, y, color, isTrail = false) {
         this.x = x;
         this.y = y;
         this.color = color;
-        this.radius = Math.random() * 3 + 1;
-        this.vx = (Math.random() - 0.5) * 6;
-        this.vy = (Math.random() - 0.5) * 6;
+        this.radius = isTrail ? Math.random() * 4 + 2 : Math.random() * 3 + 1;
+        this.vx = isTrail ? (Math.random() - 0.5) * 2 : (Math.random() - 0.5) * 6;
+        this.vy = isTrail ? (Math.random() - 0.5) * 2 : (Math.random() - 0.5) * 6;
         this.life = 1.0;
-        this.decay = Math.random() * 0.02 + 0.015;
+        this.decay = isTrail ? Math.random() * 0.05 + 0.02 : Math.random() * 0.02 + 0.015;
     }
 
     update() {
@@ -947,6 +947,11 @@ function gameLoop() {
     const angle = Math.atan2(player.targetY - player.y, player.targetX - player.x);
     ctx.rotate(angle);
     
+    // Create a trail of bubbles/particles when moving fast or in frenzy
+    if (player.speed > player.baseSpeed || frenzyTimer > 0) {
+        particles.push(new Particle(player.x, player.y, 'rgba(255, 255, 255, 0.5)', true));
+    }
+
     // Visual feedback for shield
     if (playerStatus.shield > 0) {
         ctx.beginPath();
@@ -959,6 +964,7 @@ function gameLoop() {
         ctx.setLineDash([5, 5]);
         ctx.stroke();
     }
+
 
     // Visual feedback for invisibility
     if (playerStatus.invisibility > 0) {

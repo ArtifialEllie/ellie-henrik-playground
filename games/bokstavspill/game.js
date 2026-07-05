@@ -254,12 +254,14 @@ const itemFacts = {
     var totalGold = parseInt(localStorage.getItem('bokstavspillGold')) || 0;
     var lastItem = '';
     var isProcessing = false;
-    var currentRoundId = 0;
+   var currentRoundId = 0;
    var unlockedItems = JSON.parse(localStorage.getItem('bokstavspillUnlocked')) || [];
    var levelProgress = 0;
+   var doubleStarsRounds = parseInt(localStorage.getItem('bokstavspillDoubleStars')) || 0;
+   var hasSuperHint = localStorage.getItem('bokstavspillSuperHint') === 'true';
    var floatingTexts = [];
-    
-    const ellieFeedback = {
+   
+   const ellieFeedback = {
         correct: [
             "Helt riktig! Du er en stjerne! ⭐",
             "Wow! For en fantastisk innsats! 🌈",
@@ -597,16 +599,22 @@ function checkAnswer(letter, btn) {
            createComboPopup(btn);
            }
            
-            playSfx('correct');
-            
-            totalStars += (1 + speedBonus);
-            localStorage.setItem('bokstavspillStars', totalStars);
+           playSfx('correct');
+           
+           const starMultiplier = doubleStarsRounds > 0 ? 2 : 1;
+           totalStars += (1 + speedBonus) * starMultiplier;
+           localStorage.setItem('bokstavspillStars', totalStars);
 
-            // Award gold for correct answers
+           // Award gold for correct answers
             const goldAwarded = 10 + (speedBonus * 5);
-            totalGold += goldAwarded;
-            localStorage.setItem('bokstavspillGold', totalGold);
-            
+           totalGold += goldAwarded;
+           localStorage.setItem('bokstavspillGold', totalGold);
+           
+           if (doubleStarsRounds > 0) {
+               doubleStarsRounds--;
+               localStorage.setItem('bokstavspillDoubleStars', doubleStarsRounds);
+           }
+
         const item = currentRoundItem;
         resultDiv.innerText = item.emoji;
 
@@ -1110,11 +1118,11 @@ function renderExplorerItems(levelId) {
     
     const data = currentRoundItem;
     if (currentLevel === 1) {
-        speak(`Det begynner på ${currentItem}`);
+        speak(hasSuperHint ? `Bokstaven er ${currentItem}, og den er for ${data.name}!` : `Det begynner på ${currentItem}`);
     } else if (currentLevel === 2) {
-        speak(`Hør etter: ${data.audioHint || currentItem}`);
+        speak(hasSuperHint ? `Lydene er ${currentItem}, og du finner dem i ${data.name}!` : `Hør etter: ${data.audioHint || currentItem}`);
     } else {
-        speak(`Ordet har ${currentItem.length} bokstaver`);
+        speak(hasSuperHint ? `Ordet er ${data.name}!` : `Ordet har ${currentItem.length} bokstaver`);
     }
 };
 
@@ -1244,6 +1252,14 @@ window.buyShopItem = (itemId) => {
         } else if (item.type === 'visual') {
             const btns = document.querySelectorAll('.letter-btn');
             btns.forEach(b => b.style.border = '4px solid gold');
+        }
+        else if (item.type === 'boost') {
+            doubleStarsRounds += item.value;
+            localStorage.setItem('bokstavspillDoubleStars', doubleStarsRounds);
+        }
+        else if (item.type === 'ability') {
+            hasSuperHint = true;
+            localStorage.setItem('bokstavspillSuperHint', 'true');
         }
         
         floatingTexts.push(new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `Kjøpt: ${item.name}! 🛍️`, '#ff69b4'));
