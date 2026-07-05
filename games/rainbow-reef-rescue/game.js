@@ -783,7 +783,7 @@ function gameLoop() {
         
         const events = ['PEARL_STORM', 'STRONG_TIDE', 'RAINBOW_RUSH', 'BUBBLE_BARRAGE'];
         currentEvent = events[Math.floor(Math.random() * events.length)];
-        eventTimer = 300; // ~5 seconds
+        eventTimer = 300; // ~ uma seconds
         
         if (currentEvent === 'STRONG_TIDE') {
             tideX = (Math.random() - 0.5) * 4;
@@ -802,6 +802,13 @@ function gameLoop() {
             }
         }
         playSound(440, 'sine', 0.3);
+    }
+
+    // Frenzy background effect
+    if (frenzyTimer > 0) {
+        canvas.style.backgroundColor = `hsl(${Math.sin(Date.now() * 0.005) * 30 + 200}, 60%, 40%)`;
+    } else {
+        canvas.style.backgroundColor = '';
     }
 
     if (eventTimer <= 0) {
@@ -1012,6 +1019,16 @@ function gameLoop() {
     ctx.beginPath();
     ctx.ellipse(0, 0, player.radius * 1.5, player.radius, 0, 0, Math.PI * 2);
     ctx.fill();
+
+    // Add a tail that wiggles
+    const tailWiggle = Math.sin(Date.now() * 0.01) * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(-player.radius * 1.2, 0);
+    ctx.lineTo(-player.radius * 2.2, -player.radius * 0.8 * (1 + tailWiggle));
+    ctx.lineTo(-player.radius * 2.2, player.radius * 0.8 * (1 + tailWiggle));
+    ctx.closePath();
+    ctx.fill();
+
     ctx.fillStyle = 'white';
     ctx.beginPath();
     ctx.arc(player.radius * 0.8, -player.radius * 0.3, player.radius * 0.3, 0, Math.PI * 2);
