@@ -67,7 +67,21 @@ const ellieFeedback = {
         "You're a shimmering sea-star! ✨🐠",
         "Your skills are flowing like the ocean! 🌊💎",
         "Ellie is doing a happy dance for you! 💃🫧",
-        "Pure coral-magic! You're amazing! 🪸✨"
+        "Pure coral-magic! You're amazing! 🪸✨",
+        "Bubbles of love everywhere! 🫧💕",
+        "You're the kindest diver in the sea! 🌊💖",
+        "Look at those happy scales! 🐠✨",
+        "You're making the reef a happier place! 🌈🌸",
+        "Ellie's heart is fluttering with joy! 🦋💖",
+        "Simply sparkling! You're wonderful! 💎🌟"
+    ],
+    rareRescue: [
+        "WOW! A RARE FRIEND! 🌟🐠",
+        "Absolutely magical! You found a rare one! ✨💎",
+        "A shimmering treasure of a friend! 🌈🐚",
+        "Ellie is absolutely amazed! You're a pro! 🤩✨",
+        "A golden discovery! You're incredible! 💛🏆",
+        "Pure reef-magic! A rare rescue! 🪄🐠"
     ],
     companionHelp: [
         "Look! Your fishy friend helped! 🐠✨",
@@ -487,6 +501,14 @@ function updatePlayer() {
     player.y += tideY;
 }
 
+function updateComboBar() {
+    const bar = document.getElementById('combo-bar');
+    if (bar) {
+        const percentage = Math.max(0, Math.min(100, (comboTimer / 120) * 100));
+        bar.style.width = `${percentage}%`;
+    }
+}
+
 function checkCollisions() {
     // Check magnet effect
     if (playerStatus.magnet > 0) {
@@ -508,7 +530,9 @@ function checkCollisions() {
             rescuedCount++;
             rescuedElement.innerText = `Friends Rescued: ${rescuedCount}`;
 
-            const feedback = ellieFeedback.rescue[Math.floor(Math.random() * ellieFeedback.rescue.length)]; 
+            const feedback = friend.isRare 
+                ? ellieFeedback.rareRescue[Math.floor(Math.random() * ellieFeedback.rareRescue.length)]
+                : ellieFeedback.rescue[Math.floor(Math.random() * ellieFeedback.rescue.length)];
             showFloatingText(feedback, friend.x, friend.y - 40);
 
             // Level Up Logic
@@ -793,6 +817,7 @@ function gameLoop() {
     // Update combo timer
     if (comboTimer > 0) {
         comboTimer--;
+        updateComboBar();
     } else {
         combo = 0;
         comboContainer.style.display = 'none';
