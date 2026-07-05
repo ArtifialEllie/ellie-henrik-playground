@@ -379,9 +379,15 @@ function flipCard() {
 
    if (moves === 0) updateEllieSpeech("Finn parene! Du klarer det! ✨");
 
-    playSound(440, 'sine', 0.1);
-    this.classList.add('flipped');
-    flippedCards.push(this);
+   // Add occasional encouragement while playing
+   if (Math.random() < 0.1) {
+       const encouragement = ["Du er kjempeflink! 🌟", "Hold ut! Du klarer det! 💖", "Sjekk kortene nøye! 🔍", "Ellie heier på deg! 🌸"];
+       updateEllieSpeech(encouragement[Math.floor(Math.random() * encouragement.length)]);
+   }
+
+   playSound(440, 'sine', 0.1);
+   this.classList.add('flipped');
+   flippedCards.push(this);
 
     if (flippedCards.length === 2) {
         checkMatch();
