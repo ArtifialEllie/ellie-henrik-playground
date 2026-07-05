@@ -254,6 +254,7 @@ const itemFacts = {
     var totalGold = parseInt(localStorage.getItem('bokstavspillGold')) || 0;
     var lastItem = '';
     var isProcessing = false;
+   var isFeverMode = false;
    var currentRoundId = 0;
    var unlockedItems = JSON.parse(localStorage.getItem('bokstavspillUnlocked')) || [];
    var levelProgress = 0;
@@ -601,7 +602,7 @@ function checkAnswer(letter, btn) {
            
            playSfx('correct');
            
-           const starMultiplier = doubleStarsRounds > 0 ? 2 : 1;
+           const starMultiplier = (doubleStarsRounds > 0 || isFeverMode) ? 2 : 1;
            totalStars += (1 + speedBonus) * starMultiplier;
            localStorage.setItem('bokstavspillStars', totalStars);
 
@@ -714,6 +715,8 @@ function activateFeverMode() {
     if (container) {
         container.classList.add('fever-mode');
     }
+    isFeverMode = true;
+    
     for (let i = 0; i < 15; i++) {
         setTimeout(() => {
             const star = document.createElement('div');
@@ -727,6 +730,12 @@ function activateFeverMode() {
             setTimeout(() => star.remove(), 2000);
         }, i * 150);
     }
+    
+    setTimeout(() => {
+        if (container) container.classList.remove('fever-mode');
+        isFeverMode = false;
+        speak("Fever-modus er over, men du er fortsatt en stjerne! ✨");
+    }, 5000);
 }
 
 function spawnStarParticles() {
