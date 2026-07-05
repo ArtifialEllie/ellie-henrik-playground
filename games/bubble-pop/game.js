@@ -1915,7 +1915,7 @@ function handlePop(e, isAutoPop = false) {
                 }
                 
                 if (b.type !== 'stinky' && b.type !== 'bomb') {
-                    combo++;
+                    if (!isAutoPop || pet.level >= 5) combo++;
                 }
             }
             if (b.type === 'cosmic-candy') {
