@@ -577,6 +577,16 @@ function checkAnswer(letter, btn) {
                speedBonus = 1;
                floatingTexts.push(new FloatingText(rect.left + rect.width / 2, rect.top - 20, 'Súperrask! ⚡', '#ffeb3b'));
            }
+
+           // Extra "Ellie" sparkle on correct answer
+           const sparkle = document.createElement('div');
+           sparkle.className = 'star-particle';
+           sparkle.innerText = ['✨', '🌟', '💖', '🌸'][Math.floor(Math.random() * 4)];
+           sparkle.style.left = (rect.left + rect.width / 2) + 'px';
+           sparkle.style.top = (rect.top + rect.height / 2) + 'px';
+           document.body.appendChild(sparkle);
+           setTimeout(() => sparkle.remove(), 1000);
+
            spawnCorrectParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
            floatingTexts.push(new FloatingText(rect.left + rect.width / 2, rect.top, 'Super!', '#ff69b4'));
 
