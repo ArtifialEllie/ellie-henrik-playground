@@ -2,8 +2,8 @@ var levelData = {
     1: {
         name: "Enkel",
         items: {
-            'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }, { name: 'Akvarium', emoji: '🐠' }, { name: 'Alve', emoji: '🧝‍♀️' }],
-            'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }, { name: 'Blyant', emoji: '✏️' }, { name: 'Bilde', emoji: '🖼️' }],
+            'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }, { name: 'Akvarium', emoji: '🐠' }, { name: 'Alve', emoji: '🧝‍♀️' }, { name: 'Astronaut', emoji: '👩‍🚀' }, { name: 'Anker', emoji: '⚓' }],
+            'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }, { name: 'Blyant', emoji: '✏️' }, { name: 'Bilde', emoji: '🖼️' }, { name: 'Blink', emoji: '✨' }, { name: 'Babeltårn', emoji: '🏗️' }],
             'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cykel', emoji: '🚲' }, { name: 'Camel', emoji: '🐫' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }],
             'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }, { name: 'Dromedar', emoji: '🐪' }],
             'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }],
@@ -667,6 +667,7 @@ function checkAnswer(letter, btn) {
             nameDiv.innerText = finalText;
         
         updateStatus();
+        updateQuest();
         updatePowerupProgress();
        
     if (streak >= 5 && unlockedInLevel >= 10 && currentLevel < 3) {
