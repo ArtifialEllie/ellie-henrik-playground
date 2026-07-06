@@ -136,6 +136,20 @@ var levelData = {
 };
 
 const itemFacts = {
+    'Astronaut': 'Astronauter reiser helt ut i verdensrommet! 👩‍🚀',
+    'Anker': 'Et anker holder skipet trygt på ett sted! ⚓',
+    'Blink': 'Et lite blink i øyet kan bety en hemmelighet! ✨',
+    'Babeltårn': 'Babeltårnet er et kjent tårn fra gamle historier! 🏗️',
+    'Cactus': 'Kaktuser kan leve lenge uten vann i ørkenen! 🌵',
+    'Citron': 'Sitroner er veldig sure, men kjempegode i te! 🍋',
+    'Dugurd': 'En dugurd (eller klokke) teller timene for oss! 🕰️',
+    'Dahlia': 'Dahlia er en vakker blomst med mange farger! 🌸',
+    'Eksamen': 'På eksamen viser man alt det man har lært! 📝',
+    'Energi': 'Energi er det vi trenger for å løpe og leke! ⚡',
+    'Fyrstikk': 'En fyrstikk lager en liten flamme når man stryker den! 🔥',
+    'Fjord': 'Norge er kjent for sine vakre, dype fjorder! 🌊',
+    'Galopp': 'Galopp er når hesten løper veldig fort! 🐎',
+    'Gnome': 'Gnomene er små hagevoktere som bor i små hus! 🎅',
     'Ape': 'Aper er kjempeglade i bananer! 🍌',
     'Ananas': 'Ananas vokser faktisk på en plante, ikke på et tre! 🍍',
     'Appelsin': 'Appelsiner er fulle av C-vitamin som holder oss friske! 🍊',
