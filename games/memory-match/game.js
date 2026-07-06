@@ -49,6 +49,13 @@ const levelConfigs = [
         accent: '#b0c4de'
     },
     {
+        name: "Hjerte-Hage ❤️",
+        grid: 4,
+        emojis: ['❤️', '💖', '💝', '💕', '🌸', '🌹', '🌷', '🌻'],
+        bg: '#fff0f5',
+        accent: '#ff69b4'
+    },
+    {
         name: "Stjerne-Symphoni 🌟",
         grid: 6,
         emojis: ['⭐', '🌟', '🌙', '🎵', '🎶', '🎹', '🎻', '🎺', '🎼', '🎤', '🎷', '🎸'],
