@@ -546,7 +546,7 @@ class Bubble {
         } else if (currentSkin === 'supernova') {
             this.color = `hsl(${Date.now() / 5 % 360}, 100%, 80%)`;
             ctx.shadowBlur = 25;
-            ctx.shadowColor = 'white';
+            ctx.shadowColor = `hsl(${Date.now() / 5 % 360}, 100%, 50%)`;
             ctx.strokeStyle = `hsl(${Date.now() / 5 % 360}, 100%, 50%)`;
             ctx.lineWidth = 3;
         } else if (currentSkin === 'rainbow-glitter') {
