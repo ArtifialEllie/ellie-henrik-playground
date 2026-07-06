@@ -52,6 +52,12 @@ const QUESTS = [
     { text: 'Reach a x20 Multiplier! 🚀', goal: 20, reward: 250000, rewardGold: 200000, type: 'multiplier' },
     { text: 'Pop 200 emotion bubbles! 🥳', goal: 200, reward: 300000, rewardGold: 250000, type: 'emotion' },
     { text: 'Collect 500,000 Gold! ✨', goal: 500000, reward: 500000, rewardGold: 0, type: 'gold' },
+    { text: 'Pop 5000 bubbles! 🫧', goal: 5000, reward: 1000000, rewardGold: 500000 },
+    { text: 'Reach Level 500! 🌟', goal: 500, reward: 2000000, rewardGold: 1000000, type: 'level' },
+    { text: 'Get a Combo of 500! 🔥', goal: 500, reward: 3000000, rewardGold: 2000000, type: 'combo' },
+    { text: 'Collect 10,000,000 Gold! ✨', goal: 10000000, reward: 5000000, rewardGold: 0, type: 'gold' },
+    { text: 'Pop 10,000 bubbles! 🫧', goal: 10000, reward: 10000000, rewardGold: 5000000 },
+
 ];
 
 const DAILY_REWARDS = [
