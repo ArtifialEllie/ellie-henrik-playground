@@ -2188,7 +2188,6 @@ function handlePop(e, isAutoPop = false) {
                                 b.popped = true;
                                 score = Math.max(0, score - 5);
                                resetCombo();
-                               updateCombo();
                     floatingTexts.push(new FloatingText(b.x, b.y, `-5 💨`, '#666'));
                     document.body.classList.add('shake');
                     setTimeout(() =>                   document.body.classList.remove('shake'), 400);
