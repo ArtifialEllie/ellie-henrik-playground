@@ -314,6 +314,47 @@ function renderShop() {
     });
 }
 
+function checkDailyReward() {
+    const lastRewardDate = localStorage.getItem('bubblePopLastRewardDate');
+    const today = new Date().toDateString();
+
+    if (lastRewardDate !== today) {
+        const rewardDay = calculateRewardDay();
+        const reward = DAILY_REWARDS[rewardDay - 1] || DAILY_REWARDS[6]; // Default to day 7 if out of bounds
+        
+        const rewardTextEl = document.getElementById('daily-reward-text');
+        const rewardAmountEl = document.getElementById('daily-reward-amount');
+        const rewardOverlay = document.getElementById('daily-reward-overlay');
+
+        if (rewardTextEl && rewardAmountEl && rewardOverlay) {
+            rewardTextEl.innerText = reward.rewardText;
+            rewardAmountEl.innerText = `${reward.rewardGold} 💰`;
+            rewardOverlay.style.display = 'flex';
+        }
+    }
+}
+
+function calculateRewardDay() {
+    const lastDate = localStorage.getItem('bubblePopLastRewardDate');
+    if (!lastDate) return 1;
+    
+    const last = new Date(lastDate);
+    const today = new Date();
+    const diffTime = Math.abs(today - last);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    if (diffDays > 1) return 1;
+    return diffDays || 1;
+}
+
+function claimDailyReward() {
+    const rewardDay = calculateRewardDay();
+    const reward = DAILY_REWARDS[rewardDay - 1] || DAILY_REWARDS[6];
+    
+    updateTotalGold(reward.rewardGold);
+    localStorage.setItem('bubblePopLastRewardDate', new Date().toDateString());
+    document.getElementById('daily-reward-overlay').style.display = 'none';
+}
+
 function resize() {
     canvasWidth = window.innerWidth;
     canvasHeight = window.innerHeight;
@@ -326,9 +367,9 @@ resize();
 
 window.bubbles = [];
 let bubbles = window.bubbles;
-let particles = [];
+var particles = [];
 let trail = [];
-let floatingTexts = [];
+var floatingTexts = [];
 let magicFlowers = [];
 let clouds = [];
 let singularities = [];
@@ -971,6 +1012,7 @@ class MagicalPet {
             x: nearest.x,
             y: nearest.y
         };
+        this.energy = Math.max(0, this.energy - 2); // Consume energy for auto-pop
         handlePop(mockEvent, true);
                     floatingTexts.push(new FloatingText(nearest.x, nearest.y, 'PET POP! 🐱✨', 'gold'));
                 }
@@ -1709,17 +1751,17 @@ function handlePop(e, isAutoPop = false) {
         audioCtx.resume();
     }
 
-    if (!isAutoPop) {
-    const petDist = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
-    if (!isAutoPop && petDist < pet.size) {
-        pet.gainEnergy(1);
-        if (Math.random() < 0.05) {
-            floatingTexts.push(new FloatingText(pet.x, pet.y, 'Purr! ❤️', '#ff80ab'));
-            playSound(600, 'sine', 0.1);
-        }
-    }
-    if (!isAutoPop && bossActive && boss) {
-        const bossDist = Math.hypot(mouseX - boss.x, mouseY - boss.y);
+   if (!isAutoPop) {
+   const petDistEarly = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
+    if (petDistEarly < pet.size) {
+       pet.gainEnergy(1);
+       if (Math.random() < 0.05) {
+           floatingTexts.push(new FloatingText(pet.x, pet.y, 'Purr! ❤️', '#ff80ab'));
+           playSound(600, 'sine', 0.1);
+       }
+   }
+    if (bossActive && boss) {
+       const bossDist = Math.hypot(mouseX - boss.x, mouseY - boss.y);
         if (bossDist < boss.radius + 20) {
             damageBoss(20);
             floatingTexts.push(new FloatingText(boss.x, boss.y, 'DIRECT HIT! -20', 'white'));
@@ -1739,7 +1781,7 @@ function handlePop(e, isAutoPop = false) {
 
 
     let didPop = false;
-   for (let i = 0; i < bubbles.length; i++) {
+   for (let i = bubbles.length - 1; i >= 0; i--) {
        const b = bubbles[i];
        
        if (!b) continue;
@@ -1916,7 +1958,11 @@ function handlePop(e, isAutoPop = false) {
                 
                 if (b.type !== 'stinky' && b.type !== 'bomb') {
                     if (!isAutoPop || pet.level >= 5) combo++;
+                    if (!poppedSpecial) {
+                        score += 10 * multiplier;
+                    }
                 }
+                didPop = true;
             }
             if (b.type === 'cosmic-candy') {
                 poppedSpecial = true;
@@ -2018,7 +2064,7 @@ function handlePop(e, isAutoPop = false) {
                         createPopEffect(bub.x, bub.y, bub.color);
                         score += 5;
                         floatingTexts.push(new FloatingText(bub.x, bub.y, `+5`, bub.color));
-                                bub.popped = true; // Mark for removal
+                        bub.popped = true; // Mark for removal
                         totalPops++;
                         updateQuest();
                     }
@@ -2353,7 +2399,8 @@ function handlePop(e, isAutoPop = false) {
     updateScore();
     level = Math.floor(score / 200) + 1;
 
-    if (!isAutoPop && petDist < pet.size) {
+    const petDist_late = isAutoPop ? Infinity : Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
+    if (!isAutoPop && petDist_late < pet.size) {
         if (pet.energy >= pet.maxEnergy) {
             pet.triggerSuperPop();
         } else {
@@ -2447,6 +2494,9 @@ function triggerShockwave(x, y, color = '#00ffff') {
            playPopSound(b.type === 'gold', b.type === 'stinky', b.color);
                b.popped = true;
                score += 10; // Small bonus for shockwave pop
+               totalPops++;
+               localStorage.setItem('bubblePopTotalPops', totalPops);
+               updateQuest();
        }
    }
 }
@@ -2735,11 +2785,13 @@ function resetGame() {
     bubbles.length = 0;
     particles.length = 0;
    floatingTexts = [];
-    singularities = [];
-    shockwaves = [];
-    magicFlowers = [];
-    bossActive = false;
-    boss = null;
+   singularities = [];
+   shockwaves = [];
+    petClones = [];
+    lastCombo = 0;
+   magicFlowers = [];
+   bossActive = false;
+   boss = null;
     bossHealth = 100;
     bossMaxHealth = 100;
     gameSpeed = 1;
@@ -2827,7 +2879,7 @@ function checkDailyReward() {
 
 window.addEventListener('load', checkDailyReward);
 
-window.addEventListener('mousedown', handlePop);
+window.addEventListener('mousedown', (e) => { if (!e.pointerType || e.pointerType === 'mouse') handlePop(e); });
 window.addEventListener('touchstart', (e) => {
     if (isPaused) return;
     handlePop(e);

@@ -91,7 +91,7 @@ h1 {
     cursor: pointer;
     background-color: #b2e2f2;
     color: white;
-    transition: transform 0.1s, background-color 0.2s;
+    transition: transform 0.1s, background-color 0.2s, box-shadow 0.1s;
     box-shadow: 0 8px 0 #0288d1;
     min-height: 100px;
     display: flex;
@@ -99,8 +99,13 @@ h1 {
     justify-content: center;
 }
 
+.letter-btn:hover {
+    background-color: #81d4fa;
+    transform: scale(1.05);
+}
+
 .letter-btn:active {
-    transform: translateY(8px);
+    transform: translateY(8px) scale(0.95);
     box-shadow: 0 0 0 #0288d1;
 }
 
@@ -149,6 +154,20 @@ h1 {
     20%, 80% { transform: translate3d(2px, 0, 0); }
     30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
     40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.bonus-active {
+    animation: bonusPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, bonusGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes bonusPop {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    100% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+@keyframes bonusGlow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px #ffeb3b; }
 }
 
 .progress-container {

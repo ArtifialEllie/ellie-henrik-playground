@@ -129,6 +129,7 @@ let matches = 0;
     let freezesLeft = 1;
     let warpsLeft = 1;
     let moveLimit = 0;
+    let isTimerFrozen = false;
 
     let particleInterval;
     let combo = 0;
@@ -320,7 +321,7 @@ function resetTimer() {
     }
 
     timerInterval = setInterval(() => {
-        if (!isPaused) {
+        if (!isPaused && !isTimerFrozen) {
             if (gameMode === 'timed') {
                 secondsElapsed--;
                 if (secondsElapsed <= 0) {
@@ -423,10 +424,11 @@ function checkMatch() {
            createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 'gold');
            showFloatingText("RAINBOW MAGIC! 🌈✨", window.innerWidth / 2, window.innerHeight / 2);
            
-           // Instead of popping, let's just give a huge combo boost and a peek!
+           // Rainbow Match Power! Huge combo boost, a peek, and festive particles! ✨
            combo += 5;
            peeksLeft++;
            updatePeekButton();
+           createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 30, 'star');
        }
        
        const matchCelebrations = ["Yippie! Et parse! ✨", "Fantastisk! 🌸", "Du er superflink! 🌟", "Wow! For et treff! 💖", "Helt rått! 🚀"];
@@ -570,8 +572,21 @@ function activateFeverMode() {
                 }
             }, 1200);
         }
+   }
+   
+   // Fever Mode Power: Add a temporary "Magnet" effect - the next correct pair is highlighted! ✨
+   if (unmatched.length >= 2 && Math.random() < 0.7) {
+       const pairEmoji = unmatched[0].dataset.emoji;
+       const pair = unmatched.filter(c => c.dataset.emoji === pairEmoji);
+       if (pair.length === 2) {
+           pair.forEach(c => {
+                c.classList.add('magnet-highlight');
+                setTimeout(() => c.classList.remove('magnet-highlight'), 3000);
+            });
+            updateEllieSpeech("Magnet-Magi! Jeg viser deg et par! 🧲✨");
+        }
     }
-    
+
     for (let i = 0; i < 20; i++) {
         setTimeout(() => {
             const p = document.createElement('div');
@@ -852,21 +867,24 @@ function magicFreeze() {
     if (freezesLeft <= 0 || isLockBoard) return;
     
     freezesLeft--;
-    moves += 7;
+    // No move penalty for freezing timer!
     updateStats();
     updateFreezeButton();
     
-    playSound(300, 'sine', 0.5);
+    playSound(300, 'square', 0.4);
     
-    const unmatched = Array.from(document.querySelectorAll('.card:not(.matched)'));
-    unmatched.forEach(card => {
-        card.classList.add('flipped');
-        setTimeout(() => {
-            if (!flippedCards.includes(card) && !card.classList.contains('matched')) {
-                card.classList.remove('flipped');
-            }
-        }, 1000);
-    });
+    isTimerFrozen = true;
+    updateEllieSpeech("Tiden står stille! ✨❄️");
+    
+    // Visual indicator for timer freeze
+    const timerEl = document.getElementById('timer');
+    if (timerEl) timerEl.style.color = '#add8e6';
+
+    setTimeout(() => {
+        isTimerFrozen = false;
+        if (timerEl) timerEl.style.color = '';
+        updateEllieSpeech("Tiden går igjen! ⏰");
+    }, 10000);
 }
 
 function updateHintButton() {
@@ -897,24 +915,16 @@ function magicTimeWarp() {
     if (warpsLeft <= 0 || isLockBoard) return;
     
     warpsLeft--;
-    moves += 15;
+    moves = Math.max(0, moves - 5);
     updateStats();
     updateWarpButton();
     
     playSound(440, 'triangle', 0.5);
     
-    // Time Warp: Rewind the last 2 moves (if possible) 
-    // Since we don't have a full history, we'll simulate it by 
-    // unmatching the last matched pair.
-    if (matchHistory.length > 0) {
-        const lastPair = matchHistory.pop();
-        lastPair.forEach(card => {
-            card.classList.remove('matched');
-            card.classList.remove('flipped');
-        });
-        matches--;
-        updateStats();
-    }
+    updateEllieSpeech("Tidsreise! Jeg fjernet 5 trekk for deg! ⏳✨");
+    
+    // Create a "rewind" visual effect
+    showFloatingText("-5 Trekk! 🌈", window.innerWidth / 2, window.innerHeight / 2);
 }
 
 function updateWarpButton() {

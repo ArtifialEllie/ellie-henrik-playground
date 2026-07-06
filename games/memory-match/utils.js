@@ -1,4 +1,4 @@
-function createParticles(x, y, color, count) {
+function createParticles(x, y, color, count = 20, type = 'circle') {
     const particles = [];
     for (let i = 0; i < count; i++) {
         const p = document.createElement('div');
@@ -12,6 +12,16 @@ function createParticles(x, y, color, count) {
         p.style.position = 'absolute';
         p.style.pointerEvents = 'none';
         p.style.zIndex = '1000';
+
+        if (type === 'star') {
+            p.innerText = '⭐';
+            p.style.backgroundColor = 'transparent';
+            p.style.fontSize = '10px';
+        } else if (type === 'heart') {
+            p.innerText = '💖';
+            p.style.backgroundColor = 'transparent';
+            p.style.fontSize = '10px';
+        }
         
         const angle = Math.random() * Math.PI * 2;
         const velocity = Math.random() * 5 + 2;

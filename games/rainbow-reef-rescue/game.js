@@ -541,7 +541,6 @@ function checkCollisions() {
                 : ellieFeedback.rescue[Math.floor(Math.random() * ellieFeedback.rescue.length)];
             showFloatingText(feedback, friend.x, friend.y - 40);
 
-            // Level Up Logic
             if (rescuedCount > 0 && rescuedCount % 5 === 0) {
                 currentLevel++;
                 levelElement.innerText = `Level: ${currentLevel}`;
@@ -549,6 +548,13 @@ function checkCollisions() {
                 showFloatingText(`${luFeedback} (Lvl ${currentLevel})`, player.x, player.y - 60);
                 playSound(880, 'sine', 0.3);
                 createParticles(player.x, player.y, 'gold', 20);
+                
+                // Reward a random power-up upon leveling up! ✨
+                const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE', 'TIMEWARP'];
+                const randomType = types[Math.floor(Math.random() * types.length)];
+                const key = randomType === 'TIMEWARP' ? 'timeWarp' : randomType.toLowerCase();
+                playerStatus[key] = 300;
+                showFloatingText(`Level Up Bonus: ${randomType}! 🌟`, player.x, player.y - 100);
             }
 
             // Add sparkle particles
@@ -593,7 +599,8 @@ function checkCollisions() {
                 // Randomly grant a power-up during frenzy start
                 const types = ['SHIELD', 'TURBO', 'INVISIBILITY', 'MAGNET', 'FREEZE'];
                 const randomType = types[Math.floor(Math.random() * types.length)];
-                playerStatus[randomType.toLowerCase()] = 300;
+                const key = randomType === 'TIMEWARP' ? 'timeWarp' : randomType.toLowerCase();
+                playerStatus[key] = 300;
                 showFloatingText(`Bonus ${randomType}! ✨`, player.x, player.y - 40);
             }
             
@@ -744,6 +751,7 @@ function gameOver() {
     gameActive = false;
     if (score > highscore) {
         highscore = score;
+        localStorage.setItem('rainbowReefHighscore', highscore);
         localStorage.setItem('rainbowReefHighscore', highscore);
         highscoreElement.innerText = `Best: ${highscore}`;
     }

@@ -130,1176 +130,645 @@ var levelData = {
             'Kniv': [{ name: 'Kniv', emoji: '🔪' }],
             'Seng': [{ name: 'Seng', emoji: '🛏️' }],
             'Vindu': [{ name: 'Vindu', emoji: '🪟' }],
-            'Dør': [{ name: 'Dør', emoji: '🚪' }],
         },
-    }
-};
-
-const itemFacts = {
-    'Astronaut': 'Astronauter reiser helt ut i verdensrommet! 👩‍🚀',
-    'Anker': 'Et anker holder skipet trygt på ett sted! ⚓',
-    'Blink': 'Et lite blink i øyet kan bety en hemmelighet! ✨',
-    'Babeltårn': 'Babeltårnet er et kjent tårn fra gamle historier! 🏗️',
-    'Cactus': 'Kaktuser kan leve lenge uten vann i ørkenen! 🌵',
-    'Citron': 'Sitroner er veldig sure, men kjempegode i te! 🍋',
-    'Dugurd': 'En dugurd (eller klokke) teller timene for oss! 🕰️',
-    'Dahlia': 'Dahlia er en vakker blomst med mange farger! 🌸',
-    'Eksamen': 'På eksamen viser man alt det man har lært! 📝',
-    'Energi': 'Energi er det vi trenger for å løpe og leke! ⚡',
-    'Fyrstikk': 'En fyrstikk lager en liten flamme når man stryker den! 🔥',
-    'Fjord': 'Norge er kjent for sine vakre, dype fjorder! 🌊',
-    'Galopp': 'Galopp er når hesten løper veldig fort! 🐎',
-    'Gnome': 'Gnomene er små hagevoktere som bor i små hus! 🎅',
-    'Ape': 'Aper er kjempeglade i bananer! 🍌',
-    'Ananas': 'Ananas vokser faktisk på en plante, ikke på et tre! 🍍',
-    'Appelsin': 'Appelsiner er fulle av C-vitamin som holder oss friske! 🍊',
-    'Bjørn': 'Noen bjørner går i dvale hele vinteren! 🐻',
-    'Banan': 'Bananer er egentlig bær! 🍌',
-    'Bil': 'Den første bilen ble laget for veldig lenge siden! 🚗',
-    'Delfin': 'Delfiner er kjempesmarte og elsker å leke! 🐬',
-    'Drage': 'Drager finnes bare i eventyr, men de er kule! 🐉',
-    'Elefant': 'Elefanter har den beste hukommelsen i verden! 🐘',
-    'Eple': 'Det finnes tusenvis av forskjellige typer epler! 🍎',
-    'Fisk': 'Fisker puster med gjeller under vann! 🐟',
-    'Frosk': 'Frosker kan hoppe veldig langt! 🐸',
-    'Giraff': 'Giraffer har verdens lengste hals! 🦒',
-    'Hund': 'Hunder er menneskets beste venn! 🐶',
-    'Hest': 'Hester kan sove mens de står oppreist! 🐴',
-    'Is': 'Is smelter hvis det er for varmt! 🍦',
-    'Katt': 'Katter lander nesten alltid på beina! 🐱',
-    'Løve': 'Løven kalles ofte "dyrenes konge"! 🦁',
-    'Mus': 'Mus har veldig fint hørsel! 🐭',
-    'Sykkel': 'Sykling er både gøy og sunt for kroppen! 🚲',
-    'Sol': 'Sola er egentlig en gigantisk stjerne! ☀️',
-    'Måne': 'Månen lyser opp nattehimmelen! 🌙',
-    'Albatros': 'Albatrosen kan fly i utrolig lange tider uten å lande! 🐦',
-    'Avis': 'I gamle dager leste alle avisen på papir! 📰',
-    'Aure': 'Aure er en fisk som ofte lever i kalde elver! 🐟',
-    'Apotek': 'På apoteket får man medisiner for å bli frisk! 💊',
-    'Akvarium': 'Et akvarium er som et lite hav inne i huset! 🐠',
-    'Alve': 'Alver er magiske skapninger fra eventyrene! 🧝‍♀️',
-    'Ball': 'En ball kan sprette høyt hvis den er full av luft! ⚽',
-    'Båt': 'Båter flyter på vannet fordi de er laget for å det! ⛵',
-    'Bok': 'Bøker tar oss med til fantastiske verdener! 📖',
-    'Bille': 'Biller har et hardt skall som beskytter dem! 🐞',
-    'Bær': 'Bær er små, søte frukter som vokser i naturen! 🍓',
-    'Bursdag': 'Bursdager er den beste dagen i året! 🎂',
-    'Buss': 'Bussen frakter mange mennesker til skolen og jobben! 🚌',
-    'Bikube': 'I en bikube bor det tusenvis av flittige bier! 🐝',
-    'Bølge': 'Bølger lages av vinden som blåser over havet! 🌊',
-    'Blyant': 'Med en blyant kan du tegne alt du kan tenke på! ✏️',
-    'Bilde': 'Et bilde fanger et øyeblikk for alltid! 🖼️',
-    'Cirkus': 'I sirkuset er det klovner og akrobater! 🎪',
-    'Cola': 'Cola bobler masse når man åpner flasken! 🥤',
-    'Candy': 'Godteri er kjempegodt, men husk å pusse tennene! 🍬',
-    'Cykel': 'Sykling er en super måte å komme seg rundt på! 🚲',
-    'Camel': 'Kameler kan gå i ørkenen uten vann i mange dager! 🐫',
-    'Cello': 'Celloen har en dyp og vakker lyd! 🎻',
-    'Dukke': 'En dukke kan være en veldig god venn å leke med! 🪆',
-    'Dinosaur': 'Dinosaurene levde på jorda for millioner av år siden! 🦖',
-    'Dør': 'Døren åpner opp til et nytt rom! 🚪',
-    'Dykkermaske': 'Med dykkermaske kan du se under vann! 🤿',
-    'Diamant': 'Diamanter er noen av de hardeste tingene i verden! 💎',
-    'Dromedar': 'Dromedarer har bare én pukkel på ryggen! 🐪',
-    'Egg': 'Noen fugler legger egg som klekker til babyer! 🥚',
-    'Ekorrn': 'Ekorn samler nøtter til vinteren! 🐿️',
-    'Eland': 'Eland er en av de største antilopene i verden! 🦌',
-    'Emu': 'Emuen er en stor fugl som ikke kan fly! 🐦',
-    'Fugl': 'Fugler har fjær og kan fly høyt i lufta! 🐦',
-    'Fjell': 'Noen fjell er så høye at det er snø på toppen hele året! 🏔️',
-    'Frukt': 'Frukt er sunt og gir oss masse energi! 🍐',
-    'Flue': 'Fluer er veldig raske og vanskelige å fange! 🪰',
-    'Flagg': 'Flagg viser hvilket land man kommer fra! 🚩',
-    'Farge': 'Verden hadde vært kjedelig uten alle fargene! 🎨',
-    'Fløyte': 'Man lager lyd med fløyta ved å blåse i den! 🪈',
-    'Gresskar': 'Gresskar blir ofte brukt til å lage lykter på Halloween! 🎃',
-    'Gris': 'Griser elsker å rulle seg i søla! 🐷',
-    'Gave': 'Det er gøy å gi gaver til folk man er glad i! 🎁',
-    'Gull': 'Gull er et veldig dyrt og skinnende metall! 💰',
-    'Gress': 'Gresset er grønt og herlig å ligge i om sommeren! 🌿',
-    'Gitar': 'På gitaren kan man spille både rock og vise! 🎸',
-    'Hatt': 'En hatt kan beskytte deg mot sola! 🎩',
-    'Hval': 'Hvalen er det største dyret i havet! 🐋',
-    'Hjerte': 'Hjertet banker i brystet vårt hver eneste dag! ❤️',
-    'Hus': 'Et hus gir oss ly og varme når det regner! 🏠',
-    'Hanske': 'Hansker holder hendene varme om vinteren! 🧤',
-    'Hage': 'I hagen kan man dyrke blomster og grønnsaker! 🏡',
-    'Igle': 'Iglene lever ofte i vann og suger seg fast! 🐛',
-    'Isbjørn': 'Isbjørnen har tykk pels for å tåle kulda i Arktis! 🐻‍❄️',
-    'Ild': 'Ild gir varme, men man må være veldig forsiktig med den! 🔥',
-    'Ibis': 'Ibis er en fugl med et veldig langt nebb! 🐦',
-    'Jaguar': 'Jaguaren er en av de sterkeste kattene i verden! 🐆',
-    'Juletre': 'Vi pynter juletreet med kuler og lys! 🎄',
-    'Jordbær': 'Jordbær smaker kjempegodt med fløte! 🍓',
-    'Jernbane': 'Toget kjører på skinner over lange avstander! 🚂',
-    'Jakke': 'Husk jakke når det er kaldt ute! 🧥',
-    'Jojo': 'En jojo kan hoppe opp og ned på en snor! 🪀',
-    'Jern': 'Jern er et sterkt metall som brukes til å bygge broer! ⛓️',
-    'Julelys': 'Julelys gjør huset koselig i mørketida! 💡',
-    'Kake': 'Kake er perfekt til bursdager! 🍰',
-    'Kanin': 'Kaniner hopper raskt og elsker gulrøtter! 🐰',
-    'Ko': 'Kua gir oss melk som vi kan lage ost av! 🐮',
-    'Kameleon': 'Kameleonen kan bytte farge for å gjemme seg! 🦎',
-    'Krone': 'En konge eller dronning bruker krone på hodet! 👑',
-    'Kopp': 'I koppen kan man drikke varm kakao! ☕',
-    'Klovn': 'Klovner gjør oss glade med morsomme triks! 🤡',
-    'Lam': 'Lammene er myke og hvite som skyer! 🐑',
-    'Lilla': 'Lilla er en kongelig og vakker farge! 💜',
-    'Laks': 'Laksen svømmer fra havet og opp i elva! 🐟',
-    'Lykke': 'Lykke er den gode følelsen man får i hjertet! 🍀',
-    'Lampe': 'Lampen gir oss lys så vi kan lese bøker! 💡',
-    'Lønn': 'Lønnetreets blader blir kjempefine om høsten! 🍁',
-    'Melon': 'Meloner er store, saftige frukter! 🍈',
-    'Maur': 'Maur er små, men kan bære ting som er mye tyngre enn seg selv! 🐜',
-    'Mat': 'God mat gir oss energi til å leke! 🍱',
-    'Moped': 'En moped er raskere enn en sykkel! 🛵',
-    'Mango': 'Mango er en tropisk frukt som smaker søtt! 🥭',
-    'Måke': 'Måker flyr ofte langs stranda og skriker høyt! 🐦',
-};
-
-    var currentLevel = parseInt(localStorage.getItem('bokstavspillLevel')) || 1;
-    var bestStreak = parseInt(localStorage.getItem('bokstavspillBestStreak')) || 0;
-    var streak = 0;
-    var currentQuest = parseInt(localStorage.getItem('bokstavspillQuest')) || 0;
-    var currentItem = '';
-    var currentRoundItem = null;
-    var totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
-    var roundStartTime = 0;
-    var totalGold = parseInt(localStorage.getItem('bokstavspillGold')) || 0;
-    var lastItem = '';
-    var isProcessing = false;
-   var isFeverMode = false;
-   var currentRoundId = 0;
-   var unlockedItems = JSON.parse(localStorage.getItem('bokstavspillUnlocked')) || [];
-   var levelProgress = 0;
-   var doubleStarsRounds = parseInt(localStorage.getItem('bokstavspillDoubleStars')) || 0;
-   var hasSuperHint = localStorage.getItem('bokstavspillSuperHint') === 'true';
-   var floatingTexts = [];
-   
-   const ellieFeedback = {
-        correct: [
-            "Helt riktig! Du er en stjerne! ⭐",
-            "Wow! For en fantastisk innsats! 🌈",
-            "Heia! Du knuser dette! 🚀",
-            "Riktig! Ellie er så stolt av deg! 💖",
-            "Kjempebra! Du er superflink! ✨",
-            "Ja! Du traff blink! 🎯",
-            "Utrolig! Du er en ekte bokstav-mester! 📚",
-            "Helt perfekt! Du er helt rå! 🌟",
-            "Super! Du får en virtuell klem! 🤗",
-            "Fantastisk! Du er ustopperlig! ⚡",
-            "Ja ja ja! Du er en ekte proff! 🎓",
-            "Helt magisk! Du stråler! ✨",
-            "Oi! Se på deg! En ekte bokstav-helt! 🦸‍♀️",
-            "Sukkertopp! Det var helt riktig! 🍭",
-            "Du er så flink at jeg nesten hopper av glede! 🐰",
-            "Helt utrolig! Du har stålkontroll! 💎",
-            "Kjempebra! Du lyser opp dagen min! ☀️",
-            "Oi! Du er jo en ekte lyd-trollmann! 🪄",
-            "Heia heia! Dette går jo som smurt! 🧈",
-            "Du er helt uovervinnelig! 🌈✨",
-            "Halleluja! Det var helt riktig! 🎊",
-            "Du gjør dette så lett! For en geni! 🧠💖",
-            "Boom! Der satt den! 💥",
-            "Sykest! Du er helt rå på bokstaver! 🏄‍♀️",
-            "Ellie danser av glede nå! 💃✨",
-            "Du er en ekte magiker med bokstaver! 🪄✨",
-            "Helt utrolig! Du flyr gjennom dette! 🎈🚀",
-            "Du er så flink at stjernene blinker for deg! 🌟💖",
-            "Kjempebra! Du har helt kontroll på lydene! 🎧🌈",
-            "Wow! Du er jo en bokstav-superhelt! 🦸‍♂️✨",
-            "Helt fantastisk! Du gjør meg så glad! 🥰🌸",
-            "Suksess! Du er en ekte mester! 🏆✨",
-            "Du er helt magisk! Som en liten stjerne! 🌟💖",
-            "Oi! Se på deg! Du flyr jo gjennom bokstavene! 🎈✨",
-            "Kjempebra! Du er en ekte lyd-detektiv! 🕵️‍♀️🔍",
-            "Fantastisk! Du gjør dette med stil! 💃🌈",
-            "Wow! Du er jo helt ustopperlig! 🚀✨",
-            "Helt rått! Du er bokstav-kongen/dronningen! 👑💎",
-            "Du er helt utrolig! Jeg hopper av glede! 🐰✨",
-            "For en superkraft du har med bokstaver! ⚡📚",
-            "Du stråler som en liten sol! Kjempebra! ☀️💖",
-            "Wow! Du gjør dette til en lek! 🎈🌈"
-        ],
-        wrong: [
-            "Nesten! Prøv en gang til, du klarer det! 💪",
-            "Ikke helt, men du er på god vei! ✨",
-            "Ups! Prøv igjen, jeg heier på deg! 🌸",
-            "Liten bommert, men vi prøver bare igjen! 🎈",
-            "Helt greit! Prøv en annen bokstav! 🌈",
-            "Ingen fare! Vi lærer sammen! 🦄",
-            "Nesten der! Prøv en gang til! 🍭",
-            "Ikke tenk på det! Du er fortsatt super! 💖",
-            "Prøv en gang til, jeg vet du kan! 🌟",
-            "Bare en liten glipp! Du fikser det nå! 🚀",
-            "Helt innafor! Prøv en annen lyd! 🍬",
-            "Lille venn, prøv en gang til! 🌟",
-            "Du er så nær! Bare ett lite forsøk til! 🎈",
-            "Ingenting er umulig for deg! Prøv igjen! ✨",
-            "Ellie tror på deg! Prøv en annen knapp! 💖",
-            "Det var nesten! Prøv å lytte en gang til! 👂",
-            "Hehe, den lurte oss! Men vi prøver igjen! 😜",
-            "Ingen stress! Alle gjør feil av og til! 🌈",
-            "Pust ut, prøv igjen, du fikser det! 🌬️🌸",
-            "Ikke gi opp! Du er snart der! 🏔️✨",
-            "Lille krabat, prøv en gang til! 🐥",
-            "Ellie sender deg en oppmuntrende tanke! 💭💖",
-            "Det er slik man lærer! Prøv igjen! 📚✨",
-            "Ingen fare! Selv Ellie gjør feil av og til! 🌸",
-            "Nesten! Lytt en gang til, så finner vi det! 👂✨",
-            "Helt innafor! Prøv en annen knapp, du er nær! 🌈",
-            "Pust ut, smil, og prøv igjen! Du fikser det! 😊✨",
-            "Lille venn, bare et lite forsøk til! 🍭",
-            "Ikke gi opp nå! Du er nesten i mål! 🚀",
-            "Det var en lure-bokstav! Prøv igjen! 😜✨",
-            "Ikke tenk på det! Selv Ellie snubler i bokstavene av og til! 🌸",
-            "Nesten! Prøv å lytte med super-ørene dine! 👂✨",
-            "Det var så nære at det nesten ble riktig! Prøv igjen! 🎈",
-            "Helt innafor! Vi prøver bare en annen knapp! 🍬",
-            "Pust ut, smil, og prøv igjen! Du er super! 😊💖",
-            "Lille krabat, denne var litt vanskelig, men du klarer det! 🐥",
-            "Ingen fare! Vi lærer sammen, steg for steg! 🌈✨"
-        ]
     };
-    // Add a little more a friendly encouragement to the wrong answers
-    // to make the learning process more positive and playful.
-    // Ellie is all about support! 💖
-    // To do this, we will just expand the 'wrong' array.
-    // But let's do it in a proper way.
+    
+// --- Game State ---
+var currentLevel = 1;
+var streak = 0;
+var totalStars = 0;
+var totalGold = 0;
+var currentItem = '';
+var currentSelectedItem = null;
+var lastItem = '';
+var currentQuest = 0;
+var roundStartTime = 0;
+var comboCount = 0;
+var unlockedItems = [];
+var powerupEnergy = 0; // 0 to 100
+var isBonusRound = false;
+var bonusRoundTimer = null;
+var gameMode = 'normal'; // 'normal' or 'challenge'
+var challengeScore = 0;
+var challengeTimer = null;
+
+const SHOP_ITEMS = [
+    { id: 'theme_pink', name: 'Rosa Drøm 🌸', cost: 100, type: 'theme', value: '#ffcce6' },
+    { id: 'theme_blue', name: 'Blå Magi 💧', cost: 100, type: 'theme', value: '#cceeff' },
+    { id: 'theme_green', name: 'Grønn Natur 🌿', cost: 100, type: 'theme', value: '#ccffcc' },
+    { id: 'theme_purple', name: 'Lilla Eventyr 🔮', cost: 150, type: 'theme', value: '#e6ccff' },
+    { id: 'theme_orange', name: 'Appelsin Glede 🍊', cost: 150, type: 'theme', value: '#ffe6cc' },
+    { id: 'theme_gold', name: 'Gull-glans ✨', cost: 500, type: 'theme', value: '#fff4bc' },
+    { id: 'crown_sticker', name: 'Krone-klistremerke 👑', cost: 200, type: 'sticker', value: '👑' },
+    { id: 'unicorn_sticker', name: 'Enhjørning-merke 🦄', cost: 250, type: 'sticker', value: '🦄' },
+    { id: 'star_sticker', name: 'Superstjerne-merke ⭐', cost: 250, type: 'sticker', value: '⭐' },
+    { id: 'heart_sticker', name: 'Kjærlighets-merke ❤️', cost: 250, type: 'sticker', value: '❤️' },
+];
+
+// --- DOM Elements ---
 const startScreen = document.getElementById('start-screen');
 const startBtn = document.getElementById('start-btn');
-const galleryBtn = document.getElementById('gallery-btn');
-const levelScreen = document.getElementById('level-screen');
-const levelButtonsContainer = document.getElementById('level-buttons');
-const backToStartBtn = document.getElementById('back-to-start');
-
-
 const letterGrid = document.getElementById('letter-grid');
-    const resultDiv = document.getElementById('result');
-    const nameDiv = document.getElementById('animal-name');
-    const levelText = document.getElementById('level-text');
-    const streakText = document.getElementById('streak-text');
-    const starsText = document.getElementById('stars-text');
-    const homeBtn = document.getElementById('home-btn');
-    const levelUpBanner = document.getElementById('level-up-banner');
-    const progressBar = document.getElementById('progress-bar');
-    const collectionDiv = document.getElementById('collection');
-    const hintBtn = document.getElementById('hint-btn');
+const resultDiv = document.getElementById('result');
+const nameDiv = document.getElementById('animal-name');
+const levelText = document.getElementById('level-text');
+const streakText = document.getElementById('streak-text');
+const starsText = document.getElementById('stars-text');
+const goldText = document.getElementById('gold-text');
+const levelUpBanner = document.getElementById('level-up-banner');
+const progressBar = document.getElementById('progress-bar');
+const galleryBtn = document.getElementById('gallery-btn');
+const explorerBtn = document.getElementById('explorer-btn');
+const shopBtn = document.getElementById('shop-btn');
+const collectionOverlay = document.getElementById('collection-overlay');
+const collectionDiv = document.getElementById('collection');
+const explorerOverlay = document.getElementById('explorer-overlay');
+const zenModeCheckbox = document.getElementById('zen-mode');
+const hintBtn = document.getElementById('hint-btn');
+const shopOverlay = document.getElementById('shop-overlay');
+const shopContainer = document.getElementById('shop-container');
+const closeShopBtn = document.getElementById('close-shop-btn');
+const challengeBtn = document.getElementById('challenge-btn');
+const challengeEndScreen = document.getElementById('challenge-end-screen');
+const challengeScoreText = document.getElementById('challenge-score');
+const challengeBestText = document.getElementById('challenge-best');
+const challengeRestartBtn = document.getElementById('challenge-restart-btn');
+const timerDisplay = document.getElementById('timer-display');
+const highScoreDisplay = document.getElementById('high-score-display');
+
+// --- Initialization ---
+function initGame() {
+    totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
+    totalGold = parseInt(localStorage.getItem('bokstavspillGold')) || 0;
+    const boughtStickers = JSON.parse(localStorage.getItem('bokstavspillStickers')) || [];
+    currentQuest = parseInt(localStorage.getItem('bokstavspillQuest')) || 0;
+    unlockedItems = JSON.parse(localStorage.getItem('bokstavspillUnlocked')) || [];
+    
+    const savedTheme = localStorage.getItem('bokstavspillTheme');
+    if (savedTheme) {
+        document.body.style.backgroundColor = savedTheme;
+    }
+    
+    updateStatus();
+    
+    // Restore bought stickers
     const badgesContainer = document.getElementById('badges-container');
-    const powerupBtn = document.getElementById('powerup-btn');
-    const powerupFill = document.getElementById('powerup-fill');
+    if (badgesContainer) {
+        boughtStickers.forEach(stickerValue => {
+            const badge = document.createElement('div');
+            badge.className = 'badge';
+            badge.innerText = stickerValue;
+            badgesContainer.appendChild(badge);
+        });
+    }
+
+    if (typeof updateQuest === 'function') updateQuest();
+    updateGallery();
     
-    const collectionOverlay = document.getElementById('collection-overlay');
-    const closeGalleryBtn = document.getElementById('close-gallery-btn');
-    const bonusBanner = document.getElementById('bonus-banner');
-    const challengeBtn = document.getElementById('challenge-btn');
-    const challengeRestartBtn = document.getElementById('challenge-restart-btn');
-    const timerDisplay = document.getElementById('timer-display');
-    const highScoreDisplay = document.getElementById('high-score-display');
-    
-    let challengeTimer = null;
-    var challengeHighScore = parseInt(localStorage.getItem('bokstavspillChallengeHighScore')) || 0;
-    var isChallengeMode = false;
-    var isZenMode = false;
-    var powerupProgress = 0;
-    const ZEN_MODE_CHECKBOX = document.getElementById('zen-mode');
+    checkDailyReward();
+    setupDailyReward();
 
-    function speak(text) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'no-NO';
-        utterance.rate = 0.8;
-        window.speechSynthesis.speak(utterance);
+    const best = localStorage.getItem('bokstavspillBest') || 0;
+    const highScoreDisp = document.getElementById('high-score-display');
+    if (highScoreDisp) {
+        highScoreDisp.innerText = `Beste utfordring: ${best} 🔥`;
     }
-
-    const sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-class FloatingText {
-    constructor(x, y, text, color = '#ff69b4') {
-        this.x = x;
-        this.y = y;
-        this.text = text;
-        this.color = color;
-        this.opacity = 1;
-        this.life = 1.0;
-        
-        this.el = document.createElement('div');
-        this.el.className = 'floating-text';
-        this.el.innerText = text;
-        this.el.style.color = color;
-        this.el.style.left = x + 'px';
-        this.el.style.top = y + 'px';
-        this.el.style.position = 'absolute';
-        this.el.style.pointerEvents = 'none';
-        this.el.style.fontWeight = 'bold';
-        this.el.style.fontSize = '2rem';
-        this.el.style.zIndex = '1000';
-        document.body.appendChild(this.el);
-    }
-    update() {
-        this.life -= 0.02;
-        this.y -= 2;
-        this.opacity = this.life;
-        this.el.style.top = this.y + 'px';
-        this.el.style.opacity = this.opacity;
-        if (this.life <= 0) {
-            this.el.remove();
-            return false;
-        }
-        return true;
-    }
+    createBackgroundBubbles();
 }
 
-    function playSfx(type) {
-        const osc = sfxCtx.createOscillator();
-        const gain = sfxCtx.createGain();
+function updateGallery() {
+    if (!collectionDiv) return;
+    collectionDiv.innerHTML = '';
+    const allItems = [];
+    Object.values(levelData).forEach(lvl => {
+        Object.entries(lvl.items).forEach(([key, val]) => {
+            allItems.push({ key, ...val[0] });
+        });
+    });
 
-        osc.connect(gain);
-        gain.connect(sfxCtx.destination);
+    allItems.forEach(item => {
+        const span = document.createElement('span');
+        span.className = 'collection-item' + (unlockedItems.includes(item.key) ? ' unlocked' : '');
+        span.innerText = item.emoji;
+        span.title = item.name;
+        collectionDiv.appendChild(span);
+    });
+}
 
-        if (type === 'correct') {
-            osc.frequency.setValueAtTime(523.25, sfxCtx.currentTime); // C5
-            osc.frequency.exponentialRampToValueAtTime(880, sfxCtx.currentTime + 0.1); // A5
-        } else {
-            osc.frequency.setValueAtTime(220, sfxCtx.currentTime); // A3
-            osc.frequency.exponentialRampToValueAtTime(110, sfxCtx.currentTime + 0.2); // A2
-        }
-
-        gain.gain.setValueAtTime(0.1, sfxCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, sfxCtx.currentTime + 0.3);
-
-        osc.start();
-       osc.stop(sfxCtx.currentTime + 0.3);
-   }
-   
-   function spawnCorrectParticles(x, y) {
-       for (let i = 0; i < 8; i++) {
-           const p = document.createElement('div');
-           p.className = 'star-particle';
-           p.innerText = ['✨', '⭐', '🌸', '💖'][Math.floor(Math.random() * 4)];
-           p.style.left = x + 'px';
-           p.style.top = y + 'px';
-           p.style.animation = `starFall ${Math.random() * 1 + 0.5}s linear forwards`;
-           document.body.appendChild(p);
-           setTimeout(() => p.remove(), 1000);
-       }
-   }
-
-   function playItemSound(key, item, level) {
-       if (!item) return;
-       
-        let text = item.name;
-        if (level === 2) {
-            text = `Lyd: ${key}. ${item.name}`;
-        } else if (level === 1) {
-            text = `${key} er for ${item.name}`;
-        } else {
-            text = item.name;
-        }
-        speak(text);
-   }
+function speak(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'no-NO';
+    utterance.rate = 0.8;
+    utterance.pitch = 1.2; 
+    window.speechSynthesis.speak(utterance);
+}
 
 function speakPrompt() {
-    const data = currentRoundItem;
+    const data = currentSelectedItem;
     let audioText = currentItem;
     
-    if (currentLevel === 1) {
-        audioText = `Hvilken bokstav er dette? ${currentItem}`;
-    } else if (currentLevel === 2) {
-        // Gjør det mer utfordrende: ikke si hva lyden er i prompten, 
-        // men be brukeren lytte etter lyden i ordet som følger.
-        audioText = `Hvilken lyd starter dette ordet med? ... ${data.name}`;
+    if (data && data.audioHint) {
+        audioText = `Hvilken lyd er dette? ${data.audioHint}`;
     } else {
-        audioText = `Hvilket ord er dette? ... ${data.name}`;
-    }
-
-    if (isZenMode) {
-        audioText += ` . . . Det er ${currentItem}`;
+        audioText = `Hvilken lyd eller bokstav er dette? ${currentItem}`;
     }
     
     speak(audioText);
 }
 
-   function nextRound() {
-       roundStartTime = Date.now();
-       resultDiv.innerText = '';
-       nameDiv.innerText = '';
-       letterGrid.innerHTML = '';
-       currentRoundId++;
-       
-       if (!levelData[currentLevel]) {
-           currentLevel = 1;
-    }
-
+function nextRound() {
+    resultDiv.innerText = '';
+    nameDiv.innerText = '';
+    letterGrid.innerHTML = '';
+    
     const pool = levelData[currentLevel].items;
     const keys = Object.keys(pool);
     
-    let newItem = keys[0];
-    if (keys.length > 1) {
-        do {
-            newItem = keys[Math.floor(Math.random() * keys.length)];
-        } while (newItem === lastItem);
-    }
-
-    currentItem = newItem;
-    lastItem = currentItem;
-
-    // Pick a random item for this key
-    const itemOptions = pool[currentItem];
-    currentRoundItem = itemOptions[Math.floor(Math.random() * itemOptions.length)];
+    let newItem;
+    do {
+        newItem = keys[Math.floor(Math.random() * keys.length)];
+    } while (newItem === lastItem);
     
-    let numOptions = 3;
-    if (currentLevel === 2) numOptions = 4;
-    if (currentLevel === 3) numOptions = 6;
+    currentItem = newItem;
+    const items = pool[newItem];
+    currentSelectedItem = items[Math.floor(Math.random() * items.length)];
+    lastItem = currentItem;
     
     let options = [currentItem];
-    const maxOptions = Math.min(numOptions, keys.length);
-    
-    while(options.length < maxOptions) {
+    while(options.length < 3) {
         let randomK = keys[Math.floor(Math.random() * keys.length)];
         if(!options.includes(randomK)) options.push(randomK);
     }
     
     options.sort(() => Math.random() - 0.5);
 
-   options.forEach(k => {
-       const btn = document.createElement('button');
-       btn.className = 'letter-btn';
-      btn.innerText = k;
-       
-      const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#FF9FF3', '#A29BFE', '#55E6C1'];
-       const color = colors[Math.floor(Math.random() * colors.length)];
-       btn.style.backgroundColor = color;
-       btn.style.boxShadow = `0 8px 0 ${color}`;
+    options.forEach(k => {
+        const btn = document.createElement('button');
+        btn.className = 'letter-btn';
+        btn.innerText = k;
+        btn.onclick = (e) => checkAnswer(k, btn, e);
+        letterGrid.appendChild(btn);
+    });
 
-       btn.onclick = () => checkAnswer(k, btn);
-       letterGrid.appendChild(btn);
-   });
-
+    roundStartTime = Date.now();
     setTimeout(speakPrompt, 500);
 }
 
-function checkAnswer(letter, btn) {
-    if (isProcessing) return;
+function checkAnswer(letter, btn, event) {
+    if(letter === currentItem) {
+        btn.classList.add('correct');
+        streak++;
 
-   if(letter === currentItem) {
-           btn.classList.add('correct');
-           const rect = btn.getBoundingClientRect();
-           const elapsed = (Date.now() - roundStartTime) / 1000;
-           let speedBonus = 0;
-           if (elapsed < 3) {
-               speedBonus = 1;
-               floatingTexts.push(new FloatingText(rect.left + rect.width / 2, rect.top - 20, 'Súperrask! ⚡', '#ffeb3b'));
-           }
+        comboCount++;
+        if (comboCount >= 3) {
+            const comboText = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `COMBO x${comboCount}! 🚀`, '#ff69b4');
+            totalStars += comboCount * 2;
+        }
 
-           // Extra "Ellie" sparkle on correct answer
-           const sparkle = document.createElement('div');
-           sparkle.className = 'star-particle';
-           sparkle.innerText = ['✨', '🌟', '💖', '🌸'][Math.floor(Math.random() * 4)];
-           sparkle.style.left = (rect.left + rect.width / 2) + 'px';
-           sparkle.style.top = (rect.top + rect.height / 2) + 'px';
-           document.body.appendChild(sparkle);
-           setTimeout(() => sparkle.remove(), 1000);
+        if (streak > 0 && streak % 10 === 0 && !isBonusRound && gameMode === 'normal') {
+            startBonusRound();
+        }
 
-           spawnCorrectParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
-           floatingTexts.push(new FloatingText(rect.left + rect.width / 2, rect.top, 'Super!', '#ff69b4'));
+        const responseTime = Date.now() - roundStartTime;
+        if (responseTime < 1500 && gameMode === 'normal') {
+            const perf = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, 'PERFEKT! ✨', '#ffeb3b');
+            totalStars += 5;
+        }
 
-           streak++;
-           
-           if (streak >= 10) {
-               const perfect = document.createElement('div');
-               perfect.className = 'perfect-text';
-               perfect.innerText = 'PERFEKT! ✨';
-               document.body.appendChild(perfect);
-               setTimeout(() => perfect.remove(), 600);
-           }
-           
-           if (streak > 1) {
-           if (streak >= 5) {
-               activateFeverMode();
-           }
-            if (streak > 0 && streak % 10 === 0) {
-                triggerBonusRound();
-            }
-           createComboPopup(btn);
-           }
-           
-           playSfx('correct');
-           
-           const starMultiplier = (doubleStarsRounds > 0 || isFeverMode) ? 2 : 1;
-           totalStars += (1 + speedBonus) * starMultiplier;
-           localStorage.setItem('bokstavspillStars', totalStars);
-
-           // Award gold for correct answers
-            const goldAwarded = 10 + (speedBonus * 5);
-           totalGold += goldAwarded;
-           localStorage.setItem('bokstavspillGold', totalGold);
-           
-           if (doubleStarsRounds > 0) {
-               doubleStarsRounds--;
-               localStorage.setItem('bokstavspillDoubleStars', doubleStarsRounds);
-           }
-
-        const item = currentRoundItem;
-        resultDiv.innerText = item.emoji;
-
-        const pool = levelData[currentLevel].items;
-        const unlockedInLevel = Object.keys(pool).filter(k => {
-            return pool[k].some(item => unlockedItems.includes(`${k}_${item.name}`));
-        }).length;
-
-            const unlockId = `${currentItem}_${item.name}`;
-            if (!unlockedItems.includes(unlockId)) {
-                unlockedItems.push(unlockId);
-                localStorage.setItem('bokstavspillUnlocked', JSON.stringify(unlockedItems));
-            }
-            if (currentLevel === 1 && unlockedInLevel < 10) {
-                // Small animation for first few unlocks
-                spawnStarParticles();
-            }
-            resultDiv.classList.add('pop-in');
-            let successText = '';
-            if (currentLevel === 1) {
-                successText = `${currentItem} er for ${item.name}!`;
-            } else if (currentLevel === 2) {
-                successText = `${item.name} begynner med lyden ${currentItem}!`;
-            } else {
-                successText = `Det er ${item.name}!`;
-            }
-            const feedback = ellieFeedback.correct[Math.floor(Math.random() * ellieFeedback.correct.length)];
-            let finalText = `${feedback} ${successText}`;
-            
-            const currentFactItem = currentRoundItem;
-            const fact = itemFacts[currentFactItem.name];
-            if (fact) {
-                finalText += ` ${fact}`;
-                speak(finalText);
-            } else {
-                speak(finalText);
-            }
+        totalStars += isBonusRound ? 20 : 10;
         
-            nameDiv.innerText = finalText;
+        // Increase powerup energy
+        powerupEnergy = Math.min(100, powerupEnergy + 15);
+
+    const item = currentSelectedItem;
+    resultDiv.innerText = item ? item.emoji : '';
+    resultDiv.classList.add('pop-in');
+    nameDiv.innerText = item ? `${currentItem} er for ${item.name}!` : '';
+        
+        if (!unlockedItems.includes(currentItem)) {
+            unlockedItems.push(currentItem);
+            localStorage.setItem('bokstavspillUnlocked', JSON.stringify(unlockedItems));
+        }
+
+        speak(item ? `Riktig! ${currentItem} er for ${item.name}` : `Riktig! ${currentItem}`);
+        playSfx('correct');
+        createSparkle(event.clientX, event.clientY);
         
         updateStatus();
-        updateQuest();
-        updatePowerupProgress();
-       
-    if (streak >= 5 && unlockedInLevel >= 10 && currentLevel < 3) {
-        levelUp(); 
-        // We don't call nextRound() in levelUp() anymore to avoid double-calling
-    } else if (streak >= 5 && unlockedInLevel >= 10 && currentLevel === 3) {
-        // Special reward for completing the final level
-        if (Math.random() < 0.1) {
-            triggerBonusRound();
+        if (typeof updateQuest === 'function') updateQuest();
+        
+        if(gameMode === 'challenge') {
+            challengeScore++;
         }
-    }
-       
-       isProcessing = true;
-       const roundIdAtCall = currentRoundId;
-       setTimeout(() => {
-           if (roundIdAtCall !== currentRoundId) return;
-           resultDiv.classList.remove('pop-in');
-           isProcessing = false;
-           nextRound();
+
+        if (streak >= 10) {
+            document.getElementById('game-container').classList.add('fever-mode');
+        } else {
+            document.getElementById('game-container').classList.remove('fever-mode');
+        }
+
+        if(streak >= 5 && currentLevel < 3 && gameMode === 'normal') {
+            levelUp();
+        }
+
+        setTimeout(() => {
+            resultDiv.classList.remove('pop-in');
+            nextRound();
         }, 3000);
-   } else {
-       btn.classList.add('wrong');
+    } else {
+        btn.classList.add('wrong');
+    if (zenModeCheckbox && zenModeCheckbox.checked) {
+        // Zen mode: no streak penalty, no game over in challenge
+        streak = Math.max(0, streak - 1);
+        comboCount = 0;
+        document.getElementById('game-container').classList.remove('fever-mode');
+        powerupEnergy = Math.max(0, powerupEnergy - 5);
         playSfx('wrong');
-       const container = document.getElementById('game-container');
-       container.classList.add('shake');
-       setTimeout(() => container.classList.remove('shake'), 500);
-        
-        streak = 0;
         updateStatus();
-        updatePowerupProgress();
-        const feedback = ellieFeedback.wrong[Math.floor(Math.random() * ellieFeedback.wrong.length)];
-        speak(feedback);
-        
-        document.getElementById('game-container')?.classList.remove('fever-mode');
-        
-        if (bestStreak > 0) {
-            // Just for internal tracking, we don't reset bestStreak on wrong answer.
+        speak(` nesten rett! Prøv igjen!`);
+        if(gameMode === 'challenge') {
+            // In Zen mode, maybe just a small time penalty instead of endChallenge?
+            // For now, let's keep it simple and just NOT end the challenge.
         }
-        
+        setTimeout(() => btn.classList.remove('wrong'), 500);
+    } else {
+        if (isBonusRound) endBonusRound();
+        streak = 0;
+        comboCount = 0;
+        document.getElementById('game-container').classList.remove('fever-mode');
+        powerupEnergy = Math.max(0, powerupEnergy - 10);
+        playSfx('wrong');
+        updateStatus();
+        speak(`Nei, prøv igjen!`);
+        if(gameMode === 'challenge') {
+            endChallenge();
+        }
         setTimeout(() => btn.classList.remove('wrong'), 500);
     }
-}
-
-function createComboPopup(element) {
-    const popup = document.createElement('div');
-    popup.className = 'combo-popup';
-    popup.innerText = streak + ' 🔥';
-    popup.style.left = element.offsetLeft + 'px';
-    popup.style.top = element.offsetTop + 'px';
-    document.body.appendChild(popup);
-    setTimeout(() => popup.remove(), 800);
-}
-
-function activateFeverMode() {
-    const container = document.getElementById('game-container');
-    if (container) {
-        container.classList.add('fever-mode');
     }
-    isFeverMode = true;
+}
+
+function updateStatus() {
+    if (levelText) levelText.innerText = `Nivå: ${currentLevel} (${levelData[currentLevel].name})`;
+    if (streakText) streakText.innerText = `Streak: ${streak} 🔥`;
+    if (starsText) starsText.innerText = `Stjerner: ${totalStars} ⭐`;
+    if (goldText) goldText.innerText = `Gull: ${totalGold} 💰`;
     
-    for (let i = 0; i < 15; i++) {
-        setTimeout(() => {
-            const star = document.createElement('div');
-            star.className = 'star-particle';
-            star.innerText = '⭐';
-            star.style.left = Math.random() * 100 + 'vw';
-            star.style.top = '-20px';
-            star.style.fontSize = Math.random() * 20 + 10 + 'px';
-            star.style.animationDuration = Math.random() * 2 + 1 + 's';
-            document.body.appendChild(star);
-            setTimeout(() => star.remove(), 2000);
-        }, i * 150);
-    }
-    
-    setTimeout(() => {
-        if (container) container.classList.remove('fever-mode');
-        isFeverMode = false;
-        speak("Fever-modus er over, men du er fortsatt en stjerne! ✨");
-    }, 5000);
-}
+    // Update powerup fill
+    const powerupFill = document.getElementById('powerup-fill');
+    const powerupBtn = document.getElementById('powerup-btn');
+    if (powerupFill) powerupFill.style.width = `${powerupEnergy}%`;
+    if (powerupBtn) powerupBtn.disabled = powerupEnergy < 100;
 
-function spawnStarParticles() {
-    for (let i = 0; i < 12; i++) {
-        const star = document.createElement('div');
-        star.className = 'star-particle';
-        star.innerText = '⭐';
-        star.style.left = Math.random() * 100 + 'vw';
-        star.style.top = '-20px';
-        star.style.fontSize = Math.random() * 20 + 10 + 'px';
-        star.style.animationDuration = Math.random() * 2 + 1 + 's';
-        document.body.appendChild(star);
-        setTimeout(() => star.remove(), 2000);
-    }
+    localStorage.setItem('bokstavspillStars', totalStars);
+    localStorage.setItem('bokstavspillGold', totalGold);
 }
 
 function levelUp() {
-    const banner = document.getElementById('level-up-banner');
-    if (banner) {
-        banner.style.display = 'block';
-        banner.innerText = `GRATULERER! 🎉 Du har nådd nivå ${currentLevel + 1}!`;
-        spawnConfetti();
-        playSfx('correct');
-        speak(`Gratulerer! Du har nådd nivå ${currentLevel + 1}! Ellie er så stolt av deg!`);
-        setTimeout(() => {
-            banner.style.display = 'none';
-        }, 3000);
-    }
     currentLevel++;
-    localStorage.setItem('bokstavspillLevel', currentLevel);
-    updateStatus();
-}
-
-function updateProgressBar() {
-    const bar = document.getElementById('progress-bar');
-    if (!bar) return;
-    if (!levelData[currentLevel]) return;
-    const pool = levelData[currentLevel].items;
+    streak = 0;
+    levelUpBanner.style.display = 'block';
+    speak(`Wow! Du er superflink! Nå går vi opp til nivå ${currentLevel}!`);
+    playSfx('levelup');
+    createConfetti();
     
-    let totalItemsInLevel = 0;
-    let unlockedItemsInLevel = 0;
-
-    Object.entries(pool).forEach(([letter, items]) => {
-        totalItemsInLevel += items.length;
-        items.forEach(item => {
-            if (unlockedItems.includes(`${letter}_${item.name}`)) {
-                unlockedItemsInLevel++;
-            }
-        });
-    });
-    const progress = totalItemsInLevel > 0 ? (unlockedItemsInLevel / totalItemsInLevel) * 100 : 0;
-    bar.style.width = `${progress}%`;
+    setTimeout(() => {
+        levelUpBanner.style.display = 'none';
+    }, 3000);
 }
 
-function triggerBonusRound() {
-    const banner = document.getElementById('bonus-banner');
-    if (banner) {
-        banner.style.display = 'block';
-        setTimeout(() => {
-            banner.style.display = 'none';
-        }, 2000);
-    }
-    totalStars += 5;
-    localStorage.setItem('bokstavspillStars', totalStars);
-    updateStatus();
-    playSfx('correct');
+function openGallery() {
+    updateGallery();
+    collectionOverlay.style.display = 'flex';
 }
 
-function spawnConfetti() {
-    for (let i = 0; i < 50; i++) {
-        const confetti = document.createElement('div');
-        confetti.className = 'confetti';
-        confetti.style.left = Math.random() * 100 + 'vw';
-        confetti.style.top = '-10px';
-        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
-        confetti.style.width = '10px';
-        confetti.style.height = '10px';
-        confetti.style.position = 'absolute';
-        confetti.style.zIndex = '1000';
-        confetti.style.pointerEvents = 'none';
-        confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
-        document.body.appendChild(confetti);
-        setTimeout(() => confetti.remove(), 5000);
-    }
-}
-
-function renderCollection() {
-    const container = document.getElementById('collection');
-    if (!container) return;
-    container.innerHTML = '<div style="width:100%; text-align:center; font-weight:bold; margin-bottom:20px; color:#ff69b4; font-size:1.5rem;">Min Samling 🦄</div>';
+function openExplorer() {
+    const explorerGrid = document.getElementById('explorer-grid');
+    if (!explorerGrid) return;
+    explorerGrid.innerHTML = '';
     
-    const grid = document.createElement('div');
-    grid.style.display = 'grid';
-    grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(100px, 1fr))';
-    grid.style.gap = '15px';
-    grid.style.padding = '20px';
-
-    const allItems = [];
-    const seenIds = new Set();
-
-    Object.entries(levelData).forEach(([levelId, levelObj]) => {
-        Object.entries(levelObj.items).forEach(([letter, items]) => {
-            items.forEach(item => {
-                const id = `${letter}_${item.name}`;
-                if (!seenIds.has(id)) {
-                    allItems.push({ id, letter, name: item.name, emoji: item.emoji });
-                    seenIds.add(id);
-                }
-            });
-        });
-    });
-
-    allItems.sort((a, b) => a.letter.localeCompare(b.letter));
-
-    allItems.forEach(item => {
-        const itemEl = document.createElement('div');
-        const isUnlocked = unlockedItems.includes(item.id);
-        itemEl.className = `collection-item ${isUnlocked ? 'unlocked' : ''}`;
-        
-        itemEl.innerHTML = `
-            <div style="font-size:2rem;">${isUnlocked ? item.emoji : '❓'}</div>
-            <div style="font-size:0.8rem;">${isUnlocked ? item.name : '???'}</div>
-        `;
-
-        if (isUnlocked) {
-            itemEl.style.cursor = 'pointer';
-            itemEl.onclick = () => {
-                for (const [levelId, levelObj] of Object.entries(levelData)) {
-                    for (const [letter, items] of Object.entries(levelObj.items)) {
-                        const foundItem = items.find(i => `${letter}_${i.name}` === item.id);
-                        if (foundItem) {
-                            playItemSound(letter, foundItem, parseInt(levelId));
-                            itemEl.style.transform = 'scale(1.2)';
-                            setTimeout(() => itemEl.style.transform = 'scale(1)', 200);
-                            break;
-                        }
-                    }
-                }
+    Object.values(levelData).forEach(lvl => {
+        Object.entries(lvl.items).forEach(([key, val]) => {
+            const btn = document.createElement('button');
+            btn.className = 'explorer-item-btn';
+            btn.innerText = key;
+            btn.onclick = () => {
+                currentItem = key;
+                speakPrompt();
             };
-        }
-
-        grid.appendChild(itemEl);
+            explorerGrid.appendChild(btn);
+        });
     });
-    container.appendChild(grid);
+    explorerOverlay.style.display = 'flex';
 }
 
-    function updateStatus() {
-        levelText.innerText = `Nivå: ${currentLevel} (${levelData[currentLevel].name})`;
-        streakText.innerText = `Streak: ${streak} 🔥`;
-        document.getElementById('gold-text').innerText = `Gull: ${totalGold} 💰`;
-        if (streak > bestStreak) {
-            bestStreak = streak;
-            localStorage.setItem('bokstavspillBestStreak', bestStreak);
+if (startBtn) {
+    startBtn.onclick = () => {
+        startScreen.style.display = 'none';
+        updateStatus();
+        nextRound();
+    };
+}
+
+if (challengeBtn) {
+    challengeBtn.onclick = startChallenge;
+}
+
+if (shopBtn) {
+    shopBtn.onclick = openShop;
+}
+
+if (closeShopBtn) {
+    closeShopBtn.onclick = () => shopOverlay.style.display = 'none';
+}
+
+if (hintBtn) {
+    hintBtn.onclick = showHint;
+}
+
+if (challengeRestartBtn) {
+    challengeRestartBtn.onclick = () => {
+        challengeEndScreen.style.display = 'none';
+        startChallenge();
+    };
+}
+
+if (document.querySelector('.repeat-btn')) {
+    document.querySelector('.repeat-btn').onclick = speakPrompt;
+}
+
+if (document.getElementById('home-btn')) {
+    document.getElementById('home-btn').onclick = () => {
+        startScreen.style.display = 'flex';
+        timerDisplay.style.display = 'none';
+    };
+}
+
+const powerupBtn = document.getElementById('powerup-btn');
+if (powerupBtn) {
+    powerupBtn.onclick = () => {
+        if (powerupEnergy < 100) return;
+        
+        powerupEnergy = 0;
+        updateStatus();
+        
+        // Remove a wrong option
+        const buttons = Array.from(document.querySelectorAll('.letter-btn'));
+        const wrongButtons = buttons.filter(btn => btn.innerText !== currentItem);
+        
+        if (wrongButtons.length > 0) {
+            const btnToRemove = wrongButtons[Math.floor(Math.random() * wrongButtons.length)];
+            btnToRemove.style.opacity = '0.3';
+            btnToRemove.disabled = true;
+            btnToRemove.style.pointerEvents = 'none';
+            
+            speak('Magisk hjelp! Jeg fjerner en feil bokstav!');
+            playSfx('correct');
+            createSparkle(window.innerWidth / 2, window.innerHeight / 2);
         }
-    starsText.innerText = `Stjerner: ${totalStars} ⭐`;
-    updateProgressBar();
-    updateBadges();
-    updateQuest();
+    };
 }
 
-function updateBadges() {
-    badgesContainer.innerHTML = '';
-    const badges = [];
-    if (totalStars >= 10) badges.push('Stjerne-samler ⭐');
-    if (totalStars >= 50) badges.push('Superstjerne 🌟');
-    if (streak >= 10) badges.push('Streak-mester 🔥');
-    if (currentLevel >= 2) badges.push('Lyd-utforsker 🎧');
-    if (currentLevel >= 3) badges.push('Ord-ekspert 📚');
-    if (bestStreak >= 20) badges.push('Uknuselig Streak 🏆');
-    if (totalStars >= 200) badges.push('Galaktisk Samler 🌌');
-    if (bestStreak >= 50) badges.push('Legendarisk Lyd-helt 👑');
-    if (unlockedItems.length >= 100) badges.push('Kunnskaps-arkiv 📖');
-    if (totalStars >= 500) badges.push('Stjerne-Keiser 👑⭐');
-    if (bestStreak >= 100) badges.push('Uendelig Streak ♾️🔥');
-    if (unlockedItems.length >= 200) badges.push('Bokstav-Bibliotekar 🏛️📚');
-    if (totalStars >= 1000) badges.push('Kosmisk Lys 🌌✨');
-    if (bestStreak >= 10) badges.push('Combo-Kongen 💥');
-    if (currentLevel === 3 && unlockedItems.length >= 50) badges.push('Lyd-Lærling 🎓');
-    if (totalStars >= 2000) badges.push('Stjerne-Gud ☀️');
-    if (unlockedItems.length >= 300) badges.push('Leksikon-Mester 📕');
-    if (bestStreak >= 150) badges.push('Utopisk Streak 🌈');
-    if (totalStars >= 5000) badges.push('Universell Lyskilde 🎆');
-
-    
-    badges.forEach(b => {
-        const span = document.createElement('span');
-        span.className = 'badge';
-        span.innerText = b;
-        badgesContainer.appendChild(span);
-    });
+if (galleryBtn) {
+    galleryBtn.onclick = openGallery;
 }
+
+if (explorerBtn) {
+    explorerBtn.onclick = openExplorer;
+}
+
+if (document.getElementById('close-gallery-btn')) {
+    document.getElementById('close-gallery-btn').onclick = () => collectionOverlay.style.display = 'none';
+}
+
+if (document.getElementById('close-explorer-btn')) {
+    document.getElementById('close-explorer-btn').onclick = () => explorerOverlay.style.display = 'none';
+}
+
+window.onload = initGame;
+
 function createBackgroundBubbles() {
-    for (let i = 0; i < 15; i++) {
+    setInterval(() => {
         const bubble = document.createElement('div');
         bubble.className = 'bg-bubble';
         const size = Math.random() * 60 + 20 + 'px';
         bubble.style.width = size;
         bubble.style.height = size;
         bubble.style.left = Math.random() * 100 + 'vw';
-        bubble.style.animationDuration = Math.random() * 10 + 5 + 's';
+        bubble.style.animationDuration = Math.random() * 10 + 10 + 's';
+        bubble.style.opacity = Math.random() * 0.5;
         document.body.appendChild(bubble);
-    }
+        
+        setTimeout(() => {
+            bubble.remove();
+        }, 20000);
+    }, 1000);
 }
 
-   function endChallenge() {
-           isProcessing = true;
-           currentRoundId++; // Invalidate any pending nextRound calls
-           speak(`Tiden er ute! Du klarte ${streak} riktige på rad! Fantastisk innsats!`);
-            if (streak > challengeHighScore) {
-                challengeHighScore = streak;
-                localStorage.setItem('bokstavspillChallengeHighScore', challengeHighScore);
-                highScoreDisplay.innerText = `Beste utfordring: ${challengeHighScore} 🔥`;
+function startChallenge() {
+    gameMode = 'challenge';
+    challengeScore = 0;
+    currentLevel = 1;
+    streak = 0;
+    
+    updateStatus();
+    startScreen.style.display = 'none';
+    timerDisplay.style.display = 'block';
+    
+    let timeLeft = 60;
+    timerDisplay.innerText = `Tid: ${timeLeft}s`;
+    
+    if (challengeTimer) clearInterval(challengeTimer);
+    challengeTimer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.innerText = `Tid: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+            endChallenge();
         }
-        
-        const endScreen = document.getElementById('challenge-end-screen');
-        const scoreText = document.getElementById('challenge-score');
-        const bestText = document.getElementById('challenge-best');
-        
-        scoreText.innerText = `Poengsum: ${streak}`;
-        bestText.innerText = `Beste: ${challengeHighScore}`;
-        endScreen.style.display = 'flex';
-        spawnConfetti();
+    }, 1000);
+    
+    nextRound();
+}
+
+function startBonusRound() {
+    isBonusRound = true;
+    const banner = document.getElementById('bonus-banner');
+    if (banner) {
+        banner.classList.add('bonus-active');
+        banner.style.display = 'block';
     }
-    highScoreDisplay.innerText = `Beste utfordring: ${challengeHighScore} 🔥`;
+    speak("BONUSRUNDE! Dobbelte stjerner!");
+    playSfx('levelup');
+    createConfetti();
 
-    function renderLevelButtons() {
-    levelButtonsContainer.innerHTML = '';
-    Object.entries(levelData).forEach(([levelStr, levelObj]) => {
-        const level = parseInt(levelStr);
-        const btn = document.createElement('button');
-        btn.className = 'letter-btn';
-        btn.style.width = '300px';
-        btn.style.backgroundColor = ['#FF6B6B', '#4ECDC4', '#FFE66D'][level-1] || '#A29BFE';
-        btn.style.boxShadow = `0 8px 0 #d81b60`;
-        btn.innerText = `Nivå ${level}: ${levelObj.name}`;
-        btn.onclick = () => {
-            levelScreen.style.display = 'none';
-            currentLevel = level;
-           localStorage.setItem('bokstavspillLevel', currentLevel);
-           createBackgroundBubbles();
-           updateStatus();
-           streak = 0; // Reset streak when starting a new level normally
-           renderCollection();
-           nextRound();
-           document.getElementById('game-container').style.display = 'block';
-        };
-        levelButtonsContainer.appendChild(btn);
-    });
+    bonusRoundTimer = setTimeout(endBonusRound, 15000);
 }
 
-backToStartBtn.onclick = () => {
-    levelScreen.style.display = 'none';
-    startScreen.style.display = 'flex';
-};
-
-function updateGameLoop() {
-    floatingTexts = floatingTexts.filter(ft => ft.update());
-    requestAnimationFrame(updateGameLoop);
-}
-
-updateGameLoop();
-
-galleryBtn.onclick = () => {
-    startScreen.style.display = 'none';
-    document.getElementById('game-container').style.display = 'block';
-    collectionOverlay.style.display = 'flex';
-    renderCollection();
-};
-
-closeGalleryBtn.onclick = () => {
-    collectionOverlay.style.display = 'none';
-};
-
-    challengeRestartBtn.onclick = () => {
-        document.getElementById('challenge-end-screen').style.display = 'none';
-        startScreen.style.display = 'flex';
-        isProcessing = false;
-        document.getElementById('game-container').style.display = 'none';
-        document.getElementById('timer-display').style.display = 'none';
-    };
-
-    homeBtn.onclick = () => {
-        collectionOverlay.style.display = 'none';
-        startScreen.style.display = 'flex';
-        if (challengeTimer) clearInterval(challengeTimer);
-        isProcessing = false;
-        document.getElementById('game-container').style.display = 'none';
-    };
-
-
-const explorerBtn = document.getElementById('explorer-btn');
-const explorerOverlay = document.getElementById('explorer-overlay');
-const closeExplorerBtn = document.getElementById('close-explorer-btn');
-const explorerGrid = document.getElementById('explorer-grid');
-
-explorerBtn.onclick = () => {
-    startScreen.style.display = 'none';
-    explorerOverlay.style.display = 'flex';
-    renderExplorer();
-};
-
-closeExplorerBtn.onclick = () => {
-    explorerOverlay.style.display = 'none';
-};
-
-function renderExplorer() {
-    explorerGrid.innerHTML = '<div style="width:100%; text-align:center; font-weight:bold; margin-bottom:10px; color:#ff69b4;">Lyd-utforsker 🔍</div>';
-    
-    const levelSelector = document.createElement('div');
-    levelSelector.style.display = 'flex';
-    levelSelector.style.justifyContent = 'center';
-    levelSelector.style.gap = '10px';
-    levelSelector.style.marginBottom = '20px';
-    levelSelector.style.flexWrap = 'wrap';
-    
-    Object.entries(levelData).forEach(([levelId, levelObj]) => {
-        const btn = document.createElement('button');
-        btn.innerText = `Nivå ${levelId}: ${levelObj.name}`;
-        btn.className = 'level-select-btn';
-        btn.onclick = () => renderExplorerItems(parseInt(levelId));
-        levelSelector.appendChild(btn);
-    });
-    
-    explorerGrid.appendChild(levelSelector);
-    
-    // Default to level 1
-    renderExplorerItems(1);
-}
-
-function renderExplorerItems(levelId) {
-    let itemsContainer = document.getElementById('explorer-items-container');
-    if (!itemsContainer) {
-        itemsContainer = document.createElement('div');
-        itemsContainer.id = 'explorer-items-container';
-        itemsContainer.style.display = 'grid';
-        itemsContainer.style.gridTemplateColumns = 'repeat(auto-fill, minmax(80px, 1fr))';
-        itemsContainer.style.gap = '10px';
-        itemsContainer.style.justifyItems = 'center';
-        explorerGrid.appendChild(itemsContainer);
+function endBonusRound() {
+    isBonusRound = false;
+    const banner = document.getElementById('bonus-banner');
+    if (banner) {
+        banner.classList.remove('bonus-active');
+        banner.style.display = 'none';
     }
-    
-    itemsContainer.innerHTML = '';
-    const level = levelData[levelId];
-    if (!level) return;
-    
-    Object.entries(level.items).forEach(([key, items]) => {
-        const btn = document.createElement('button');
-        btn.className = 'explorer-item-btn';
-        btn.innerText = key;
-        btn.style.width = 'auto';
-        btn.style.padding = '10px 20px';
-        btn.onclick = () => {
-            const randomItem = items[Math.floor(Math.random() * items.length)];
-            playItemSound(key, randomItem, levelId);
-        };
-        itemsContainer.appendChild(btn);
-    });
+    clearTimeout(bonusRoundTimer);
 }
 
-    ZEN_MODE_CHECKBOX.onchange = () => {
-        isZenMode = ZEN_MODE_CHECKBOX.checked;
-    };
+function setupDailyReward() {
+    const claimBtn = document.getElementById('claim-reward-btn');
+    if (claimBtn) {
+        claimBtn.onclick = claimDailyReward;
+    }
+}
 
-    challengeBtn.onclick = () => {
-        startScreen.style.display = 'none';
-        document.getElementById('game-container').style.display = 'block';
-        if (challengeTimer) clearInterval(challengeTimer);
-        isChallengeMode = true;
-        streak = 0;
-        updateStatus();
-        
-        const timerDisplay = document.getElementById('timer-display');
-        timerDisplay.style.display = 'block';
-        let timeLimit = 60;
-        timerDisplay.innerText = `Tid: ${timeLimit}s`;
-        
-        challengeTimer = setInterval(() => {
-            timeLimit--;
-            timerDisplay.innerText = `Tid: ${timeLimit}s`;
-            if (timeLimit <= 0) {
-                clearInterval(challengeTimer);
-                endChallenge();
-            }
-        }, 1000);
-        nextRound();
+if (document.getElementById('daily-challenge-btn')) {
+    document.getElementById('daily-challenge-btn').onclick = () => {
+        startDailyChallenge();
     };
+}
 
-    hintBtn.onclick = () => {
+function endChallenge() {
+    clearInterval(challengeTimer);
+    timerDisplay.style.display = 'none';
+    challengeEndScreen.style.display = 'flex';
     
-    const data = currentRoundItem;
-    if (currentLevel === 1) {
-        speak(hasSuperHint ? `Bokstaven er ${currentItem}, og den er for ${data.name}!` : `Det begynner på ${currentItem}`);
-    } else if (currentLevel === 2) {
-        speak(hasSuperHint ? `Lydene er ${currentItem}, og du finner dem i ${data.name}!` : `Hør etter: ${data.audioHint || currentItem}`);
+    challengeScoreText.innerText = `Poengsum: ${challengeScore}`;
+    
+    const best = parseInt(localStorage.getItem('bokstavspillBest')) || 0;
+    if (challengeScore > best) {
+        localStorage.setItem('bokstavspillBest', challengeScore);
+        challengeBestText.innerText = `NY PERSONLIG REKORD! Beste: ${challengeScore}`;
+        playSfx('levelup');
+        createConfetti();
     } else {
-        speak(hasSuperHint ? `Ordet er ${data.name}!` : `Ordet har ${currentItem.length} bokstaver`);
+        challengeBestText.innerText = `Beste: ${best}`;
     }
-};
+    
+    gameMode = 'normal';
+}
 
-    startBtn.onclick = () => {
-        if (sfxCtx.state === 'suspended') sfxCtx.resume();
-        startScreen.style.display = 'none';
-        levelScreen.style.display = 'flex';
-        renderLevelButtons();
-    };
+function checkDailyReward() {
+    const lastRewardDate = localStorage.getItem('bokstavspillLastRewardDate');
+    const today = new Date().toDateString();
 
-    function updatePowerupProgress() {
-        if (isChallengeMode) return;
-        
-        // Powerup fills based on current streak
-        // Requires 5 correct in a row to activate
-        const goal = 5;
-        powerupProgress = Math.min(100, (streak / goal) * 100);
-        powerupFill.style.width = `${powerupProgress}%`;
-        
-        if (powerupProgress >= 100) {
-            powerupBtn.disabled = false;
-        } else {
-            powerupBtn.disabled = true;
+    if (lastRewardDate !== today) {
+        const rewardAmount = Math.floor(Math.random() * 50) + 50; // 50-100 gold
+        const rewardAmountEl = document.getElementById('daily-reward-amount');
+        const rewardOverlay = document.getElementById('daily-reward-overlay');
+
+        if (rewardAmountEl && rewardOverlay) {
+            rewardAmountEl.innerText = `${rewardAmount} 💰`;
+            rewardOverlay.style.display = 'flex';
         }
     }
+}
 
-    powerupBtn.onclick = () => {
-        if (powerupBtn.disabled) return;
-        
-        // Use powerup: remove some wrong options
-        const buttons = Array.from(document.querySelectorAll('.letter-btn'));
-        const correctBtn = buttons.find(btn => btn.innerText === currentItem);
-        
-        if (correctBtn) {
-            let removed = 0;
-            const maxToRemove = Math.max(1, buttons.length - 2);
-            
-            // Shuffle and remove buttons that aren't the correct one
-            const wrongButtons = buttons.filter(btn => btn !== correctBtn);
-            const shuffledWrong = wrongButtons.sort(() => Math.random() - 0.5);
-            
-            for (let btn of shuffledWrong) {
-                if (removed < maxToRemove) {
-                    btn.style.visibility = 'hidden';
-                    
-                    // Add magic sparkles when removing a button
-                    const rect = btn.getBoundingClientRect();
-                    for (let i = 0; i < 5; i++) {
-                        const s = document.createElement('div');
-                        s.className = 'magic-sparkle';
-                        s.innerText = '✨';
-                        s.style.left = (rect.left + Math.random() * rect.width) + 'px';
-                        s.style.top = (rect.top + Math.random() * rect.height) + 'px';
-                        document.body.appendChild(s);
-                        setTimeout(() => s.remove(), 800);
-                    }
-                    removed++;
-                }
-            }
-            
-            playSfx('correct');
-            speak("Magisk hjelp! Jeg har fjernet noen av de feil bokstavene for deg! ✨");
-            
-            // Reset powerup progress
-            powerupProgress = 0;
-            updatePowerupProgress();
-            updateStatus();
-        }
-    };
+function claimDailyReward() {
+    const rewardAmountEl = document.getElementById('daily-reward-amount');
+    const rewardOverlay = document.getElementById('daily-reward-overlay');
+    
+    if (!rewardAmountEl || !rewardOverlay) return;
 
-const shopBtn = document.getElementById('shop-btn');
-const shopOverlay = document.getElementById('shop-overlay');
-const closeShopBtn = document.getElementById('close-shop-btn');
-const shopContainer = document.getElementById('shop-container');
+    const amount = parseInt(rewardAmountEl.innerText.replace(/[^\d]/g, ''));
+    totalGold += amount;
+    
+    const today = new Date().toDateString();
+    localStorage.setItem('bokstavspillLastRewardDate', today);
+    
+    updateStatus();
+    rewardOverlay.style.display = 'none';
+    
+    speak(`Tusen takk! Du fikk ${amount} gullstykker!`);
+    playSfx('correct');
+    createConfetti();
+}
 
-const SHOP_ITEMS = [
-    { id: 'rainbow-theme', name: 'Regnbue-tema 🌈', price: 100, description: 'Gjør spillet enda mer fargerikt!', type: 'theme', value: 'rainbow' },
-    { id: 'double-stars', name: 'Dobbelte Stjerner 🌟🌟', price: 500, description: 'Tjen dobbelt så mange stjerner i 10 runder!', type: 'boost', value: 10 },
-    { id: 'golden-letters', name: 'Gylne Bokstaver ✨', price: 1000, description: 'Bokstavene lyser av gull!', type: 'visual', value: 'gold' },
-    { id: 'super-hint', name: 'Super-Hint 💡', price: 200, description: 'Få bedre hint i utfordringene!', type: 'ability', value: 'super-hint' },
-];
-
-shopBtn.onclick = () => {
+function startDailyChallenge() {
+    speak("Velkommen til dagens utfordring! Klar, ferdig, gå!");
+    
+    gameMode = 'challenge';
+    challengeScore = 0;
+    currentLevel = 1;
+    streak = 0;
+    
+    updateStatus();
     startScreen.style.display = 'none';
+    timerDisplay.style.display = 'block';
+    
+    let timeLeft = 60;
+    timerDisplay.innerText = `Tid: ${timeLeft}s`;
+    
+    if (challengeTimer) clearInterval(challengeTimer);
+    challengeTimer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.innerText = `Tid: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+            endChallenge();
+        }
+    }, 1000);
+}
+
+function openShop() {
     shopOverlay.style.display = 'flex';
-    renderShop();
-};
-
-closeShopBtn.onclick = () => {
-    shopOverlay.style.display = 'none';
-};
-
-function renderShop() {
-    shopContainer.innerHTML = '<div style="width:100%; text-align:center; font-weight:bold; margin-bottom:20px; color:#ff69b4; font-size:1.5rem;">Ellies Butikk 🛍️</div>';
+    shopContainer.innerHTML = '';
     
     SHOP_ITEMS.forEach(item => {
-        const itemDiv = document.createElement('div');
-        itemDiv.style.cssText = 'background: white; border: 3px solid #ffeb3b; border-radius: 20px; padding: 15px; margin: 10px; width: 80%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 5px 0 #ddd;';
-        
-        itemDiv.innerHTML = `
-            <div style="text-align: left;">
-                <div style="font-weight: bold; color: #ff69b4; font-size: 1.2rem;">${item.name}</div>
-                <div style="font-size: 0.9rem; color: #666;">${item.description}</div>
-            </div>
-            <button class="level-select-btn" style="box-shadow: 0 4px 0 #ff69b4; color: #ff69b4; border-color: #ff69b4;" onclick="buyShopItem('${item.id}')">
-                ${item.price} 💰
-            </button>
+        const div = document.createElement('div');
+        div.className = 'shop-item';
+        div.style.cssText = 'background: white; padding: 15px; margin: 10px; border-radius: 20px; border: 2px solid #ff69b4; display: flex; justify-content: space-between; align-items: center; width: 80%;';
+        div.innerHTML = `
+            <span>${item.name}</span>
+            <button class="powerup-btn" style="padding: 5px 15px; font-size: 1rem;" onclick="buyItem('${item.id}')">${item.cost} 💰</button>
         `;
-        shopContainer.appendChild(itemDiv);
+        shopContainer.appendChild(div);
     });
 }
 
-window.buyShopItem = (itemId) => {
-    const item = SHOP_ITEMS.find(i => i.id === itemId);
+function buyItem(id) {
+    const item = SHOP_ITEMS.find(i => i.id === id);
     if (!item) return;
-
-    if (totalGold >= item.price) {
-        totalGold -= item.price;
-        localStorage.setItem('bokstavspillGold', totalGold);
+    
+    if (totalGold >= item.cost) {
+        totalGold -= item.cost;
         updateStatus();
         
-        speak(`Wow! Du kjøpte ${item.name}! Så kult! ✨`);
-        playSfx('correct');
-        
         if (item.type === 'theme') {
-            document.body.style.background = 'linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%)';
-        } else if (item.type === 'visual') {
-            const btns = document.querySelectorAll('.letter-btn');
-            btns.forEach(b => b.style.border = '4px solid gold');
-        }
-        else if (item.type === 'boost') {
-            doubleStarsRounds += item.value;
-            localStorage.setItem('bokstavspillDoubleStars', doubleStarsRounds);
-        }
-        else if (item.type === 'ability') {
-            hasSuperHint = true;
-            localStorage.setItem('bokstavspillSuperHint', 'true');
+            document.body.style.backgroundColor = item.value;
+            localStorage.setItem('bokstavspillTheme', item.value);
+        } else if (item.type === 'sticker') {
+            const badge = document.createElement('div');
+            badge.className = 'badge';
+            badge.innerText = item.value;
+            document.getElementById('badges-container').appendChild(badge);
+            
+            const boughtStickers = JSON.parse(localStorage.getItem('bokstavspillStickers')) || [];
+            boughtStickers.push(item.value);
+            localStorage.setItem('bokstavspillStickers', JSON.stringify(boughtStickers));
         }
         
-        floatingTexts.push(new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `Kjøpt: ${item.name}! 🛍️`, '#ff69b4'));
+        speak(`Du kjøpte ${item.name}! Så fint!`);
+        playSfx('correct');
     } else {
-        speak("Å nei! Du har ikke nok gull! Spill litt mer for å tjene mer! 💰");
-        playSfx('wrong');
+        speak(`Du har ikke nok gull, dessverre.`);
     }
-};
+}
+
+function showHint() {
+    if (gameMode === 'challenge') return;
+    
+    const item = levelData[currentLevel].items[currentItem];
+    if (!item) return;
+    
+    const firstLetter = currentItem[0];
+    speak(`Her er et hint: Det starter med ${firstLetter}!`);
+    
+    // Briefly highlight buttons that start with that letter (if any)
+    const buttons = document.querySelectorAll('.letter-btn');
+    buttons.forEach(btn => {
+        if (btn.innerText.startsWith(firstLetter)) {
+            btn.style.border = '3px solid #ffeb3b';
+            setTimeout(() => btn.style.border = '', 1000);
+        }
+    });
+}
 
