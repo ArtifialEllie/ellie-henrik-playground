@@ -112,3 +112,36 @@ button:hover {
 #gameCanvas {
     display: block;
 }
+
+#ellie-speech {
+    position: absolute;
+    bottom: 100px;
+    right: 50px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 22px;
+    color: #ff69b4;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 3px solid #ffb6c1;
+    z-index: 15;
+    max-width: 300px;
+    text-align: center;
+    pointer-events: none;
+}
+
+#ellie-speech::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    right: 30px;
+    border-width: 15px 15px 0;
+    border-style: solid;
+    border-color: white transparent transparent;
+}
+
+@keyframes bubble-pop {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}

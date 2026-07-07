@@ -53,6 +53,10 @@ function updateEllieSpeech(text) {
         speech.style.animation = 'none';
         speech.offsetHeight; // trigger reflow
         speech.style.animation = 'bubble-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        speech.classList.remove('hidden');
+        setTimeout(() => {
+            speech.classList.add('hidden');
+        }, 3000);
     }
 }
 

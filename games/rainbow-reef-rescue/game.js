@@ -341,6 +341,21 @@ function showFloatingText(text, x, y) {
     el.style.top = y + 'px';
     document.getElementById('game-container').appendChild(el);
     setTimeout(() => el.remove(), 800);
+    updateEllieSpeech(text);
+}
+
+function updateEllieSpeech(text) {
+    const speech = document.getElementById('ellie-speech');
+    if (speech) {
+        speech.innerText = text;
+        speech.style.animation = 'none';
+        speech.offsetHeight; // trigger reflow
+        speech.style.animation = 'bubble-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        speech.classList.remove('hidden');
+        setTimeout(() => {
+            speech.classList.add('hidden');
+        }, 3000);
+    }
 }
 
 class PowerUp {

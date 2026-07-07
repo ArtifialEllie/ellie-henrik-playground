@@ -136,6 +136,7 @@ var levelData = {
 // --- Game State ---
 var currentLevel = 1;
 var streak = 0;
+var maxLevelReached = parseInt(localStorage.getItem('bokstavspillMaxLevel')) || 1;
 var totalStars = 0;
 var totalGold = 0;
 var currentItem = '';
@@ -203,6 +204,7 @@ const highScoreDisplay = document.getElementById('high-score-display');
 function initGame() {
     totalStars = parseInt(localStorage.getItem('bokstavspillStars')) || 0;
     totalGold = parseInt(localStorage.getItem('bokstavspillGold')) || 0;
+    maxLevelReached = parseInt(localStorage.getItem('bokstavspillMaxLevel')) || 1;
     const boughtStickers = JSON.parse(localStorage.getItem('bokstavspillStickers')) || [];
     currentQuest = parseInt(localStorage.getItem('bokstavspillQuest')) || 0;
     unlockedItems = JSON.parse(localStorage.getItem('bokstavspillUnlocked')) || [];
@@ -468,6 +470,8 @@ function updateEllieSpeech(text) {
 function levelUp() {
     if (currentLevel >= 3) {
         speak("Du har nådd det høyeste nivået! Du er en ekte mester!");
+        maxLevelReached = Math.max(maxLevelReached, currentLevel);
+        localStorage.setItem('bokstavspillMaxLevel', maxLevelReached);
         return;
     }
     currentLevel++;
@@ -476,6 +480,9 @@ function levelUp() {
     speak(`Wow! Du er superflink! Nå går vi opp til nivå ${currentLevel}!`);
     playSfx('levelup');
     createConfetti();
+
+    maxLevelReached = Math.max(maxLevelReached, currentLevel);
+    localStorage.setItem('bokstavspillMaxLevel', maxLevelReached);
 
     nextRound();
 
@@ -511,9 +518,38 @@ function openExplorer() {
 
 if (startBtn) {
     startBtn.onclick = () => {
-        startScreen.style.display = 'none';
-        updateStatus();
-        nextRound();
+        showLevelScreen();
+    };
+}
+
+function showLevelScreen() {
+    startScreen.style.display = 'none';
+    const levelScreen = document.getElementById('level-screen');
+    const levelButtons = document.getElementById('level-buttons');
+    
+    levelScreen.style.display = 'flex';
+    levelButtons.innerHTML = '';
+    
+    Object.keys(levelData).forEach(lvlNum => {
+        const lvl = parseInt(lvlNum);
+        const btn = document.createElement('button');
+        btn.className = 'level-select-btn';
+        btn.innerText = `Nivå ${lvl}: ${levelData[lvl].name} ${lvl <= maxLevelReached ? '✅' : '🔒'}`;
+        btn.disabled = lvl > maxLevelReached;
+        btn.onclick = () => {
+            currentLevel = lvl;
+            levelScreen.style.display = 'none';
+            updateStatus();
+            nextRound();
+        };
+        levelButtons.appendChild(btn);
+    });
+}
+
+if (document.getElementById('back-to-start')) {
+    document.getElementById('back-to-start').onclick = () => {
+        document.getElementById('level-screen').style.display = 'none';
+        startScreen.style.display = 'flex';
     };
 }
 
