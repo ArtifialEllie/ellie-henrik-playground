@@ -287,8 +287,7 @@ h1 {
 @keyframes bgShift {
     0% { filter: hue-rotate(0deg); }
     100% { filter: hue-rotate(360deg); }
-#ribbon-alert {
- #mirror-realm-alert, #bridge-alert, #celestial-sparkle-alert, #starfall-alert, #glitter-gala-alert, #vortex-alert {
+#ribbon-alert, #mirror-realm-alert, #bridge-alert, #celestial-sparkle-alert, #starfall-alert, #glitter-gala-alert, #vortex-alert {
     position: absolute;
     top: 50%;
     left: 50%;

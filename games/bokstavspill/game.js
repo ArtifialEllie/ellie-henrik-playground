@@ -4,33 +4,33 @@ var levelData = {
         items: {
             'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }, { name: 'Akvarium', emoji: '🐠' }, { name: 'Alve', emoji: '🧝‍♀️' }, { name: 'Astronaut', emoji: '👩‍🚀' }, { name: 'Anker', emoji: '⚓' }],
             'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }, { name: 'Blyant', emoji: '✏️' }, { name: 'Bilde', emoji: '🖼️' }, { name: 'Blink', emoji: '✨' }, { name: 'Babeltårn', emoji: '🏗️' }],
-            'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cykel', emoji: '🚲' }, { name: 'Camel', emoji: '🐫' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }, { name: 'Cactus', emoji: '🌵' }, { name: 'Citron', emoji: '🍋' }],
+            'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cykel', emoji: '🚲' }, { name: 'Camel', emoji: '🐫' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }, { name: 'Cactus', emoji: '🌵' }, { name: 'Citron', emoji: '🍋' }, { name: 'Cheddar', emoji: '🧀' }, { name: 'Cyklist', emoji: '🚴' }],
             'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }, { name: 'Dromedar', emoji: '🐪' }, { name: 'Dugurd', emoji: '🕰️' }, { name: 'Dahlia', emoji: '🌸' }],
-            'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }, { name: 'Eksamen', emoji: '📝' }, { name: 'Energi', emoji: '⚡' }],
+            'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }, { name: 'Eksamen', emoji: '📝' }, { name: 'Energi', emoji: '⚡' }, { name: 'Egel', emoji: '🦎' }, { name: 'Eira', emoji: '❄️' }],
             'F': [{ name: 'Fisk', emoji: '🐟' }, { name: 'Fugl', emoji: '🐦' }, { name: 'Frosk', emoji: '🐸' }, { name: 'Fjell', emoji: '🏔️' }, { name: 'Frukt', emoji: '🍐' }, { name: 'Flue', emoji: '🪰' }, { name: 'Flagg', emoji: '🚩' }, { name: 'Farge', emoji: '🎨' }, { name: 'Fløyte', emoji: '🪈' }, { name: 'Fyrstikk', emoji: '🔥' }, { name: 'Fjord', emoji: '🌊' }],
             'G': [{ name: 'Gresskar', emoji: '🎃' }, { name: 'Gule', emoji: '💛' }, { name: 'Gris', emoji: '🐷' }, { name: 'Gave', emoji: '🎁' }, { name: 'Gull', emoji: '💰' }, { name: 'Gress', emoji: '🌿' }, { name: 'Gitar', emoji: '🎸' }, { name: 'Galopp', emoji: '🐎' }, { name: 'Gnome', emoji: '🎅' }],
             'H': [{ name: 'Hund', emoji: '🐶' }, { name: 'Hest', emoji: '🐴' }, { name: 'Hatt', emoji: '🎩' }, { name: 'Hval', emoji: '🐋' }, { name: 'Hjerte', emoji: '❤️' }, { name: 'Hus', emoji: '🏠' }, { name: 'Hanske', emoji: '🧤' }, { name: 'Honeykake', emoji: '🍯' }, { name: 'Hage', emoji: '🏡' }],
-            'I': [{ name: 'Igle', emoji: '🐛' }, { name: 'Is', emoji: '🍦' }, { name: 'Isbjørn', emoji: '🐻‍❄️' }, { name: 'Ild', emoji: '🔥' }, { name: 'Ibis', emoji: '🐦' }],
+            'I': [{ name: 'Igle', emoji: '🐛' }, { name: 'Is', emoji: '🍦' }, { name: 'Isbjørn', emoji: '🐻‍❄️' }, { name: 'Ild', emoji: '🔥' }, { name: 'Ibis', emoji: '🐦' }, { name: 'Insekt', emoji: '🐜' }, { name: 'Idé', emoji: '💡' }, { name: 'Idyll', emoji: '🏞️' }],
             'J': [{ name: 'Jaguar', emoji: '🐆' }, { name: 'Juletre', emoji: '🎄' }, { name: 'Jordbær', emoji: '🍓' }, { name: 'Jernbane', emoji: '🚂' }, { name: 'Jakke', emoji: '🧥' }, { name: 'Jojo', emoji: '🪀' }, { name: 'Jern', emoji: '⛓️' }, { name: 'Julelys', emoji: '💡' }],
             'K': [{ name: 'Katt', emoji: '🐱' }, { name: 'Kake', emoji: '🍰' }, { name: 'Kanin', emoji: '🐰' }, { name: 'Ko', emoji: '🐮' }, { name: 'Kameleon', emoji: '🦎' }, { name: 'Krone', emoji: '👑' }, { name: 'Kopp', emoji: '☕' }, { name: 'Klovn', emoji: '🤡' }],
-            'L': [{ name: 'Løve', emoji: '🦁' }, { name: 'Lam', emoji: '🐑' }, { name: 'Lilla', emoji: '💜' }, { name: 'Laks', emoji: '🐟' }, { name: 'Lykke', emoji: '🍀' }, { name: 'Lampe', emoji: '💡' }, { name: 'Lønn', emoji: '🍁' }],
+            'L': [{ name: 'Løve', emoji: '🦁' }, { name: 'Lam', emoji: '🐑' }, { name: 'Lilla', emoji: '💜' }, { name: 'Laks', emoji: '🐟' }, { name: 'Lykke', emoji: '🍀' }, { name: 'Lampe', emoji: '💡' }, { name: 'Lønn', emoji: '🍁' }, { name: 'Liten', emoji: '🐭' }, { name: 'Lys', emoji: '💡' }, { name: 'Lure', emoji: '🦊' }],
             'M': [{ name: 'Mus', emoji: '🐭' }, { name: 'Melon', emoji: '🍈' }, { name: 'Måne', emoji: '🌙' }, { name: 'Maur', emoji: '🐜' }, { name: 'Mat', emoji: '🍱' }, { name: 'Moped', emoji: '🛵' }, { name: 'Mango', emoji: '🥭' }, { name: 'Måke', emoji: '🐦' }],
-            'N': [{ name: 'Neshorn', emoji: '🦏' }, { name: 'Nisse', emoji: '🎅' }, { name: 'Nøtt', emoji: '🥜' }, { name: 'Nautilus', emoji: '🐚' }, { name: 'Nøkkel', emoji: '🔑' }, { name: 'Nese', emoji: '👃' }, { name: 'Nål', emoji: '🪡' }],
-            'O': [{ name: 'Oter', emoji: '🦦' }, { name: 'Ost', emoji: '🧀' }, { name: 'Oransje', emoji: '🟠' }, { name: 'Orm', emoji: '🐍' }, { name: 'Oks', emoji: '🐂' }, { name: 'Onkel', emoji: '👨' }, { name: 'Okse', emoji: '🐂' }],
-            'P': [{ name: 'Panda', emoji: '🐼' }, { name: 'Pære', emoji: '🍐' }, { name: 'Papegøye', emoji: '🦜' }, { name: 'Pingvin', emoji: '🐧' }, { name: 'Pike', emoji: '👧' }, { name: 'Pil', emoji: '🏹' }, { name: 'Pizza', emoji: '🍕' }],
-            'R': [{ name: 'Rødrev', emoji: '🦊' }, { name: 'Robot', emoji: '🤖' }, { name: 'Regnbue', emoji: '🌈' }, { name: 'Rake', emoji: '🧹' }, { name: 'Reker', emoji: '🦐' }, { name: 'Rute', emoji: '🏁' }, { name: 'Radio', emoji: '📻' }],
+            'N': [{ name: 'Neshorn', emoji: '🦏' }, { name: 'Nisse', emoji: '🎅' }, { name: 'Nøtt', emoji: '🥜' }, { name: 'Nautilus', emoji: '🐚' }, { name: 'Nøkkel', emoji: '🔑' }, { name: 'Nese', emoji: '👃' }, { name: 'Nål', emoji: '🪡' }, { name: 'Natt', emoji: '🌙' }, { name: 'Natur', emoji: '🌲' }],
+            'O': [{ name: 'Oter', emoji: '🦦' }, { name: 'Ost', emoji: '🧀' }, { name: 'Oransje', emoji: '🟠' }, { name: 'Orm', emoji: '🐍' }, { name: 'Oks', emoji: '🐂' }, { name: 'Onkel', emoji: '👨' }, { name: 'Okse', emoji: '🐂' }, { name: 'Oppgave', emoji: '📝' }, { name: 'Overraskelse', emoji: '🎁' }],
+            'P': [{ name: 'Panda', emoji: '🐼' }, { name: 'Pære', emoji: '🍐' }, { name: 'Papegøye', emoji: '🦜' }, { name: 'Pingvin', emoji: '🐧' }, { name: 'Pike', emoji: '👧' }, { name: 'Pil', emoji: '🏹' }, { name: 'Pizza', emoji: '🍕' }, { name: 'Pels', emoji: '🧥' }, { name: 'Puss', emoji: '🧼' }],
+            'R': [{ name: 'Rødrev', emoji: '🦊' }, { name: 'Robot', emoji: '🤖' }, { name: 'Regnbue', emoji: '🌈' }, { name: 'Rake', emoji: '🧹' }, { name: 'Reker', emoji: '🦐' }, { name: 'Rute', emoji: '🏁' }, { name: 'Radio', emoji: '📻' }, { name: 'Rose', emoji: '🌹' }, { name: 'Ring', emoji: '💍' }],
             'S': [{ name: 'Sel', emoji: '🦭' }, { name: 'Sol', emoji: '☀️' }, { name: 'Slange', emoji: '🐍' }, { name: 'Snegle', emoji: '🐌' }, { name: 'Svane', emoji: '🦢' }, { name: 'Sykkel', emoji: '🚲' }, { name: 'Seng', emoji: '🛏️' }, { name: 'Sugerør', emoji: '🥤' }, { name: 'Sjiraff', emoji: '🦒' }],
-            'T': [{ name: 'Tiger', emoji: '🐯' }, { name: 'Tog', emoji: '🚂' }, { name: 'Traktor', emoji: '🚜' }, { name: 'Turteldue', emoji: '🕊️' }, { name: 'Tann', emoji: '🦷' }, { name: 'Telt', emoji: '⛺' }, { name: 'Tromme', emoji: '🥁' }],
-            'U': [{ name: 'Ugle', emoji: '🦉' }, { name: 'Ur', emoji: '⌚' }, { name: 'Underbukse', emoji: '🩲' }, { name: 'Ulv', emoji: '🐺' }, { name: 'Ull', emoji: '🧶' }, { name: 'Utgang', emoji: '🚪' }, { name: 'UFO', emoji: '🛸' }],
-            'V': [{ name: 'Vannlilje', emoji: '🪷' }, { name: 'Vaffel', emoji: '🧇' }, { name: 'Vinter', emoji: '❄️' }, { name: 'Vann', emoji: '💧' }, { name: 'Vogn', emoji: '🛒' }, { name: 'Vind', emoji: '💨' }, { name: 'Vampyr', emoji: '🧛' }],
-            'Y': [{ name: 'Yak', emoji: '🐂' }, { name: 'Ytterdør', emoji: '🚪' }, { name: 'Yoyo', emoji: '🪀' }, { name: 'Yoghurt', emoji: '🍦' }, { name: 'Ymse', emoji: '🌀' }],
+            'T': [{ name: 'Tiger', emoji: '🐯' }, { name: 'Tog', emoji: '🚂' }, { name: 'Traktor', emoji: '🚜' }, { name: 'Turteldue', emoji: '🕊️' }, { name: 'Tann', emoji: '🦷' }, { name: 'Telt', emoji: '⛺' }, { name: 'Tromme', emoji: '🥁' }, { name: 'Tallerken', emoji: '🍽️' }, { name: 'Tåke', emoji: '🌫️' }],
+            'U': [{ name: 'Ugle', emoji: '🦉' }, { name: 'Ur', emoji: '⌚' }, { name: 'Underbukse', emoji: '🩲' }, { name: 'Ulv', emoji: '🐺' }, { name: 'Ull', emoji: '🧶' }, { name: 'Utgang', emoji: '🚪' }, { name: 'UFO', emoji: '🛸' }, { name: 'Utrolig', emoji: '🤩' }, { name: 'Utforske', emoji: '🗺️' }],
+            'V': [{ name: 'Vannlilje', emoji: '🪷' }, { name: 'Vaffel', emoji: '🧇' }, { name: 'Vinter', emoji: '❄️' }, { name: 'Vann', emoji: '💧' }, { name: 'Vogn', emoji: '🛒' }, { name: 'Vind', emoji: '💨' }, { name: 'Vampyr', emoji: '🧛' }, { name: 'Vår', emoji: '🌱' }, { name: 'Venn', emoji: '👫' }],
+            'Y': [{ name: 'Yak', emoji: '🐂' }, { name: 'Ytterdør', emoji: '🚪' }, { name: 'Yoyo', emoji: '🪀' }, { name: 'Yoghurt', emoji: '🍦' }, { name: 'Ymse', emoji: '🌀' }, { name: 'Ynde', emoji: '🦢' }],
             'Z': [{ name: 'Zebra', emoji: '🦓' }, { name: 'Zipp', emoji: '🤐' }, { name: 'Zulu', emoji: '🇿🇼' }, { name: 'Zink', emoji: '⚙️' }, { name: 'Zen', emoji: '🧘' }, { name: 'Zoom', emoji: '🔍' }, { name: 'Zink-plate', emoji: '⬜' }],
-            'W': [{ name: 'Waffle', emoji: '🧇' }, { name: 'Web', emoji: '🕸️' }, { name: 'Wifi', emoji: '📶' }, { name: 'Walkman', emoji: '🎧' }, { name: 'Watt', emoji: '💡' }],
-            'X': [{ name: 'Xylofon', emoji: '🎹' }, { name: 'X-ray', emoji: '🩻' }, { name: 'Xenia', emoji: '👩' }, { name: 'Xenon', emoji: '💡' }, { name: 'Xylitol', emoji: '🍬' }],
-            'Q': [{ name: 'Quiz', emoji: '❓' }, { name: 'Quiche', emoji: '🥧' }, { name: 'Qatar', emoji: '🇶🇦' }, { name: 'Quinoa', emoji: '🌾' }, { name: 'Quark', emoji: '🧀' }, { name: 'Quartz', emoji: '💎' }],
-            'Æ': [{ name: 'Ærfugl', emoji: '🦆' }, { name: 'Æble', emoji: '🍎' }, { name: 'Ætt', emoji: '🌳' }],
-            'Ø': [{ name: 'Ørn', emoji: '🦅' }, { name: 'Øks', emoji: '🪓' }, { name: 'Øye', emoji: '👁️' }, { name: 'Øre', emoji: '👂' }, { name: 'Østers', emoji: '🦪' }, { name: 'Øyenvippe', emoji: '👁️' }],
-            'Å': [{ name: 'Ål', emoji: '🐍' }, { name: 'Åker', emoji: '🌾' }, { name: 'Århundre', emoji: '⏳' }, { name: 'Åpen', emoji: '🔓' }, { name: 'Åsna', emoji: '🐴' }, { name: 'Åstad', emoji: '📍' }],
+            'W': [{ name: 'Waffle', emoji: '🧇' }, { name: 'Web', emoji: '🕸️' }, { name: 'Wifi', emoji: '📶' }, { name: 'Walkman', emoji: '🎧' }, { name: 'Watt', emoji: '💡' }, { name: 'Weekend', emoji: '🏖️' }],
+            'X': [{ name: 'Xylofon', emoji: '🎹' }, { name: 'X-ray', emoji: '🩻' }, { name: 'Xenia', emoji: '👩' }, { name: 'Xenon', emoji: '💡' }, { name: 'Xylitol', emoji: '🍬' }, { name: 'Xylograf', emoji: '✒️' }],
+            'Q': [{ name: 'Quiz', emoji: '❓' }, { name: 'Quiche', emoji: '🥧' }, { name: 'Qatar', emoji: '🇶🇦' }, { name: 'Quinoa', emoji: '🌾' }, { name: 'Quark', emoji: '🧀' }, { name: 'Quartz', emoji: '💎' }, { name: 'Quasar', emoji: '🌌' }],
+            'Æ': [{ name: 'Ærfugl', emoji: '🦆' }, { name: 'Ætt', emoji: '🌳' }, { name: 'Æra', emoji: '⏳' }, { name: 'Ærlig', emoji: '😇' }],
+            'Ø': [{ name: 'Ørn', emoji: '🦅' }, { name: 'Øks', emoji: '🪓' }, { name: 'Øye', emoji: '👁️' }, { name: 'Øre', emoji: '👂' }, { name: 'Østers', emoji: '🦪' }, { name: 'Øyenvippe', emoji: '👁️' }, { name: 'Økonomi', emoji: '📈' }, { name: 'Ønsket', emoji: '🌠' }],
+            'Å': [{ name: 'Ål', emoji: '🐍' }, { name: 'Åker', emoji: '🌾' }, { name: 'Århundre', emoji: '⏳' }, { name: 'Åpen', emoji: '🔓' }, { name: 'Åsna', emoji: '🐴' }, { name: 'Åstad', emoji: '📍' }, { name: 'Åre', emoji: '🚣' }, { name: 'Årstid', emoji: '🍂' }],
         },
     },
     2: {
@@ -131,7 +131,8 @@ var levelData = {
             'Seng': [{ name: 'Seng', emoji: '🛏️' }],
             'Vindu': [{ name: 'Vindu', emoji: '🪟' }],
         },
-    };
+    },
+};
     
 // --- Game State ---
 var currentLevel = 1;
@@ -157,16 +158,21 @@ var achievements = JSON.parse(localStorage.getItem('bokstavspillAchievements')) 
 var hasHadPerfect = JSON.parse(localStorage.getItem('bokstavspillHasHadPerfect')) || false;
 
 const SHOP_ITEMS = [
-    { id: 'theme_pink', name: 'Rosa Drøm 🌸', cost: 100, type: 'theme', value: '#ffcce6' },
-    { id: 'theme_blue', name: 'Blå Magi 💧', cost: 100, type: 'theme', value: '#cceeff' },
-    { id: 'theme_green', name: 'Grønn Natur 🌿', cost: 100, type: 'theme', value: '#ccffcc' },
-    { id: 'theme_purple', name: 'Lilla Eventyr 🔮', cost: 150, type: 'theme', value: '#e6ccff' },
-    { id: 'theme_orange', name: 'Appelsin Glede 🍊', cost: 150, type: 'theme', value: '#ffe6cc' },
-    { id: 'theme_gold', name: 'Gull-glans ✨', cost: 500, type: 'theme', value: '#fff4bc' },
-    { id: 'crown_sticker', name: 'Krone-klistremerke 👑', cost: 200, type: 'sticker', value: '👑' },
-    { id: 'unicorn_sticker', name: 'Enhjørning-merke 🦄', cost: 250, type: 'sticker', value: '🦄' },
-    { id: 'star_sticker', name: 'Superstjerne-merke ⭐', cost: 250, type: 'sticker', value: '⭐' },
-    { id: 'heart_sticker', name: 'Kjærlighets-merke ❤️', cost: 250, type: 'sticker', value: '❤️' },
+   { id: 'theme_pink', name: 'Rosa Drøm 🌸', cost: 100, type: 'theme', value: '#ffcce6' },
+   { id: 'theme_blue', name: 'Blå Magi 💧', cost: 100, type: 'theme', value: '#cceeff' },
+   { id: 'theme_green', name: 'Grønn Natur 🌿', cost: 100, type: 'theme', value: '#ccffcc' },
+   { id: 'theme_purple', name: 'Lilla Eventyr 🔮', cost: 150, type: 'theme', value: '#e6ccff' },
+   { id: 'theme_orange', name: 'Appelsin Glede 🍊', cost: 150, type: 'theme', value: '#ffe6cc' },
+   { id: 'theme_gold', name: 'Gull-glans ✨', cost: 500, type: 'theme', value: '#fff4bc' },
+   { id: 'theme_rainbow', name: 'Regnbue-drøm 🌈', cost: 800, type: 'theme', value: 'linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1)' },
+   { id: 'theme_night', name: 'Stjernenatt 🌌', cost: 800, type: 'theme', value: 'linear-gradient(135deg, #2c3e50, #4ca1af)' },
+   { id: 'theme_sunset', name: 'Solnedgang 🌅', cost: 800, type: 'theme', value: 'linear-gradient(to right, #ff5f6d, #ffc371)' },
+   { id: 'crown_sticker', name: 'Krone-klistremerke 👑', cost: 200, type: 'sticker', value: '👑' },
+   { id: 'unicorn_sticker', name: 'Enhjørning-merke 🦄', cost: 250, type: 'sticker', value: '🦄' },
+   { id: 'star_sticker', name: 'Superstjerne-merke ⭐', cost: 250, type: 'sticker', value: '⭐' },
+   { id: 'heart_sticker', name: 'Kjærlighets-merke ❤️', cost: 250, type: 'sticker', value: '❤️' },
+   { id: 'dragon_sticker', name: 'Drage-merke 🐉', cost: 300, type: 'sticker', value: '🐉' },
+   { id: 'rocket_sticker', name: 'Rakett-merke 🚀', cost: 300, type: 'sticker', value: '🚀' },
 ];
 
 // --- DOM Elements ---
@@ -211,7 +217,7 @@ function initGame() {
     
     const savedTheme = localStorage.getItem('bokstavspillTheme');
     if (savedTheme) {
-        document.body.style.backgroundColor = savedTheme;
+        document.body.style.background = savedTheme;
     }
     
     updateStatus();
@@ -274,31 +280,24 @@ function speak(text) {
 
 function speakPrompt() {
     const data = currentSelectedItem;
-    let audioText = currentItem;
+    let promptText = "";
+    let itemText = data ? data.name : currentItem;
 
     if (currentLevel === 1) {
-        audioText = "Hvilken bokstav starter dette ordet med?";
-    } else if (data && data.audioHint) {
-        audioText = `Hvilken lyd er dette? ${data.audioHint}`;
+        promptText = "Hvilken bokstav starter dette ordet med?";
+    } else if (currentLevel === 2) {
+        promptText = "Hvilken lyd er dette?";
     } else if (currentLevel === 3) {
-        audioText = "Hvilket ord er dette?";
+        promptText = "Hvilket ord er dette?";
     } else {
-        audioText = `Hvilken lyd eller bokstav er dette?`;
+        promptText = "Hvilken lyd eller bokstav er dette?";
     }
 
-    speak(audioText);
+    // First speak the target item, then the prompt
+    speak(`${itemText}. ${promptText}`);
 }
 
 function nextRound() {
-    resultDiv.innerText = '';
-    nameDiv.innerText = '';
-    letterGrid.innerHTML = '';
-
-    if (currentSelectedItem) {
-        resultDiv.innerText = currentSelectedItem.emoji;
-        resultDiv.classList.add('pop-in');
-    }
-
     const pool = levelData[currentLevel].items;
     const keys = Object.keys(pool);
     
@@ -307,9 +306,20 @@ function nextRound() {
         newItem = keys[Math.floor(Math.random() * keys.length)];
     } while (newItem === lastItem);
     
-    currentItem = newItem;
-    const items = pool[newItem];
-    currentSelectedItem = items[Math.floor(Math.random() * items.length)];
+    setupRound(newItem);
+}
+
+function setupRound(itemKey) {
+    resultDiv.innerText = '';
+    nameDiv.innerText = '';
+    letterGrid.innerHTML = '';
+
+    const pool = levelData[currentLevel].items;
+    const keys = Object.keys(pool);
+    
+    currentItem = itemKey;
+    const items = pool[currentItem];
+    currentSelectedItem = items ? items[Math.floor(Math.random() * items.length)] : null;
     lastItem = currentItem;
     
     let options = [currentItem];
@@ -366,11 +376,22 @@ function checkAnswer(letter, btn, event) {
         powerupEnergy = Math.min(100, powerupEnergy + 15);
 
     const item = currentSelectedItem;
-    // Emoji is already there from nextRound, maybe add a glow effect?
+    if (item) {
+        resultDiv.innerText = item.emoji;
+        resultDiv.classList.add('pop-in');
+    }
     resultDiv.style.transform = 'scale(1.5)';
     setTimeout(() => resultDiv.style.transform = 'scale(1)', 200);
 
-    nameDiv.innerText = item ? `${currentItem} er for ${item.name}!` : '';
+    if (item) {
+        if (currentLevel === 3) {
+            nameDiv.innerText = `Riktig! Det er ${item.name}!`;
+        } else {
+            nameDiv.innerText = `${currentItem} er for ${item.name}!`;
+        }
+    } else {
+        nameDiv.innerText = '';
+    }
         
         if (!unlockedItems.includes(currentItem)) {
             unlockedItems.push(currentItem);
@@ -506,8 +527,14 @@ function openExplorer() {
             btn.className = 'explorer-item-btn';
             btn.innerText = key;
             btn.onclick = () => {
-                currentItem = key;
-                speakPrompt();
+                // Find the level this item belongs to
+                for (let lvlNum in levelData) {
+                    if (levelData[lvlNum].items[key]) {
+                        currentLevel = parseInt(lvlNum);
+                        break;
+                    }
+                }
+                setupRound(key);
             };
             explorerGrid.appendChild(btn);
         });
@@ -890,7 +917,7 @@ function buyItem(id) {
         updateStatus();
         
         if (item.type === 'theme') {
-            document.body.style.backgroundColor = item.value;
+            document.body.style.background = item.value;
             localStorage.setItem('bokstavspillTheme', item.value);
         } else if (item.type === 'sticker') {
             const badge = document.createElement('div');
