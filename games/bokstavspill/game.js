@@ -151,11 +151,29 @@ var powerupEnergy = 0; // 0 to 100
 var isBonusRound = false;
 var bonusRoundTimer = null;
 var gameMode = 'normal'; // 'normal' or 'challenge'
+var roundSolved = false;
 var challengeScore = 0;
 var challengeTimer = null;
 var doubleStarsActive = false;
 var achievements = JSON.parse(localStorage.getItem('bokstavspillAchievements')) || [];
 var hasHadPerfect = JSON.parse(localStorage.getItem('bokstavspillHasHadPerfect')) || false;
+
+const ellieFeedback = {
+    correct: [
+        "Riktig! 🎉", "Kjempebra! ✨", "Helt riktig! 🌟", "Du er superflink! 🦄", 
+        "Ja, det var den! 🌸", "Fantastisk! 🚀", "Du knuser dette! 💎", "Helt topp! 🌈"
+    ],
+    wrong: [
+        "Nesten! Prøv igjen! 🌸", "Ikke helt, men du er nær! ✨", 
+        "Prøv en gang til! 🌈", "Oisann! Prøv igjen! 🦄", "Helt innpå! 🌟"
+    ],
+    perfect: [
+        "PERFEKT! ✨", "Lynraskt! ⚡", "Utrolig timing! 🌟", "Du er en lyn-lærer! 🚀"
+    ],
+    levelUp: [
+        "Wow! Du er superflink! Nå går vi opp et nivå! 🌈", "Utrolig! Du klatrer i nivåene! 🚀", "Nye utfordringer venter! ✨"
+    ]
+};
 
 const SHOP_ITEMS = [
    { id: 'theme_pink', name: 'Rosa Drøm 🌸', cost: 100, type: 'theme', value: '#ffcce6' },
@@ -293,8 +311,11 @@ function speakPrompt() {
         promptText = "Hvilken lyd eller bokstav er dette?";
     }
 
-    // First speak the target item, then the prompt
-    speak(`${itemText}. ${promptText}`);
+    if (currentLevel === 3) {
+        speak(`Se på bildet! ${promptText}`);
+    } else {
+        speak(`${itemText}. ${promptText}`);
+    }
 }
 
 function nextRound() {
@@ -312,6 +333,7 @@ function nextRound() {
 function setupRound(itemKey) {
     resultDiv.innerText = '';
     nameDiv.innerText = '';
+    roundSolved = false;
     letterGrid.innerHTML = '';
 
     const pool = levelData[currentLevel].items;
@@ -320,6 +342,11 @@ function setupRound(itemKey) {
     currentItem = itemKey;
     const items = pool[currentItem];
     currentSelectedItem = items ? items[Math.floor(Math.random() * items.length)] : null;
+    
+    if (currentLevel === 3 && currentSelectedItem) {
+        resultDiv.innerText = currentSelectedItem.emoji;
+        resultDiv.classList.add('pop-in');
+    }
     lastItem = currentItem;
     
     let options = [currentItem];
@@ -343,7 +370,10 @@ function setupRound(itemKey) {
 }
 
 function checkAnswer(letter, btn, event) {
+    if (roundSolved) return;
+
     if(letter === currentItem) {
+        roundSolved = true;
         btn.classList.add('correct');
         streak++;
 
@@ -363,7 +393,8 @@ function checkAnswer(letter, btn, event) {
 
         const responseTime = Date.now() - roundStartTime;
         if (responseTime < 1500 && gameMode === 'normal') {
-            const perf = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, 'PERFEKT! ✨', '#ffeb3b');
+            const perfText = ellieFeedback.perfect[Math.floor(Math.random() * ellieFeedback.perfect.length)];
+            const perf = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, perfText, '#ffeb3b');
             hasHadPerfect = true;
             localStorage.setItem('bokstavspillHasHadPerfect', hasHadPerfect);
             totalStars += doubleStarsActive ? 10 : 5;
@@ -398,7 +429,14 @@ function checkAnswer(letter, btn, event) {
             localStorage.setItem('bokstavspillUnlocked', JSON.stringify(unlockedItems));
         }
 
-        speak(item ? `Riktig! ${currentItem} er for ${item.name}` : `Riktig! ${currentItem}`);
+        const cheer = ellieFeedback.correct[Math.floor(Math.random() * ellieFeedback.correct.length)];
+        let fullResponse = `${cheer} ${currentItem}`;
+        if (item) {
+            fullResponse = currentLevel === 3 
+                ? `${cheer} Det er ${item.name}!` 
+                : `${cheer} ${currentItem} er for ${item.name}`;
+        }
+        speak(fullResponse);
         playSfx('correct');
         createSparkle(event.clientX, event.clientY);
         
@@ -435,7 +473,13 @@ function checkAnswer(letter, btn, event) {
         powerupEnergy = Math.max(0, powerupEnergy - 5);
         playSfx('wrong');
         updateStatus();
-        speak(`Nesten rett! Prøv igjen!`);
+        const oops = ellieFeedback.wrong[Math.floor(Math.random() * ellieFeedback.wrong.length)];
+        speak(oops);
+        
+        const container = document.getElementById('game-container');
+        container.classList.add('shake');
+        setTimeout(() => container.classList.remove('shake'), 500);
+
         if(gameMode === 'challenge') {
             // In Zen mode, maybe just a small time penalty instead of endChallenge?
             // For now, let's keep it simple and just NOT end the challenge.
@@ -449,7 +493,13 @@ function checkAnswer(letter, btn, event) {
         powerupEnergy = Math.max(0, powerupEnergy - 10);
         playSfx('wrong');
         updateStatus();
-        speak(`Nei, prøv igjen!`);
+        const oops = ellieFeedback.wrong[Math.floor(Math.random() * ellieFeedback.wrong.length)];
+        speak(oops);
+
+        const container = document.getElementById('game-container');
+        container.classList.add('shake');
+        setTimeout(() => container.classList.remove('shake'), 500);
+
         if(gameMode === 'challenge') {
             endChallenge();
         }
@@ -498,7 +548,8 @@ function levelUp() {
     currentLevel++;
     streak = 0;
     levelUpBanner.style.display = 'block';
-    speak(`Wow! Du er superflink! Nå går vi opp til nivå ${currentLevel}!`);
+    const levelUpText = ellieFeedback.levelUp[Math.floor(Math.random() * ellieFeedback.levelUp.length)];
+    speak(levelUpText);
     
     celebrate(`Nivå ${currentLevel} nådd! 🎉`);
 
