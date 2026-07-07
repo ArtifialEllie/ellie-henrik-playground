@@ -469,7 +469,7 @@ function updateEllieSpeech(text) {
 
 function levelUp() {
     if (currentLevel >= 3) {
-        speak("Du har nådd det høyeste nivået! Du er en ekte mester!");
+        celebrate("Du er en ekte mester! 🏆");
         maxLevelReached = Math.max(maxLevelReached, currentLevel);
         localStorage.setItem('bokstavspillMaxLevel', maxLevelReached);
         return;
@@ -478,14 +478,13 @@ function levelUp() {
     streak = 0;
     levelUpBanner.style.display = 'block';
     speak(`Wow! Du er superflink! Nå går vi opp til nivå ${currentLevel}!`);
-    playSfx('levelup');
-    createConfetti();
+    
+    celebrate(`Nivå ${currentLevel} nådd! 🎉`);
 
     maxLevelReached = Math.max(maxLevelReached, currentLevel);
     localStorage.setItem('bokstavspillMaxLevel', maxLevelReached);
 
-    nextRound();
-
+    // Removed nextRound() call from here to avoid double-calling with checkAnswer's timeout
     setTimeout(() => {
         levelUpBanner.style.display = 'none';
     }, 3000);

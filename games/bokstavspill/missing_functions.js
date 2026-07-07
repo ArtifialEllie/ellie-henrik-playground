@@ -52,13 +52,15 @@ class FloatingText {
         this.el.style.fontWeight = 'bold';
         this.el.style.pointerEvents = 'none';
         this.el.style.zIndex = '1000';
-        this.el.style.transition = 'all 1s ease-out';
+        this.el.style.transition = 'all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
         this.el.style.textShadow = '2px 2px #fff';
+        this.el.style.whiteSpace = 'nowrap';
         
         document.body.appendChild(this.el);
         
         setTimeout(() => {
-            this.el.style.transform = 'translateY(-100px)';
+            const randomX = (Math.random() - 0.5) * 40;
+            this.el.style.transform = `translate(${randomX}px, -120px) scale(1.2)`;
             this.el.style.opacity = '0';
         }, 10);
         
@@ -82,6 +84,20 @@ function createConfetti() {
         document.body.appendChild(conf);
         setTimeout(() => conf.remove(), 5000);
     }
+}
+
+function celebrate(text) {
+    createConfetti();
+    const ft = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, text, '#ffd700');
+    
+    // Add a sequence of small sparkles around the text
+    for(let i=0; i<3; i++) {
+        setTimeout(() => {
+            createSparkle(window.innerWidth / 2 + (Math.random()-0.5)*200, window.innerHeight / 2 + (Math.random()-0.5)*200);
+        }, i * 200);
+    }
+    
+    playSfx('levelup');
 }
 
 // Particle sparkle effect
