@@ -1729,7 +1729,7 @@ function handlePop(e, isAutoPop = false) {
         audioCtx.resume();
     }
 
-   if (!isAutoPop) {
+   if (!isAutoPop && gameActive) {
    const petDistEarly = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
     if (petDistEarly < pet.size) {
        pet.gainEnergy(1);
