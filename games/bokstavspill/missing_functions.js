@@ -16,12 +16,13 @@ function playSfx(type) {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
         osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.2); // G5
         gain.gain.setValueAtTime(0.3, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
         osc.start();
-        osc.stop(ctx.currentTime + 0.3);
+        osc.stop(ctx.currentTime + 0.4);
     } else if (type === 'wrong') {
-        osc.type = 'sawtooth';
+        osc.type = 'triangle';
         osc.frequency.setValueAtTime(220, ctx.currentTime); // A3
         osc.frequency.linearRampToValueAtTime(110, ctx.currentTime + 0.2); // A2
         gain.gain.setValueAtTime(0.2, ctx.currentTime);
@@ -29,13 +30,14 @@ function playSfx(type) {
         osc.start();
         osc.stop(ctx.currentTime + 0.3);
     } else if (type === 'levelup') {
-        osc.type = 'square';
+        osc.type = 'sine';
         osc.frequency.setValueAtTime(440, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.5);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.3);
+        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.6);
         gain.gain.setValueAtTime(0.2, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.8);
         osc.start();
-        osc.stop(ctx.currentTime + 0.6);
+        osc.stop(ctx.currentTime + 0.8);
     }
 }
 

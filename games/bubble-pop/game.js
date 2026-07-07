@@ -16,7 +16,7 @@ const questText = document.getElementById('quest-text');
 const questFill = document.getElementById('quest-progress-fill');
 
 let score = 0;
-let ellieFeedback = { correct: ["Flott!", "Wow!", "Kjempebra!", "Helt rått!", "Súper!"], pop: ["Pop!", "Plopp!", "Svisj!", "Bang!", "Knisj!"] };
+let ellieFeedback = { correct: ["Flott!", "Wow!", "Kjempebra!", "Helt rått!", "Súper!", "Kjempepop!", "Fantastisk!", "Du er en boble-mester! ✨", "Helt magisk! 🦄"], pop: ["Pop!", "Plopp!", "Svisj!", "Bang!", "Knisj!", "Svisj-pop!", "Plopp-plopp!"] };
 let totalPops = parseInt(localStorage.getItem('bubblePopTotalPops')) || 0;
 let currentQuestIndex = parseInt(localStorage.getItem('bubblePopCurrentQuest')) || 0;
 let emotionPops = parseInt(localStorage.getItem('bubblePopEmotionPops')) || 0;
@@ -880,7 +880,8 @@ class MagicalPet {
         let nextInterval = 8000;
         let nextRange = 150;
 
-        if (score >= 15000) { nextLevel = 7; nextEmoji = '🌌🐱'; nextInterval = 1500; nextRange = 500; }
+        if (score >= 25000) { nextLevel = 8; nextEmoji = '👑✨🐱'; nextInterval = 1000; nextRange = 600; }
+        else if (score >= 15000) { nextLevel = 7; nextEmoji = '🌌🐱'; nextInterval = 1500; nextRange = 500; }
         else if (score >= 10000) { nextLevel = 6; nextEmoji = '👑🐱'; nextInterval = 2000; nextRange = 400; }
         else if (score >= 5000) { nextLevel = 5; nextEmoji = '✨🌈'; nextInterval = 3000; nextRange = 300; }
         else if (score >= 3000) { nextLevel = 4; nextEmoji = '🐉'; nextInterval = 4000; nextRange = 250; }
@@ -987,14 +988,14 @@ class MagicalPet {
         const superPopRadius = 300 + (this.level * 20); // Scale radius with level!
         bubbles.forEach(b => {
                const dist = Math.hypot(this.x - b.x, this.y - b.y);
-              if (dist < superPopRadius) {
-                  createPopEffect(b.x, b.y, b.color);
-                  score += 10;
-                  totalPops++;
-                  updateQuest();
-                  b.popped = true;
-                  updateScore();
-              }
+               if (dist < superPopRadius) {
+                   createPopEffect(b.x, b.y, b.color);
+                   score += 10;
+                   totalPops++;
+                   updateQuest();
+                   b.popped = true;
+                   updateScore();
+               }
            });
     }
 
@@ -1911,9 +1912,9 @@ function handlePop(e, isAutoPop = false) {
                             score += 10;
                             floatingTexts.push(new FloatingText(bub.x, bub.y, `+10`, bub.color));
                             bub.popped = true;
+                            updateScore();
                         }
                     });
-                    triggerFrenzy();
                     poppedSpecial = true;
                 } else if (b.type === 'rainbow-portal') {
                     playPopSound(true, false);
@@ -2149,10 +2150,9 @@ function handlePop(e, isAutoPop = false) {
                         combo++;
                     }
                    createPopEffect(target.x, target.y, target.color);
-                   score += 10;
-                   floatingTexts.push(new FloatingText(target.x, target.y, `+10`, target.color));
-                   target.popped = true;
-                   totalPops++;
+                        score += 5;
+                        updateScore();
+                        updateQuest();
                    updateQuest();
                    potentialTargets.splice(targetIndex, 1);
                    popped++;
@@ -2527,10 +2527,10 @@ class Singularity {
         bubbles.forEach(b => {
             const dist = Math.hypot(this.x - b.x, this.y - b.y);
             if (dist < this.maxRadius) {
-                    createPopEffect(b.x, b.y, b.color);
-                    score += 10;
-                    b.popped = true;
-                    updateScore();
+                createPopEffect(b.x, b.y, b.color);
+                score += 10;
+                b.popped = true;
+                updateScore();
             }
         });
         createBigExplosion(this.x, this.y);
