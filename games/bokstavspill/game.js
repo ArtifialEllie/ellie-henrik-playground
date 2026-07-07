@@ -153,6 +153,7 @@ var challengeScore = 0;
 var challengeTimer = null;
 var doubleStarsActive = false;
 var achievements = JSON.parse(localStorage.getItem('bokstavspillAchievements')) || [];
+var hasHadPerfect = JSON.parse(localStorage.getItem('bokstavspillHasHadPerfect')) || false;
 
 const SHOP_ITEMS = [
     { id: 'theme_pink', name: 'Rosa Drøm 🌸', cost: 100, type: 'theme', value: '#ffcce6' },
@@ -341,6 +342,8 @@ function checkAnswer(letter, btn, event) {
         const responseTime = Date.now() - roundStartTime;
         if (responseTime < 1500 && gameMode === 'normal') {
             const perf = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, 'PERFEKT! ✨', '#ffeb3b');
+            hasHadPerfect = true;
+            localStorage.setItem('bokstavspillHasHadPerfect', hasHadPerfect);
             totalStars += doubleStarsActive ? 10 : 5;
         }
 
@@ -438,6 +441,10 @@ function updateStatus() {
 }
 
 function levelUp() {
+    if (currentLevel >= 3) {
+        speak("Du har nådd det høyeste nivået! Du er en ekte mester!");
+        return;
+    }
     currentLevel++;
     streak = 0;
     levelUpBanner.style.display = 'block';
@@ -612,8 +619,9 @@ function checkAchievements() {
         { id: 'level_2', check: () => currentLevel >= 2 },
         { id: 'level_3', check: () => currentLevel >= 3 },
         { id: 'gold_100', check: () => totalGold >= 100 },
+        { id: 'perfekt', check: () => hasHadPerfect },
     ];
-    
+
     allPossibleAchievements.forEach(ach => {
         if (!achievements.includes(ach.id) && ach.check()) {
             achievements.push(ach.id);
@@ -644,10 +652,6 @@ function updatePowerups() {
             dStarsBtn.innerText = '🌟 Dobbel Stjerner';
         }
     }
-}
-
-function checkAchievements() {
-    // Logic for unlocking/checking achievements can be expanded here
 }
 
 window.onload = initGame;

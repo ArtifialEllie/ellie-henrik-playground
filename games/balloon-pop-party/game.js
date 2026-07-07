@@ -387,11 +387,12 @@ function gameLoop() {
         }
     }
     
-    globalParticles.forEach((p, index) => {
+    for (let i = globalParticles.length - 1; i >= 0; i--) {
+        const p = globalParticles[i];
         p.update();
         p.draw();
-        if (p.life <= 0) globalParticles.splice(index, 1);
-    });
+        if (p.life <= 0) globalParticles.splice(i, 1);
+    }
 
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
         floatingTexts[i].update();
