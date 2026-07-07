@@ -623,23 +623,6 @@ function checkAchievements() {
         }
     });
 }
-        
-        // Remove a wrong option
-        const buttons = Array.from(document.querySelectorAll('.letter-btn'));
-        const wrongButtons = buttons.filter(btn => btn.innerText !== currentItem);
-        
-        if (wrongButtons.length > 0) {
-            const btnToRemove = wrongButtons[Math.floor(Math.random() * wrongButtons.length)];
-            btnToRemove.style.opacity = '0.3';
-            btnToRemove.disabled = true;
-            btnToRemove.style.pointerEvents = 'none';
-            
-            speak('Magisk hjelp! Jeg fjerner en feil bokstav!');
-            playSfx('correct');
-            createSparkle(window.innerWidth / 2, window.innerHeight / 2);
-        }
-    };
-}
 
 if (galleryBtn) {
     galleryBtn.onclick = openGallery;
