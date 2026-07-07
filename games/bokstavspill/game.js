@@ -940,11 +940,18 @@ function buyItem(id) {
 function showHint() {
     if (gameMode === 'challenge') return;
     
-    const item = levelData[currentLevel].items[currentItem];
-    if (!item) return;
+    if (!currentSelectedItem) return;
     
     const firstLetter = currentItem[0];
     speak(`Her er et hint: Det starter med ${firstLetter}!`);
+    
+    // Show emoji briefly to give a visual clue
+    resultDiv.innerText = currentSelectedItem.emoji;
+    resultDiv.classList.add('pop-in');
+    setTimeout(() => {
+        resultDiv.innerText = '';
+        resultDiv.classList.remove('pop-in');
+    }, 1500);
     
     // Briefly highlight buttons that start with that letter (if any)
     const buttons = document.querySelectorAll('.letter-btn');
