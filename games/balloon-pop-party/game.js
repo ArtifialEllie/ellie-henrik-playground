@@ -468,11 +468,10 @@ function handleInput(e) {
                 floatingTexts.push(new FloatingText(x, y, `+${Math.floor(balloon.points * multiplier)}`, balloon.color));
 
                 // Level Up Logic
-                if (score > 0 && score % 50 === 0) {
+                while (score >= currentLevel * 50) {
                     currentLevel++;
                     difficultyMultiplier += 0.15;
                     levelElement.textContent = currentLevel;
-                    // Visual feedback for level up could be added here
                 }
                 
                 if (combo > 1) {

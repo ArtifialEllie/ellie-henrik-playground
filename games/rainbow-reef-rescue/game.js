@@ -1196,3 +1196,25 @@ function buyReefItem(id) {
 function closeReefShop() {
     document.getElementById('shop-overlay').style.display = 'none';
 }
+
+function openReefCollection() {
+    const overlay = document.getElementById('collection-overlay');
+    const grid = document.getElementById('collection-grid');
+    overlay.style.display = 'flex';
+    grid.innerHTML = '';
+    REEF_SHOP_ITEMS.forEach(item => {
+        const isOwned = ownedShopItems.includes(item.id);
+        const div = document.createElement('div');
+        div.style.cssText = "background: rgba(255,255,255,0.2); padding: 15px; border-radius: 15px; border: 2px solid " + (isOwned ? "white" : "#444") + "; text-align: center; filter: " + (isOwned ? "none" : "grayscale(1)");
+        div.innerHTML = `
+            <div style="font-size: 1.2rem; font-weight: bold;">${item.name}</div>
+            <div style="font-size: 2rem;">${item.emoji || '✨'}</div>
+            <div style="font-size: 0.9rem;">${isOwned ? 'Collected! ✅' : 'Locked 🔒'}</div>
+        `;
+        grid.appendChild(div);
+    });
+}
+
+function closeReefCollection() {
+    document.getElementById('collection-overlay').style.display = 'none';
+}
