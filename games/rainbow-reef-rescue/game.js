@@ -766,7 +766,6 @@ function gameOver() {
     if (score > highscore) {
         highscore = score;
         localStorage.setItem('rainbowReefHighscore', highscore);
-        localStorage.setItem('rainbowReefHighscore', highscore);
         highscoreElement.innerText = `Best: ${highscore}`;
     }
     overlay.style.opacity = '1';
