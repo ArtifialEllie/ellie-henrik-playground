@@ -267,18 +267,23 @@ function speak(text) {
     utterance.rate = 0.8;
     utterance.pitch = 1.2; 
     window.speechSynthesis.speak(utterance);
+    updateEllieSpeech(text);
 }
 
 function speakPrompt() {
     const data = currentSelectedItem;
     let audioText = currentItem;
-    
-    if (data && data.audioHint) {
+
+    if (currentLevel === 1) {
+        audioText = "Hvilken bokstav starter dette ordet med?";
+    } else if (data && data.audioHint) {
         audioText = `Hvilken lyd er dette? ${data.audioHint}`;
+    } else if (currentLevel === 3) {
+        audioText = "Hvilket ord er dette?";
     } else {
-        audioText = `Hvilken lyd eller bokstav er dette? ${currentItem}`;
+        audioText = `Hvilken lyd eller bokstav er dette?`;
     }
-    
+
     speak(audioText);
 }
 
@@ -286,7 +291,12 @@ function nextRound() {
     resultDiv.innerText = '';
     nameDiv.innerText = '';
     letterGrid.innerHTML = '';
-    
+
+    if (currentSelectedItem) {
+        resultDiv.innerText = currentSelectedItem.emoji;
+        resultDiv.classList.add('pop-in');
+    }
+
     const pool = levelData[currentLevel].items;
     const keys = Object.keys(pool);
     
@@ -354,8 +364,10 @@ function checkAnswer(letter, btn, event) {
         powerupEnergy = Math.min(100, powerupEnergy + 15);
 
     const item = currentSelectedItem;
-    resultDiv.innerText = item ? item.emoji : '';
-    resultDiv.classList.add('pop-in');
+    // Emoji is already there from nextRound, maybe add a glow effect?
+    resultDiv.style.transform = 'scale(1.5)';
+    setTimeout(() => resultDiv.style.transform = 'scale(1)', 200);
+
     nameDiv.innerText = item ? `${currentItem} er for ${item.name}!` : '';
         
         if (!unlockedItems.includes(currentItem)) {
@@ -429,7 +441,6 @@ function updateStatus() {
     if (starsText) starsText.innerText = `Stjerner: ${totalStars} ⭐`;
     if (goldText) goldText.innerText = `Gull: ${totalGold} 💰`;
     
-    // Update powerup fill
     updatePowerups();
     const powerupFill = document.getElementById('powerup-fill');
     const powerupBtn = document.getElementById('powerup-btn');
@@ -438,6 +449,20 @@ function updateStatus() {
 
     localStorage.setItem('bokstavspillStars', totalStars);
     localStorage.setItem('bokstavspillGold', totalGold);
+}
+
+function updateEllieSpeech(text) {
+    const speech = document.getElementById('ellie-speech');
+    if (speech) {
+        speech.innerText = text;
+        speech.style.animation = 'none';
+        speech.offsetHeight; // trigger reflow
+        speech.style.animation = 'bubble-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        speech.classList.remove('hidden');
+        setTimeout(() => {
+            speech.classList.add('hidden');
+        }, 3000);
+    }
 }
 
 function levelUp() {
@@ -451,7 +476,9 @@ function levelUp() {
     speak(`Wow! Du er superflink! Nå går vi opp til nivå ${currentLevel}!`);
     playSfx('levelup');
     createConfetti();
-    
+
+    nextRound();
+
     setTimeout(() => {
         levelUpBanner.style.display = 'none';
     }, 3000);
