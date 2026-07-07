@@ -18,6 +18,7 @@ const questFill = document.getElementById('quest-progress-fill');
 let score = 0;
 let ellieFeedback = { correct: ["Flott!", "Wow!", "Kjempebra!", "Helt rått!", "Súper!"], pop: ["Pop!", "Plopp!", "Svisj!", "Bang!", "Knisj!"] };
 let totalPops = parseInt(localStorage.getItem('bubblePopTotalPops')) || 0;
+let currentQuestIndex = parseInt(localStorage.getItem('bubblePopCurrentQuest')) || 0;
 let emotionPops = parseInt(localStorage.getItem('bubblePopEmotionPops')) || 0;
 let timeLeft = 30; // Default time
 let highscore = localStorage.getItem('bubblePopHighscore') || 0;
@@ -78,68 +79,6 @@ totalGoldEl.innerText = totalGold;
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
 
-// Quests System
-let currentQuest = parseInt(localStorage.getItem('bubblePopQuest')) || 0;
-const quests = QUESTS;
-
-function updateQuest() {
-    const quest = quests[currentQuest];
-    if (!quest) {
-        questText.innerText = 'All Quests Complete! 🏆';
-        questFill.style.width = '100%';
-        questText.style.color = 'gold';
-        return;
-    }
-
-    let progress = 0;
-    if (quest.type === 'multiplier') {
-        progress = (multiplier / quest.goal) * 100;
-    } else if (quest.type === 'combo') {
-        progress = (combo / quest.goal) * 100;
-    } else if (quest.type === 'level') {
-        progress = (level / quest.goal) * 100;
-    } else if (quest.type === 'gold') {
-        progress = (totalGoldEarned / quest.goal) * 100;
-    } else if (quest.type === 'emotion') {
-        progress = (emotionPops / quest.goal) * 100;
-    } else {
-        progress = (totalPops / quest.goal) * 100;
-    }
-
-    questText.innerText = `Quest: ${quest.text}`;
-    questFill.style.width = `${Math.min(100, progress)}%`;
-
-    if (progress >= 100) {
-        completeQuest();
-    }
-}
-
-function updateTotalGold(amount) {
-    totalGold += amount;
-    localStorage.setItem('bubblePopTotalGold', totalGold);
-    totalGoldEl.innerText = totalGold;
-    if (amount > 0) {
-        totalGoldEarned += amount;
-        localStorage.setItem('bubblePopTotalGoldEarned', totalGoldEarned);
-    }
-}
-
-function completeQuest() {
-    const quest = quests[currentQuest];
-    if (!quest) return;
-
-    score += quest.reward;
-    updateTotalGold(quest.rewardGold);
-    
-    floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, `QUEST COMPLETE! +${quest.reward} 🌟`, 'gold'));
-    createParticles(canvasWidth / 2, canvasHeight / 2, 'gold', 20);
-    playSound(880, 'sine', 0.3);
-    
-    currentQuest++;
-    localStorage.setItem('bubblePopQuest', currentQuest);
-    updateQuest();
-    updateScore();
-}
 
 function createParticles(x, y, color, count) {
     for (let i = 0; i < count; i++) {
@@ -1044,12 +983,14 @@ class MagicalPet {
         const superPopRadius = 300 + (this.level * 20); // Scale radius with level!
         bubbles.forEach(b => {
                const dist = Math.hypot(this.x - b.x, this.y - b.y);
-               if (dist < superPopRadius) {
-                    createPopEffect(b.x, b.y, b.color);
-                    score += 10;
-                    b.popped = true;
-                    updateScore();
-               }
+              if (dist < superPopRadius) {
+                  createPopEffect(b.x, b.y, b.color);
+                  score += 10;
+                  totalPops++;
+                  updateQuest();
+                  b.popped = true;
+                  updateScore();
+              }
            });
     }
 
@@ -1670,6 +1611,38 @@ function resetCombo() {
         combo = 0;
     }
     updateCombo();
+}
+
+function updateQuest() {
+    if (currentQuestIndex >= QUESTS.length) {
+        questText.innerText = "All Quests Completed! 🏆";
+        questFill.style.width = '100%';
+        return;
+    }
+
+    const quest = QUESTS[currentQuestIndex];
+    let progress = 0;
+
+    if (quest.type === 'multiplier') progress = multiplier;
+    else if (quest.type === 'combo') progress = combo;
+    else if (quest.type === 'level') progress = level;
+    else if (quest.type === 'gold') progress = totalGold;
+    else if (quest.type === 'emotion') progress = emotionPops;
+    else progress = totalPops;
+
+    const percent = Math.min(100, (progress / quest.goal) * 100);
+    questText.innerText = `Quest: ${quest.text} (${Math.floor(progress)}/${quest.goal})`;
+    questFill.style.width = `${percent}%`;
+
+    if (progress >= quest.goal) {
+        score += quest.reward;
+        updateTotalGold(quest.rewardGold);
+        showFloatingText(`QUEST COMPLETE! +${quest.reward} pts ✨`, canvasWidth / 2, canvasHeight / 2, 'gold');
+        currentQuestIndex++;
+        localStorage.setItem('bubblePopCurrentQuest', currentQuestIndex);
+        updateScore();
+        updateQuest();
+    }
 }
 
 function updateCombo() {

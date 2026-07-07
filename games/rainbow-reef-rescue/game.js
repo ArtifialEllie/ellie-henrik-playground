@@ -23,9 +23,20 @@ let frenzyTimer = 0; // Frenzy mode grants invincibility and speed
 let combo = 0;
 let comboTimer = 0;
 let eventTimer = 0;
+let totalPearls = parseInt(localStorage.getItem('rainbowReefTotalPearls')) || 0;
 let currentEvent = 'NONE';
 let tideX = 0;
 let tideY = 0;
+const REEF_SHOP_ITEMS = [
+    { id: 'gold_fish', name: 'Golden Friend 🐠', cost: 500, type: 'companion', emoji: '🐠', color: '#FFD700', speedBoost: 1.2 },
+    { id: 'ruby_fish', name: 'Ruby Friend 🐟', cost: 1000, type: 'companion', emoji: '🐟', color: '#FF0000', speedBoost: 1.5 },
+    { id: 'diamond_fish', name: 'Diamond Friend 🐬', cost: 2500, type: 'companion', emoji: '🐬', color: '#B9F2FF', speedBoost: 2.0 },
+    { id: 'shield_start', name: 'Starter Shield 🛡️', cost: 200, type: 'permanent', effect: 'shield' },
+    { id: 'magnet_start', name: 'Starter Magnet 🧲', cost: 300, type: 'permanent', effect: 'magnet' },
+    { id: 'speed_start', name: 'Speed Fin ⚡', cost: 400, type: 'permanent', effect: 'speed' },
+];
+let ownedShopItems = JSON.parse(localStorage.getItem('rainbowReefOwnedItems')) || [];
+
 let lastBossTriggerCount = 0;
 let bossActive = false;
 let boss = null;
@@ -113,6 +124,7 @@ function triggerShake(amount) {
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 const audioCtx = new AudioCtx();
 highscoreElement.innerText = `Best: ${highscore}`;
+localStorage.setItem('rainbowReefTotalPearls', totalPearls);
 function playSound(freq, type, duration, volume = 0.1) {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
@@ -304,6 +316,8 @@ class Companion {
                 score += nearest.isGolden ? 50 : 10;
                 scoreElement.innerText = `Pearls: ${score}`;
                 playSound(880, 'sine', 0.1);
+                totalPearls += nearest.isGolden ? 50 : 10;
+                localStorage.setItem('rainbowReefTotalPearls', totalPearls);
                 pearls.splice(index, 1);
             }
         }
@@ -1104,4 +1118,67 @@ function togglePause() {
     if (!isPaused) {
         requestAnimationFrame(gameLoop);
     }
+}
+
+function openReefShop() {
+    const shopOverlay = document.getElementById('shop-overlay');
+    const pearlsDisplay = document.getElementById('total-pearls-display');
+    const shopItemsContainer = document.getElementById('shop-items');
+    
+    shopOverlay.style.display = 'flex';
+    pearlsDisplay.innerText = `Total Pearls: ${totalPearls} 🐚`;
+    shopItemsContainer.innerHTML = '';
+    
+    REEF_SHOP_ITEMS.forEach(item => {
+        const div = document.createElement('div');
+        div.style.cssText = 'background: rgba(255,255,255,0.2); padding: 15px; border-radius: 15px; border: 2px solid white; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;';
+        div.innerHTML = `
+            <div style="font-size: 1.2rem; font-weight: bold;">${item.name}</div>
+            <div style="font-size: 2rem;">${item.emoji || '✨'}</div>
+            <button class="shop-buy-btn" data-id="${item.id}" style="padding: 5px 15px; border-radius: 10px; border: none; background: #ffeb3b; color: #ff4081; cursor: pointer; font-weight: bold;">${item.cost} 🐚</button>
+        `;
+        shopItemsContainer.appendChild(div);
+    });
+    
+    // Add event listeners to buttons
+    document.querySelectorAll('.shop-buy-btn').forEach(btn => {
+        btn.onclick = () => buyReefItem(btn.dataset.id);
+    });
+}
+
+function buyReefItem(id) {
+    const item = REEF_SHOP_ITEMS.find(i => i.id === id);
+    if (!item) return;
+    
+    if (totalPearls >= item.cost) {
+        totalPearls -= item.cost;
+        localStorage.setItem('rainbowReefTotalPearls', totalPearls);
+        ownedShopItems.push(id);
+        localStorage.setItem('rainbowReefOwnedItems', JSON.stringify(ownedShopItems));
+        
+        if (item.type === 'companion') {
+            companion = new Companion();
+            companion.emoji = item.emoji;
+            companion.color = item.color;
+            player.baseSpeed *= item.speedBoost;
+            player.speed = player.baseSpeed;
+        } else if (item.type === 'permanent') {
+            if (item.effect === 'shield') playerStatus.shield = 1;
+            if (item.effect === 'magnet') player.magnetRange += 50;
+            if (item.effect === 'speed') {
+                player.baseSpeed += 1;
+                player.speed = player.baseSpeed;
+            }
+        }
+        
+        showFloatingText("Bought " + item.name + "! ✨", canvas.width / 2, canvas.height / 2);
+        playSound(600, 'sine', 0.2);
+        openReefShop(); // Refresh display
+    } else {
+        showFloatingText("Not enough pearls! 🐚", canvas.width / 2, canvas.height / 2);
+    }
+}
+
+function closeReefShop() {
+    document.getElementById('shop-overlay').style.display = 'none';
 }

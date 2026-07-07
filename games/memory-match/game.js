@@ -954,11 +954,12 @@ function togglePause() {
 }
 
 function openGallery() {
-    const overlay = document.createElement('div');
-    overlay.className = 'gallery-overlay';
-    overlay.style.display = 'flex';
-
-    const container = document.createElement('div');
+   const overlay = document.createElement('div');
+   overlay.className = 'gallery-overlay';
+   overlay.id = 'gallery-overlay';
+   overlay.style.display = 'flex';
+   
+   const container = document.createElement('div');
     container.className = 'gallery-container';
     
     const title = document.createElement('h2');

@@ -151,6 +151,8 @@ var bonusRoundTimer = null;
 var gameMode = 'normal'; // 'normal' or 'challenge'
 var challengeScore = 0;
 var challengeTimer = null;
+var doubleStarsActive = false;
+var achievements = JSON.parse(localStorage.getItem('bokstavspillAchievements')) || [];
 
 const SHOP_ITEMS = [
     { id: 'theme_pink', name: 'Rosa Drøm 🌸', cost: 100, type: 'theme', value: '#ffcce6' },
@@ -221,6 +223,9 @@ function initGame() {
             badgesContainer.appendChild(badge);
         });
     }
+
+    const savedAchievements = JSON.parse(localStorage.getItem('bokstavspillAchievements')) || [];
+    achievements = savedAchievements;
 
     if (typeof updateQuest === 'function') updateQuest();
     updateGallery();
@@ -325,6 +330,10 @@ function checkAnswer(letter, btn, event) {
             totalStars += comboCount * 2;
         }
 
+        if (doubleStarsActive) {
+            totalStars += (comboCount * 2);
+        }
+
         if (streak > 0 && streak % 10 === 0 && !isBonusRound && gameMode === 'normal') {
             startBonusRound();
         }
@@ -332,10 +341,11 @@ function checkAnswer(letter, btn, event) {
         const responseTime = Date.now() - roundStartTime;
         if (responseTime < 1500 && gameMode === 'normal') {
             const perf = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, 'PERFEKT! ✨', '#ffeb3b');
-            totalStars += 5;
+            totalStars += doubleStarsActive ? 10 : 5;
         }
 
-        totalStars += isBonusRound ? 20 : 10;
+        let baseStars = isBonusRound ? 20 : 10;
+        totalStars += doubleStarsActive ? baseStars * 2 : baseStars;
         
         // Increase powerup energy
         powerupEnergy = Math.min(100, powerupEnergy + 15);
@@ -354,12 +364,14 @@ function checkAnswer(letter, btn, event) {
         playSfx('correct');
         createSparkle(event.clientX, event.clientY);
         
-        updateStatus();
         if (typeof updateQuest === 'function') updateQuest();
+        updateStatus();
         
         if(gameMode === 'challenge') {
             challengeScore++;
         }
+
+        checkAchievements();
 
         if (streak >= 10) {
             document.getElementById('game-container').classList.add('fever-mode');
@@ -385,7 +397,7 @@ function checkAnswer(letter, btn, event) {
         powerupEnergy = Math.max(0, powerupEnergy - 5);
         playSfx('wrong');
         updateStatus();
-        speak(` nesten rett! Prøv igjen!`);
+        speak(`Nesten rett! Prøv igjen!`);
         if(gameMode === 'challenge') {
             // In Zen mode, maybe just a small time penalty instead of endChallenge?
             // For now, let's keep it simple and just NOT end the challenge.
@@ -415,6 +427,7 @@ function updateStatus() {
     if (goldText) goldText.innerText = `Gull: ${totalGold} 💰`;
     
     // Update powerup fill
+    updatePowerups();
     const powerupFill = document.getElementById('powerup-fill');
     const powerupBtn = document.getElementById('powerup-btn');
     if (powerupFill) powerupFill.style.width = `${powerupEnergy}%`;
@@ -486,6 +499,16 @@ if (hintBtn) {
     hintBtn.onclick = showHint;
 }
 
+if (document.getElementById('achievements-btn')) {
+    document.getElementById('achievements-btn').onclick = openAchievements;
+}
+
+if (document.getElementById('close-achievements-btn')) {
+    document.getElementById('close-achievements-btn').onclick = () => {
+        document.getElementById('achievements-overlay').style.display = 'none';
+    };
+}
+
 if (challengeRestartBtn) {
     challengeRestartBtn.onclick = () => {
         challengeEndScreen.style.display = 'none';
@@ -512,6 +535,95 @@ if (powerupBtn) {
         powerupEnergy = 0;
         updateStatus();
         
+        // Special case for double stars if they want to use this btn for that too? 
+        // No, they have a separate double-stars-btn.
+        // Let's implement the double stars button separately.
+        
+        // Remove a wrong option
+        const buttons = Array.from(document.querySelectorAll('.letter-btn'));
+        const wrongButtons = buttons.filter(btn => btn.innerText !== currentItem);
+        
+        if (wrongButtons.length > 0) {
+            const btnToRemove = wrongButtons[Math.floor(Math.random() * wrongButtons.length)];
+            btnToRemove.style.opacity = '0.3';
+            btnToRemove.disabled = true;
+            btnToRemove.style.pointerEvents = 'none';
+            
+            speak('Magisk hjelp! Jeg fjerner en feil bokstav!');
+            playSfx('correct');
+            createSparkle(window.innerWidth / 2, window.innerHeight / 2);
+        }
+    };
+}
+
+const dStarsBtn = document.getElementById('double-stars-btn');
+if (dStarsBtn) {
+    dStarsBtn.onclick = () => {
+        if (powerupEnergy < 50) return;
+        
+        powerupEnergy -= 50;
+        doubleStarsActive = true;
+        updateStatus();
+        
+        speak('Dobbelte stjerner aktivert! Kjør på!');
+        playSfx('levelup');
+        
+        setTimeout(() => {
+            doubleStarsActive = false;
+            updateStatus();
+            speak('Dobbelstjerne-bonusen er over.');
+        }, 15000);
+    };
+}
+
+function openAchievements() {
+    const grid = document.getElementById('achievements-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    
+    const allPossibleAchievements = [
+        { id: 'first_star', text: 'Første stjerne! ⭐', icon: '🌟', check: () => totalStars >= 1 },
+        { id: 'streak_5', text: 'Streak på 5! 🔥', icon: '🔥', check: () => streak >= 5 },
+        { id: 'collector_10', text: 'Samler (10 ord)! 📚', icon: '📚', check: () => unlockedItems.length >= 10 },
+        { id: 'level_2', text: 'Nivå 2 nådd! 🌈', icon: '🌈', check: () => currentLevel >= 2 },
+        { id: 'level_3', text: 'Mester (Nivå 3)! 🏆', icon: '🏆', check: () => currentLevel >= 3 },
+        { id: 'gold_100', text: 'Gullgraver (100 gull)! 💰', icon: '💰', check: () => totalGold >= 100 },
+        { id: 'perfekt', text: 'Perfekt timing! ✨', icon: '✨', check: () => true }, // This one needs a flag
+    ];
+    
+    // Note: 'perfekt' needs to be handled by setting a flag in the game logic
+    
+    allPossibleAchievements.forEach(ach => {
+        const div = document.createElement('div');
+        div.className = 'collection-item' + (achievements.includes(ach.id) ? ' unlocked' : '');
+        div.style.cssText = 'display: flex; flex-direction: column; align-items: center; margin: 10px; padding: 10px; background: white; border-radius: 15px; border: 2px solid #ff69b4; width: 120px; text-align: center; font-size: 0.8rem;';
+        div.innerHTML = `<span style="font-size: 2rem;">${ach.icon}</span><span>${ach.text}</span>`;
+        grid.appendChild(div);
+    });
+    
+    document.getElementById('achievements-overlay').style.display = 'flex';
+}
+
+function checkAchievements() {
+    const allPossibleAchievements = [
+        { id: 'first_star', check: () => totalStars >= 1 },
+        { id: 'streak_5', check: () => streak >= 5 },
+        { id: 'collector_10', check: () => unlockedItems.length >= 10 },
+        { id: 'level_2', check: () => currentLevel >= 2 },
+        { id: 'level_3', check: () => currentLevel >= 3 },
+        { id: 'gold_100', check: () => totalGold >= 100 },
+    ];
+    
+    allPossibleAchievements.forEach(ach => {
+        if (!achievements.includes(ach.id) && ach.check()) {
+            achievements.push(ach.id);
+            localStorage.setItem('bokstavspillAchievements', JSON.stringify(achievements));
+            const ft = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `NY MERITT! 🏆`, '#ffd700');
+            playSfx('levelup');
+        }
+    });
+}
+        
         // Remove a wrong option
         const buttons = Array.from(document.querySelectorAll('.letter-btn'));
         const wrongButtons = buttons.filter(btn => btn.innerText !== currentItem);
@@ -537,33 +649,27 @@ if (explorerBtn) {
     explorerBtn.onclick = openExplorer;
 }
 
-if (document.getElementById('close-gallery-btn')) {
-    document.getElementById('close-gallery-btn').onclick = () => collectionOverlay.style.display = 'none';
+function updatePowerups() {
+    const dStarsBtn = document.getElementById('double-stars-btn');
+    if (dStarsBtn) {
+        dStarsBtn.disabled = powerupEnergy < 50;
+        if (doubleStarsActive) {
+            dStarsBtn.style.backgroundColor = '#ffeb3b';
+            dStarsBtn.innerText = '🌟 AKTIV!';
+        } else {
+            dStarsBtn.style.backgroundColor = '';
+            dStarsBtn.innerText = '🌟 Dobbel Stjerner';
+        }
+    }
 }
 
-if (document.getElementById('close-explorer-btn')) {
-    document.getElementById('close-explorer-btn').onclick = () => explorerOverlay.style.display = 'none';
+function checkAchievements() {
+    // Logic for unlocking/checking achievements can be expanded here
 }
 
 window.onload = initGame;
 
-function createBackgroundBubbles() {
-    setInterval(() => {
-        const bubble = document.createElement('div');
-        bubble.className = 'bg-bubble';
-        const size = Math.random() * 60 + 20 + 'px';
-        bubble.style.width = size;
-        bubble.style.height = size;
-        bubble.style.left = Math.random() * 100 + 'vw';
-        bubble.style.animationDuration = Math.random() * 10 + 10 + 's';
-        bubble.style.opacity = Math.random() * 0.5;
-        document.body.appendChild(bubble);
-        
-        setTimeout(() => {
-            bubble.remove();
-        }, 20000);
-    }, 1000);
-}
+
 
 function startChallenge() {
     gameMode = 'challenge';
@@ -706,6 +812,8 @@ function startDailyChallenge() {
             endChallenge();
         }
     }, 1000);
+
+    nextRound();
 }
 
 function openShop() {

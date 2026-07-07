@@ -57,6 +57,7 @@ function completeQuest() {
     totalStars += quest.reward;
     if (typeof totalGold !== 'undefined') {
         totalGold += quest.rewardGold;
+        localStorage.setItem('bokstavspillStars', totalStars);
         localStorage.setItem('bokstavspillGold', totalGold);
     }
     

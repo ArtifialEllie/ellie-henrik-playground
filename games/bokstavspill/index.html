@@ -18,6 +18,7 @@
         <button id="gallery-btn" style="font-size: 1.5rem; padding: 10px 30px; border-radius: 30px; border: none; background: #fff; color: #ff69b4; cursor: pointer; margin-top: 20px; box-shadow: 0 5px 0 #ddd;">Min Samling 🦄</button>
         <button id="explorer-btn" style="font-size: 1.5rem; padding: 10px 30px; border-radius: 30px; border: none; background: #b2e2f2; color: #ff69b4; cursor: pointer; margin-top: 20px; box-shadow: 0 5px 0 #ddd;">Lyd-utforsker 🔍</button>
         <button id="shop-btn" style="font-size: 1.5rem; padding: 10px 30px; border-radius: 30px; border: none; background: #ffccf9; color: #ff69b4; cursor: pointer; margin-top: 20px; box-shadow: 0 5px 0 #ddd;">Ellies Butikk 🛍️</button>
+        <button id="achievements-btn" style="font-size: 1.5rem; padding: 10px 30px; border-radius: 30px; border: none; background: #ffd700; color: #ff69b4; cursor: pointer; margin-top: 20px; box-shadow: 0 5px 0 #ddd;">Mine Meritter 🏆</button>
         <div style="margin-top: 20px; font-size: 1.2rem;"><input type="checkbox" id="zen-mode"> Zen Mode 🌸 (Lær i ditt eget tempo!)</div>
     </div>
 
@@ -67,13 +68,14 @@
             <button class="repeat-btn" onclick="speakPrompt()">🔊</button>
             <button id="hint-btn" class="hint-btn">💡 Hint</button>
             <div id="powerup-container" style="display: flex; align-items: center; gap: 10px; margin-left: 10px;">
-                <button id="powerup-btn" class="powerup-btn" disabled>✨ Magisk Hjelp</button>
-                <div class="progress-container" style="width: 60px; height: 12px; margin: 0; border: 2px solid #ff69b4;">
-                    <div id="powerup-fill" class="progress-bar" style="width: 0%; background: linear-gradient(to right, #ffeb3b, #ff69b4);"></div>
-                </div>
-            </div>
+        <button id="powerup-btn" class="powerup-btn" disabled>✨ Magisk Hjelp</button>
+        <div class="progress-container" style="width: 60px; height: 12px; margin: 0; border: 2px solid #ff69b4;">
+            <div id="powerup-fill" class="progress-bar" style="width: 0%; background: linear-gradient(to right, #ffeb3b, #ff69b4);"></div>
         </div>
-        <div id="prompt">Hvilken lyd hører du?</div>
+        <button id="double-stars-btn" class="powerup-btn" style="margin-left: 10px;" disabled>🌟 Dobbel Stjerner</button>
+    </div>
+</div>
+<div id="prompt">Hvilken lyd hører du?</div>
         
         <div id="letter-grid"></div>
 
@@ -103,6 +105,12 @@
     <div id="explorer-overlay" class="collection-overlay" style="display:none;">
         <button id="close-explorer-btn" class="close-btn">✖</button>
         <div id="explorer-grid" class="collection-container"></div>
+    </div>
+
+    <div id="achievements-overlay" class="collection-overlay" style="display:none;">
+        <button id="close-achievements-btn" class="close-btn">✖</button>
+        <div style="font-size: 2rem; font-weight: bold; color: #ff69b4; margin-bottom: 20px;">Mine Meritter 🏆</div>
+        <div id="achievements-grid" class="collection-container"></div>
     </div>
 
     <script src="missing_functions.js"></script>
