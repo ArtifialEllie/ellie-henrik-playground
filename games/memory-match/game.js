@@ -416,41 +416,41 @@ function checkMatch() {
     const [card1, card2] = flippedCards;
     const isMatch = card1.dataset.emoji === card2.dataset.emoji;
  
-   if (isMatch) {
-       playSound(880, 'sine', 0.1);
-       if (card1.dataset.emoji === '🌈') {
-           // Rainbow Match! Pop all currently unmatched cards briefly
-           playSound(1000, 'sine', 0.4);
-           createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 'gold');
-           showFloatingText("RAINBOW MAGIC! 🌈✨", window.innerWidth / 2, window.innerHeight / 2);
-           
-           // Rainbow Match Power! Huge combo boost, a peek, and festive particles! ✨
-           combo += 5;
-           peeksLeft++;
-           updatePeekButton();
-           createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 30, 'star');
-       }
-       
-       const matchCelebrations = ["Yippie! Et parse! ✨", "Fantastisk! 🌸", "Du er superflink! 🌟", "Wow! For et treff! 💖", "Helt rått! 🚀"];
-       const matchSounds = [523.25, 659.25, 783.99, 1046.50];
-       updateEllieSpeech(matchCelebrations[Math.floor(Math.random() * matchCelebrations.length)]);
-       
-       handleMatch();
-       disableCards();
-       playSound(matchSounds[Math.floor(Math.random() * matchSounds.length)], 'sine', 0.2);
-       matchHistory.push([...flippedCards]);
-   } else {
-       combo = 0;
-       updateComboBar();
-       unflipCards();
-       
-       // Small penalty for wrong match: shake the cards
-       flippedCards.forEach(card => {
-           card.classList.add('shake');
-           setTimeout(() => card.classList.remove('shake'), 400);
-       });
-       updateEllieSpeech("Nesten! Prøv igjen! 🌸");
-   }
+    if (isMatch) {
+        playSound(880, 'sine', 0.1);
+        if (card1.dataset.emoji === '🌈') {
+            // Rainbow Match! Pop all currently unmatched cards briefly
+            playSound(1000, 'sine', 0.4);
+            createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 'gold');
+            showFloatingText("RAINBOW MAGIC! 🌈✨", window.innerWidth / 2, window.innerHeight / 2);
+            
+            // Rainbow Match Power! Huge combo boost, a peek, and festive particles! ✨
+            combo += 5;
+            peeksLeft++;
+            updatePeekButton();
+            createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 30, 'star');
+        }
+        
+        const matchCelebrations = ["Yippie! Et parse! ✨", "Fantastisk! 🌸", "Du er superflink! 🌟", "Wow! For et treff! 💖", "Helt rått! 🚀"];
+        const matchSounds = [523.25, 659.25, 783.99, 1046.50];
+        updateEllieSpeech(matchCelebrations[Math.floor(Math.random() * matchCelebrations.length)]);
+        
+        handleMatch();
+        disableCards();
+        playSound(matchSounds[Math.floor(Math.random() * matchSounds.length)], 'sine', 0.2);
+        matchHistory.push([...flippedCards]);
+    } else {
+        combo = 0;
+        updateComboBar();
+        unflipCards();
+        
+        // Small penalty for wrong match: shake the cards
+        flippedCards.forEach(card => {
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 400);
+        });
+        updateEllieSpeech("Nesten! Prøv igjen! 🌸");
+    }
 }
 
 function handleMatch() {

@@ -3,41 +3,43 @@
  * These provide visual and auditory feedback to make the game feel "bubbly" and alive.
  */
 
+// Singleton AudioContext to avoid memory leaks and browser warnings
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
 // Simple sound effects using the Web Audio API or SpeechSynthesis
 function playSfx(type) {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(audioCtx.destination);
 
     if (type === 'correct') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
-        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.1); // E5
-        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.2); // G5
-        gain.gain.setValueAtTime(0.3, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+        osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+        osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
         osc.start();
-        osc.stop(ctx.currentTime + 0.4);
+        osc.stop(audioCtx.currentTime + 0.4);
     } else if (type === 'wrong') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(220, ctx.currentTime); // A3
-        osc.frequency.linearRampToValueAtTime(110, ctx.currentTime + 0.2); // A2
-        gain.gain.setValueAtTime(0.2, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+        osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.2); // A2
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
         osc.start();
-        osc.stop(ctx.currentTime + 0.3);
+        osc.stop(audioCtx.currentTime + 0.3);
     } else if (type === 'levelup') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(440, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.3);
-        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.6);
-        gain.gain.setValueAtTime(0.2, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.8);
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.3);
+        osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.6);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
         osc.start();
-        osc.stop(ctx.currentTime + 0.8);
+        osc.stop(audioCtx.currentTime + 0.8);
     }
 }
 
@@ -103,15 +105,11 @@ function celebrate(text) {
 }
 
 // Particle sparkle effect
-const floatingTexts = [];
-
 function createSparkle(x, y) {
     for (let i = 0; i < 10; i++) {
         const sparkle = document.createElement('div');
         sparkle.className = 'magic-sparkle';
         sparkle.innerText = '✨';
-        sparkle.style.left = `${x}px`;
-        sparkle.style.top = `${y}px`;
         sparkle.style.left = `${x + (Math.random() - 0.5) * 100}px`;
         sparkle.style.top = `${y + (Math.random() - 0.5) * 100}px`;
         document.body.appendChild(sparkle);
