@@ -265,12 +265,19 @@ const SHOP_ITEMS = [
    { id: 'theme_rainbow', name: 'Regnbue-drøm 🌈', cost: 800, type: 'theme', value: 'linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1)' },
    { id: 'theme_night', name: 'Stjernenatt 🌌', cost: 800, type: 'theme', value: 'linear-gradient(135deg, #2c3e50, #4ca1af)' },
    { id: 'theme_sunset', name: 'Solnedgang 🌅', cost: 800, type: 'theme', value: 'linear-gradient(to right, #ff5f6d, #ffc371)' },
+   { id: 'theme_ocean', name: 'Hav-dybde 🌊', cost: 800, type: 'theme', value: 'linear-gradient(to bottom, #1e3c72, #2a5298)' },
+   { id: 'theme_forest', name: 'Magi-skog 🌲', cost: 800, type: 'theme', value: 'linear-gradient(to bottom, #134e5e, #71b280)' },
+   { id: 'theme_candy', name: 'Sukkerspinn 🍭', cost: 1000, type: 'theme', value: 'linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%)' },
    { id: 'crown_sticker', name: 'Krone-klistremerke 👑', cost: 200, type: 'sticker', value: '👑' },
    { id: 'unicorn_sticker', name: 'Enhjørning-merke 🦄', cost: 250, type: 'sticker', value: '🦄' },
    { id: 'star_sticker', name: 'Superstjerne-merke ⭐', cost: 250, type: 'sticker', value: '⭐' },
    { id: 'heart_sticker', name: 'Kjærlighets-merke ❤️', cost: 250, type: 'sticker', value: '❤️' },
    { id: 'dragon_sticker', name: 'Drage-merke 🐉', cost: 300, type: 'sticker', value: '🐉' },
    { id: 'rocket_sticker', name: 'Rakett-merke 🚀', cost: 300, type: 'sticker', value: '🚀' },
+   { id: 'butterfly_sticker', name: 'Sommerfugl-merke 🦋', cost: 200, type: 'sticker', value: '🦋' },
+   { id: 'rainbow_sticker', name: 'Regnbue-merke 🌈', cost: 300, type: 'sticker', value: '🌈' },
+   { id: 'diamond_sticker', name: 'Diamant-merke 💎', cost: 500, type: 'sticker', value: '💎' },
+   { id: 'magic_wand_sticker', name: 'Tryllestav-merke 🪄', cost: 400, type: 'sticker', value: '🪄' },
 ];
 
 // --- DOM Elements ---
@@ -1125,15 +1132,41 @@ function showHint() {
     setTimeout(() => {
         resultDiv.innerText = '';
         resultDiv.classList.remove('pop-in');
-    }, 1500);
-    
-    // Briefly highlight buttons that start with that letter (if any)
-    const buttons = document.querySelectorAll('.letter-btn');
-    buttons.forEach(btn => {
-        if (btn.innerText.startsWith(firstLetter)) {
-            btn.style.border = '3px solid #ffeb3b';
-            setTimeout(() => btn.style.border = '', 1000);
-        }
     });
+}
+
+function startBossFight() {
+    bossActive = true;
+    bossHealth = bossMaxHealth;
+    const bossBanner = document.getElementById('boss-banner');
+    if (bossBanner) bossBanner.style.display = 'block';
+    
+    updateBossUI();
+    speak("Å nei! Lyd-Løven har dukket opp! Kan du beseire den med riktige svar?");
+    playSfx('wrong'); // Use a dramatic sound
+}
+
+function updateBossUI() {
+    const hpDisplay = document.getElementById('boss-hp');
+    if (hpDisplay) {
+        hpDisplay.innerText = '❤️'.repeat(bossHealth) + '🖤'.repeat(bossMaxHealth - bossHealth);
+    }
+}
+
+function defeatBoss() {
+    bossActive = false;
+    const bossBanner = document.getElementById('boss-banner');
+    if (bossBanner) bossBanner.style.display = 'none';
+    
+    const rewardStars = 500;
+    const rewardGold = 1000;
+    totalStars += rewardStars;
+    totalGold += rewardGold;
+    updateStatus();
+    
+    speak(`Hurra! Du beseiret Lyd-Løven! Du fikk ${rewardStars} stjerner og ${rewardGold} gull!`);
+    celebrate(`Lyd-Løven er beseiret! 🦁🏆`);
+    createConfetti();
+    playSfx('levelup');
 }
 
