@@ -124,6 +124,20 @@ function playPopSound(isGold = false, isStinky = false, popColor = null) {
         playSound(freq, 'sine', 0.15);
     }
 }
+function screenShake(duration = 500, intensity = 5) {
+    const start = Date.now();
+    const shakeInterval = setInterval(() => {
+        const elapsed = Date.now() - start;
+        if (elapsed > duration) {
+            clearInterval(shakeInterval);
+            canvas.style.transform = 'translate(0, 0)';
+            return;
+        }
+        const x = (Math.random() - 0.5) * intensity;
+        const y = (Math.random() - 0.5) * intensity;
+        canvas.style.transform = `translate(${x}px, ${y}px)`;
+    }, 16);
+}
 
 const skins = SKINS;
 
@@ -981,6 +995,7 @@ class MagicalPet {
         playSound(1200, 'sine', 0.3);
         playSound(800, 'sine', 0.3);
         setTimeout(() => playSound(1200, 'sine', 0.3), 100);
+        screenShake(300, 10);
         
         createBigExplosion(this.x, this.y);
         triggerShockwave(this.x, this.y, 'gold'); // Add a gold shockwave!
@@ -1831,9 +1846,10 @@ function handlePop(e, isAutoPop = false) {
                         pet.gainFriendship(10);
                     }
                     floatingTexts.push(new FloatingText(b.x, b.y, `MYSTERY BOX: ${outcome.text}`, outcome.color));
-                    outcome.action();
-                    createBigExplosion(b.x, b.y);
-                    createPopEffect(b.x, b.y, outcome.color);
+        outcome.action();
+        createBigExplosion(b.x, b.y);
+        screenShake(200, 5);
+        createPopEffect(b.x, b.y, outcome.color);
                     triggerFrenzy();
                     poppedSpecial = true;
                 } else if (b.type === 'golden-ticket') {
@@ -1861,9 +1877,10 @@ function handlePop(e, isAutoPop = false) {
                     const wish = wishes[Math.floor(Math.random() * wishes.length)];
                     score += wish.bonus;
                     floatingTexts.push(new FloatingText(b.x, b.y, `ELLIE'S WISH: ${wish.text}`, 'magenta'));
-                    wish.action();
-                    createBigExplosion(b.x, b.y);
-                    createPopEffect(b.x, b.y, 'magenta');
+        wish.action();
+        createBigExplosion(b.x, b.y);
+        screenShake(200, 5);
+        createPopEffect(b.x, b.y, 'magenta');
                     triggerFrenzy();
                     poppedSpecial = true;
                 } else if (b.type === 'magic-wand') {
@@ -1996,8 +2013,9 @@ function handlePop(e, isAutoPop = false) {
                    }
                });
                 
-                triggerFrenzy();
-                createBigExplosion(b.x, b.y);
+        triggerFrenzy();
+        createBigExplosion(b.x, b.y);
+        screenShake(400, 15);
                 document.getElementById('mega-pop-alert').style.display = 'block';
                 setTimeout(() => {
                document.getElementById('mega-pop-alert').style.display = 'none';
