@@ -1729,7 +1729,7 @@ function handlePop(e, isAutoPop = false) {
         audioCtx.resume();
     }
 
-   if (!isAutoPop && gameActive) {
+   if (!isAutoPop) {
    const petDistEarly = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
     if (petDistEarly < pet.size) {
        pet.gainEnergy(1);
@@ -2149,13 +2149,13 @@ function handlePop(e, isAutoPop = false) {
                     if (target.type !== 'bomb' && target.type !== 'stinky') {
                         combo++;
                     }
-                   createPopEffect(target.x, target.y, target.color);
-                        score += 5;
-                        updateScore();
-                        updateQuest();
-                   updateQuest();
-                   potentialTargets.splice(targetIndex, 1);
-                   popped++;
+                    createPopEffect(target.x, target.y, target.color);
+                    score += 5;
+                    updateScore();
+                    updateQuest();
+                    target.popped = true;
+                    potentialTargets.splice(targetIndex, 1);
+                    popped++;
                }
            } else if (b.type === 'pet-treat') {
               playPopSound(true, false);

@@ -61,7 +61,7 @@ function completeQuest() {
         localStorage.setItem('bokstavspillGold', totalGold);
     }
     
-    floatingTexts.push(new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `OPPDRAG FULLFØRT! +${quest.reward} ⭐`, '#ff69b4'));
+        new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `OPPDRAG FULLFØRT! +${quest.reward} ⭐`, '#ff69b4');
     playSfx('correct');
     
     currentQuest++;

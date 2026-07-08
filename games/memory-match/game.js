@@ -126,6 +126,7 @@ let matches = 0;
     let peeksLeft = 1;
     let hintsLeft = 1;
     let shufflesLeft = 1;
+    let stardustsLeft = 1;
     let freezesLeft = 1;
     let warpsLeft = 1;
     let moveLimit = 0;
@@ -234,6 +235,7 @@ function initGame() {
     updateHintButton();
     updateShuffleButton();
     updateFreezeButton();
+    updateStardustButton();
     updateWarpButton();
     
     document.getElementById('total-pairs').textContent = config.emojis.length;
@@ -498,6 +500,36 @@ function updateComboBar() {
     bar.style.width = percentage + '%';
 }
 
+function createParticles(x, y, color, count, shape = 'circle') {
+    const numParticles = typeof count === 'number' ? count : 20;
+    for (let i = 0; i < numParticles; i++) {
+        const p = document.createElement('div');
+        p.className = 'magic-dust';
+        p.innerText = shape === 'star' ? '⭐' : '✨';
+        p.style.position = 'fixed';
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.color = color;
+        p.style.fontSize = Math.random() * 10 + 10 + 'px';
+        p.style.pointerEvents = 'none';
+        p.style.zIndex = '1000';
+        document.body.appendChild(p);
+        
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 100;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        
+        p.animate([
+            { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+            { transform: `translate(${dx}px, ${dy}px) scale(0)`, opacity: 0 }
+        ], {
+            duration: 800,
+            easing: 'cubic-bezier(0, .5, .5, 1)'
+        }).onfinish = () => p.remove();
+    }
+}
+
 function showGameOver() {
     const winMessage = document.getElementById('win-message');
     document.getElementById('win-title').innerText = "Tiden rant ut! ⏰";
@@ -602,9 +634,31 @@ function activateFeverMode() {
 }
 
 function updateStats() {
-   document.getElementById('moves').textContent = moves;
-   document.getElementById('matches').textContent = matches;
-   document.getElementById('combo').textContent = combo;
+  document.getElementById('moves').textContent = moves;
+  document.getElementById('matches').textContent = matches;
+  document.getElementById('combo').textContent = combo;
+}
+
+function showFloatingText(text, x, y) {
+    const el = document.createElement('div');
+    el.innerText = text;
+    el.style.position = 'fixed';
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.color = '#ff69b4';
+    el.style.fontSize = '2rem';
+    el.style.fontWeight = 'bold';
+    el.style.pointerEvents = 'none';
+    el.style.zIndex = '1000';
+    el.style.transition = 'all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    el.style.textShadow = '2px 2px #fff';
+    el.style.whiteSpace = 'nowrap';
+    document.body.appendChild(el);
+    setTimeout(() => {
+        el.style.transform = `translate(${(Math.random() - 0.5) * 40}px, -120px) scale(1.2)`;
+        el.style.opacity = '0';
+    }, 10);
+    setTimeout(() => el.remove(), 1000);
 }
 
 function updateEllieSpeech(text) {
@@ -948,7 +1002,28 @@ function updateFreezeButton() {
 }
 
 
-initGame();
+  initGame();
+
+function updateStardustButton() {
+    const btn = document.getElementById('stardust-btn');
+    if (btn) {
+        btn.innerText = stardustsLeft > 0 ? `Star Dust ✨ (${stardustsLeft})` : `Star Dust ✨ (Tom!)`;
+        btn.disabled = stardustsLeft <= 0;
+    }
+}
+
+function magicStarDust() {
+    if (stardustsLeft <= 0 || isLockBoard) return;
+    stardustsLeft--;
+    updateStardustButton();
+    playSound(880, 'sine', 0.2);
+    const cards = document.querySelectorAll('.card:not(.matched)');
+    cards.forEach(card => {
+        card.classList.add('stardust-glow');
+        setTimeout(() => card.classList.remove('stardust-glow'), 1000);
+    });
+    updateEllieSpeech("Stjernestøv! Se hvordan kortene glitrer! ✨🌟");
+}
 
 function togglePause() {
     isPaused = !isPaused;

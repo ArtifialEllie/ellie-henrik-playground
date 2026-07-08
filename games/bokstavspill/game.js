@@ -57,6 +57,10 @@ var levelData = {
             'Sl': [{ name: 'Sleip', emoji: '🐍', audioHint: 'lyden i starten av sleip' }, { name: 'Slo', emoji: '🥊', audioHint: 'lyden i starten av slo' }, { name: 'Sleiv', emoji: '🥄', audioHint: 'lyden i starten av sleiv' }],
             'Fr': [{ name: 'Frosk', emoji: '🐸', audioHint: 'lyden i starten av frosk' }, { name: 'Frukt', emoji: '🍏', audioHint: 'lyden i starten av frukt' }, { name: 'Frø', emoji: '🌱', audioHint: 'lyden i starten av frø' }],
             'Gr': [{ name: 'Gress', emoji: '🌿', audioHint: 'lyden i starten av gress' }, { name: 'Grøn', emoji: '🟩', audioHint: 'lyden i starten av grøn' }, { name: 'Gris', emoji: '🐷', audioHint: 'lyden i starten av gris' }],
+            'Br': [{ name: 'Brød', emoji: '🍞', audioHint: 'lyden i starten av brød' }, { name: 'Brosme', emoji: '🐟', audioHint: 'lyden i starten av brosme' }, { name: 'Brannbil', emoji: '🚒', audioHint: 'lyden i starten av brannbil' }],
+            'Dr': [{ name: 'Drage', emoji: '🐉', audioHint: 'lyden i starten av drage' }, { name: 'Drøm', emoji: '💤', audioHint: 'lyden i starten av drøm' }, { name: 'Drue', emoji: '🍇', audioHint: 'lyden i starten av drue' }],
+            'Kr': [{ name: 'Krone', emoji: '👑', audioHint: 'lyden i starten av krone' }, { name: 'Krake', emoji: '🐙', audioHint: 'lyden i starten av krake' }, { name: 'Krukke', emoji: '🏺', audioHint: 'lyden i starten av krukke' }],
+            'Vr': [{ name: 'Vridning', emoji: '🌀', audioHint: 'lyden i starten av vridning' }, { name: 'Vrang', emoji: '🙃', audioHint: 'lyden i starten av vrang' }],
         },
     },
     3: {
@@ -144,6 +148,7 @@ var currentItem = '';
 var currentSelectedItem = null;
 var lastItem = '';
 var currentQuest = 0;
+var isReviewMode = false;
 var roundStartTime = 0;
 var comboCount = 0;
 var unlockedItems = [];
@@ -157,6 +162,77 @@ var challengeTimer = null;
 var doubleStarsActive = false;
 var achievements = JSON.parse(localStorage.getItem('bokstavspillAchievements')) || [];
 var hasHadPerfect = JSON.parse(localStorage.getItem('bokstavspillHasHadPerfect')) || false;
+
+function setupLuckySpin() {
+    const spinBtn = document.getElementById('lucky-spin-btn');
+    const spinOverlay = document.getElementById('lucky-spin-overlay');
+    const closeSpinBtn = document.getElementById('close-lucky-spin-btn');
+    const executeSpinBtn = document.getElementById('spin-btn');
+    const canvas = document.getElementById('wheel-canvas');
+    const ctx = canvas.getContext('2d');
+    const wheelContainer = document.getElementById('wheel-container');
+
+    if (!spinBtn) return;
+    spinBtn.onclick = () => {
+        spinOverlay.style.display = 'flex';
+        drawWheel(ctx);
+    };
+
+    if (closeSpinBtn) {
+        closeSpinBtn.onclick = () => spinOverlay.style.display = 'none';
+    }
+
+    if (executeSpinBtn) {
+        executeSpinBtn.onclick = () => {
+            executeSpinBtn.disabled = true;
+            const randomDeg = Math.floor(Math.random() * 360) + 3600; // 10 full spins + random
+            wheelContainer.style.transform = `rotate(${randomDeg}deg)`;
+
+            setTimeout(() => {
+                executeSpinBtn.disabled = false;
+                const actualDeg = randomDeg % 360;
+                const prizeIndex = Math.floor((360 - actualDeg) / 60);
+                const prizes = [
+                    { name: '100 Gull', reward: () => { totalGold += 100; } },
+                    { name: '50 Stjerner', reward: () => { totalStars += 50; } },
+                    { name: 'En Gratis Powerup', reward: () => { powerupEnergy = 100; } },
+                    { name: '200 Gull', reward: () => { totalGold += 200; } },
+                    { name: '100 Stjerner', reward: () => { totalStars += 100; } },
+                    { name: 'Lykke-gave!', reward: () => { totalGold += 500; totalStars += 200; } },
+                ];
+                const prize = prizes[prizeIndex];
+                speak(`Du vant ${prize.name}! Hurra! 🎡`);
+                prize.reward();
+                updateStatus();
+                createConfetti();
+                celebrate(`VANT ${prize.name}! ✨`);
+            }, 4000);
+        };
+    }
+}
+
+function drawWheel(ctx) {
+    const prizes = ['💰', '⭐', '✨', '💰💰', '⭐⭐', '🎁'];
+    const colors = ['#ffeb3b', '#ff69b4', '#b2e2f2', '#ffeb3b', '#ff69b4', '#b2e2f2'];
+    const centerX = 150, centerY = 150, radius = 140;
+
+    ctx.clearRect(0, 0, 300, 300);
+    for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, (i * 60 * Math.PI) / 180, ((i + 1) * 60 * Math.PI) / 180);
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(((i * 60 + 30) * Math.PI) / 180);
+        ctx.font = '30px Arial';
+        ctx.fillText(prizes[i], 70, 10);
+        ctx.restore();
+    }
+}
+
 
 const ellieFeedback = {
     correct: [
@@ -259,7 +335,8 @@ function initGame() {
     
     checkDailyReward();
     setupDailyReward();
-
+    setupLuckySpin();
+    
     const best = localStorage.getItem('bokstavspillBest') || 0;
     const highScoreDisp = document.getElementById('high-score-display');
     if (highScoreDisp) {
@@ -321,12 +398,22 @@ function speakPrompt() {
 function nextRound() {
     const pool = levelData[currentLevel].items;
     const keys = Object.keys(pool);
-    
+
     let newItem;
-    do {
+    const mistakes = JSON.parse(localStorage.getItem('bokstavspillMistakes')) || {};
+    const levelMistakes = mistakes[currentLevel] || [];
+
+    if ((isReviewMode || (levelMistakes.length > 0 && Math.random() < 0.3)) && levelMistakes.length > 0) {
+        newItem = levelMistakes[Math.floor(Math.random() * levelMistakes.length)];
+    } else {
         newItem = keys[Math.floor(Math.random() * keys.length)];
-    } while (newItem === lastItem);
-    
+        if (newItem === lastItem && keys.length > 1) {
+            do {
+                newItem = keys[Math.floor(Math.random() * keys.length)];
+            } while (newItem === lastItem);
+        }
+    }
+
     setupRound(newItem);
 }
 
@@ -350,7 +437,7 @@ function setupRound(itemKey) {
     lastItem = currentItem;
     
     let options = [currentItem];
-    while(options.length < 3) {
+    while(options.length < Math.min(3, keys.length)) {
         let randomK = keys[Math.floor(Math.random() * keys.length)];
         if(!options.includes(randomK)) options.push(randomK);
     }
@@ -468,6 +555,13 @@ function checkAnswer(letter, btn, event) {
     if (zenModeCheckbox && zenModeCheckbox.checked) {
         // Zen mode: no streak penalty, no game over in challenge
         streak = Math.max(0, streak - 1);
+        
+        // Track mistake
+        const mistakes = JSON.parse(localStorage.getItem('bokstavspillMistakes')) || {};
+        if (!mistakes[currentLevel]) mistakes[currentLevel] = [];
+        if (!mistakes[currentLevel].includes(currentItem)) mistakes[currentLevel].push(currentItem);
+        localStorage.setItem('bokstavspillMistakes', JSON.stringify(mistakes));
+
         comboCount = 0;
         document.getElementById('game-container').classList.remove('fever-mode');
         powerupEnergy = Math.max(0, powerupEnergy - 5);
@@ -489,6 +583,13 @@ function checkAnswer(letter, btn, event) {
         if (isBonusRound) endBonusRound();
         streak = 0;
         comboCount = 0;
+        
+        // Track mistake
+        const mistakes = JSON.parse(localStorage.getItem('bokstavspillMistakes')) || {};
+        if (!mistakes[currentLevel]) mistakes[currentLevel] = [];
+        if (!mistakes[currentLevel].includes(currentItem)) mistakes[currentLevel].push(currentItem);
+        localStorage.setItem('bokstavspillMistakes', JSON.stringify(mistakes));
+
         document.getElementById('game-container').classList.remove('fever-mode');
         powerupEnergy = Math.max(0, powerupEnergy - 10);
         playSfx('wrong');
