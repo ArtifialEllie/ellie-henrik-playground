@@ -791,6 +791,20 @@ function gameOver() {
     startBtn.innerText = 'Try Again! 🐠';
 }
 
+function applyPermanentUpgrades() {
+    player.baseSpeed = 6;
+    player.magnetRange = 150;
+    REEF_SHOP_ITEMS.forEach(item => {
+        if (ownedShopItems.includes(item.id) && item.type === 'permanent') {
+            if (item.effect === 'magnet') player.magnetRange += 50;
+            if (item.effect === 'speed') {
+                player.baseSpeed += 1;
+            }
+        }
+    });
+    player.speed = player.baseSpeed;
+}
+
 function start() {
     gameActive = true;
     score = 0;
@@ -806,7 +820,13 @@ function start() {
     combo = 0;
     scoreElement.innerText = `Pearls: 0`;
     rescuedElement.innerText = `Friends Rescued: 0`;
+    
+    applyPermanentUpgrades();
     playerStatus = { shield: 0, turbo: 0, invisibility: 0, magnet: 0, freeze: 0, timeWarp: 0 };
+    if (ownedShopItems.includes('shield_start')) {
+        playerStatus.shield = 300;
+    }
+    
     overlay.style.opacity = '0';
     overlay.style.pointerEvents = 'none';
     companion = new Companion();

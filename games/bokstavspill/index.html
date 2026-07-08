@@ -42,6 +42,7 @@
     
     <div id="game-container">
         <div id="level-up-banner" style="display:none;">NIVÅ OPPHØYD! 🎉</div>
+        <div id="boss-banner" style="display:none; position:absolute; top:10px; left:50%; transform:translateX(-50%); font-size:2rem; color:#ff69b4; font-weight:bold; z-index:100; background:white; padding:10px 20px; border-radius:20px; border:4px solid #ffeb3b; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">BOSS-KAMP: Lyd-Løven! 🦁 <span id="boss-hp">❤️❤️❤️❤️❤️</span></div>
         <div id="bonus-banner" style="display:none; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size:3rem; color:#ff69b4; font-weight:bold; z-index:20; text-shadow: 2px 2px #fff; pointer-events:none;">BONUSRUNDE! ⭐</div>
         <div id="timer-display" style="display:none; font-size: 2rem; color: #ff69b4; font-weight: bold; margin-bottom: 10px; text-align: center;">Tid: 60s</div>
 
@@ -111,15 +112,20 @@
         <button id="claim-reward-btn" class="powerup-btn" style="font-size: 1.5rem; padding: 15px 40px;">Hent Gaven! ✨</button>
     </div>
 
-    <div id="explorer-overlay" class="collection-overlay" style="display:none;">
-        <button id="close-explorer-btn" class="close-btn">✖</button>
-        <div id="explorer-grid" class="collection-container"></div>
-    </div>
+   <div id="explorer-overlay" class="collection-overlay" style="display:none;">
+       <button id="close-explorer-btn" class="close-btn">✖</button>
+      <div id="explorer-grid" class="collection-container"></div>
+  </div>
 
-    <div id="ellie-speech" class="hidden"></div>
-115|
-116|    <script src="missing_functions.js"></script>
-    <script src="quests.js"></script>
+   <div id="shop-overlay" class="collection-overlay" style="display:none;">
+       <button id="close-shop-btn" class="close-btn">✖</button>
+       <div style="font-size: 2rem; font-weight: bold; color: #ff69b4; margin-bottom: 20px;">Ellies Butikk 🛍️</div>
+       <div id="shop-container" class="collection-container" style="display: flex; flex-direction: column; align-items: center;"></div>
+   </div>
+
+   <div id="ellie-speech" class="hidden"></div>
+   <script src="missing_functions.js"></script>
+   <script src="quests.js"></script>
     <script src="game.js"></script>
 </body>
 </html>

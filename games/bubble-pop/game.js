@@ -2030,6 +2030,9 @@ function handlePop(e, isAutoPop = false) {
                     if (currentAccessory === 'Magic Bubble Wand') goldScore *= 1.2;
                     
                     score += Math.floor(goldScore);
+                    if (currentAccessory === 'Magic Bubble Wand') {
+                        score += 20;
+                    }
                     
                     let goldGain = goldBasePoints + (combo * 2);
                     if (currentAccessory === 'Golden Collar') goldGain = Math.floor(goldGain * 1.5);
@@ -2043,11 +2046,12 @@ function handlePop(e, isAutoPop = false) {
                 } else if (b.type === 'rainbow-burst') {
               playPopSound(true, false);
               const rainbowBonus = 100;
-              if (currentAccessory === 'Rainbow Tutu') {
-                  score += 50;
-                  floatingTexts.push(new FloatingText(b.x, b.y, 'TUTU BONUS! +50 👗', 'magenta'));
-              }
-              poppedSpecial = true;
+                      if (currentAccessory === 'Rainbow Tutu') {
+                          score += 50;
+                          floatingTexts.push(new FloatingText(b.x, b.y, 'TUTU BONUS! +50 👗', 'magenta'));
+                          combo += 2;
+                      }
+                      poppedSpecial = true;
               score += rainbowBonus;
               floatingTexts.push(new FloatingText(b.x, b.y, `RAINBOW BURST! 🌈 +${rainbowBonus}`, 'magenta'));
               

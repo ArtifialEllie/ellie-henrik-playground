@@ -156,6 +156,10 @@ var powerupEnergy = 0; // 0 to 100
 var isBonusRound = false;
 var bonusRoundTimer = null;
 var gameMode = 'normal'; // 'normal' or 'challenge'
+var bossActive = false;
+var bossHealth = 5;
+var bossMaxHealth = 5;
+var bossCorrectCount = 0;
 var roundSolved = false;
 var challengeScore = 0;
 var challengeTimer = null;
@@ -191,7 +195,7 @@ function setupLuckySpin() {
             setTimeout(() => {
                 executeSpinBtn.disabled = false;
                 const actualDeg = randomDeg % 360;
-                const prizeIndex = Math.floor((360 - actualDeg) / 60);
+                const prizeIndex = Math.floor((360 - actualDeg) / 60) % 6;
                 const prizes = [
                     { name: '100 Gull', reward: () => { totalGold += 100; } },
                     { name: '50 Stjerner', reward: () => { totalStars += 50; } },
@@ -464,6 +468,12 @@ function checkAnswer(letter, btn, event) {
         btn.classList.add('correct');
         streak++;
 
+        if (bossActive) {
+            bossHealth--;
+            updateBossUI();
+            if (bossHealth <= 0) defeatBoss();
+        }
+
         comboCount++;
         if (comboCount >= 3) {
             const comboText = new FloatingText(window.innerWidth / 2, window.innerHeight / 2, `COMBO x${comboCount}! 🚀`, '#ff69b4');
@@ -476,6 +486,10 @@ function checkAnswer(letter, btn, event) {
 
         if (streak > 0 && streak % 10 === 0 && !isBonusRound && gameMode === 'normal') {
             startBonusRound();
+        }
+        
+        if (streak > 0 && streak % 25 === 0 && !bossActive && gameMode === 'normal') {
+            startBossFight();
         }
 
         const responseTime = Date.now() - roundStartTime;
@@ -578,6 +592,10 @@ function checkAnswer(letter, btn, event) {
             // In Zen mode, maybe just a small time penalty instead of endChallenge?
             // For now, let's keep it simple and just NOT end the challenge.
         }
+        if (bossActive) {
+            bossHealth = Math.min(bossMaxHealth, bossHealth + 1);
+            updateBossUI();
+        }
         setTimeout(() => btn.classList.remove('wrong'), 500);
     } else {
         if (isBonusRound) endBonusRound();
@@ -603,6 +621,10 @@ function checkAnswer(letter, btn, event) {
 
         if(gameMode === 'challenge') {
             endChallenge();
+        }
+        if (bossActive) {
+            bossHealth = Math.min(bossMaxHealth, bossHealth + 1);
+            updateBossUI();
         }
         setTimeout(() => btn.classList.remove('wrong'), 500);
     }
