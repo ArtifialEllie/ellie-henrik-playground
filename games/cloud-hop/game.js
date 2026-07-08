@@ -64,7 +64,15 @@ const canvas = document.getElementById('gameCanvas');
         let score = 0;
         let gold = 0;
         let highscore = parseInt(localStorage.getItem('cloudHopHighscore')) || 0;
-            let combo = 0;
+        const ellieFeedback = {
+            perfect: ["Helt perfekt! ✨", "Wow, for et hopp! 🌟", "Du er en mester! 💖", "Súper-duper! 🚀", "Magisk! 🦄"],
+            spring: ["Boing! 🚀", "Høyere og høyere! ✨", "Svisj! 🌟", "Opp vi går! 💖"],
+            storm: ["Oi! Pass deg! ⚡", "Aiaia! 🌸", "Snikete sky! ☁️", "Ouch! ⚡"],
+            rainbow: ["Regnbue-magi! 🌈✨", "Så fargerikt! 🌟", "Wow! Se på det! 💖", "Flyvende regnbuer! 🌈"],
+            mirror: ["Hva skjedde nå? 🪞✨", "Speil-verden! 🌟", "Alt er snudd på hodet! 💖", "Helt vilt! ✨"],
+            generic: ["Du klarer det! ✨", "Hopp videre! 🌟", "Kjempebra! 💖", "Heia heia! 🌸"]
+        };
+        let combo = 0;
             let comboTimer = 0;
             let gameActive = false;
             let isFeverMode = false;
@@ -138,7 +146,7 @@ const canvas = document.getElementById('gameCanvas');
         }
 
         function spawnCloud(y) {
-            const types = ['normal', 'normal', 'normal', 'spring', 'gold', 'storm', 'moving', 'fragile', 'rainbow', 'shield', 'vortex'];
+            const types = ['normal', 'normal', 'normal', 'spring', 'gold', 'storm', 'moving', 'fragile', 'rainbow', 'shield', 'vortex', 'magnet'];
             const type = types[Math.floor(Math.random() * types.length)];
             let color;
             let vx = 0;
@@ -161,6 +169,9 @@ const canvas = document.getElementById('gameCanvas');
                     break;
                 case 'shield':
                     color = '#b2e2f2';
+                    break;
+                case 'magnet':
+                    color = '#ff00ff';
                     break;
                 default: 
                     if (type === 'vortex') {
@@ -239,14 +250,14 @@ const canvas = document.getElementById('gameCanvas');
                 if (mirrorWorldTimer <= 0) {
                     isMirrorWorld = false;
                     screenShake = 15;
-                    showFloatingText("Mirror World Over! ✨", canvas.width/2, canvas.height/2);
+                    showFloatingText(ellieFeedback.mirror[Math.floor(Math.random() * ellieFeedback.mirror.length)], canvas.width/2, canvas.height/2);
                 }
             } else if (Math.random() < 0.0005 && score > 500) {
                 isMirrorWorld = true;
                 mirrorWorldTimer = 600;
                 screenShake = 20;
                 playSound(600, 'sine', 0.5);
-                showFloatingText("MIRROR WORLD! 🪞✨", canvas.width/2, canvas.height/2);
+                showFloatingText(ellieFeedback.mirror[Math.floor(Math.random() * ellieFeedback.mirror.length)], canvas.width/2, canvas.height/2);
             }
 
             const currentVxMultiplier = isMirrorWorld ? -1 : 1;
@@ -332,13 +343,13 @@ const canvas = document.getElementById('gameCanvas');
                         if (cloud.type === 'spring') {
                             player.vy = isPerfect ? SUPER_JUMP_FORCE : SPRING_JUMP_FORCE;
                             playSound(isPerfect ? 800 : 600, 'sine', 0.2);
-                            showFloatingText(isPerfect ? "PERFECT SPRING! 🚀✨" : "SPRING! 🚀", player.x + player.width/2, player.y);
+                            showFloatingText(isPerfect ? ellieFeedback.perfect[Math.floor(Math.random() * ellieFeedback.perfect.length)] : ellieFeedback.spring[Math.floor(Math.random() * ellieFeedback.spring.length)], player.x + player.width/2, player.y);
                         } else if (cloud.type === 'rainbow') {
                             player.vy = isPerfect ? SUPER_JUMP_FORCE * 1.2 : SUPER_JUMP_FORCE;
                             const rainbowBonus = isPerfect ? 400 : 200;
                             gold += rainbowBonus;
                             playSound(880, 'sine', 0.3);
-                            showFloatingText(isPerfect ? `PERFECT RAINBOW! 🌈✨ +${rainbowBonus}` : `RAINBOW BOOST! 🌈✨ +${rainbowBonus}`, player.x + player.width/2, player.y);
+                            showFloatingText(`${ellieFeedback.rainbow[Math.floor(Math.random() * ellieFeedback.rainbow.length)]} +${rainbowBonus}`, player.x + player.width/2, player.y);
                             goldElement.innerText = `✨ ${gold}`;
                             localStorage.setItem('cloudHopGold', gold);
                         } else if (cloud.type === 'shield') {
@@ -363,7 +374,7 @@ const canvas = document.getElementById('gameCanvas');
                                 player.vy = JUMP_FORCE * 0.5;
                                 screenShake = 10;
                                 playSound(150, 'sawtooth', 0.2);
-                                showFloatingText("OUCH! ⚡", player.x + player.width/2, player.y);
+                                showFloatingText(ellieFeedback.storm[Math.floor(Math.random() * ellieFeedback.storm.length)], player.x + player.width/2, player.y);
                                 combo = 0;
                                 comboElement.classList.remove('show');
                                 if (Math.random() < 0.3) {
@@ -377,6 +388,12 @@ const canvas = document.getElementById('gameCanvas');
                             playSound(400, 'sine', 0.1);
                             cloud.life = 0.5; // Start disappearing
                             showFloatingText(isPerfect ? "PERFECT CRACK! ❄️✨" : "CRACK! ❄️", player.x + player.width/2, player.y);
+                        } else if (cloud.type === 'magnet') {
+                            player.magnetActive = true;
+                            player.magnetTimer = 300;
+                            playSound(880, 'sine', 0.3);
+                            showFloatingText("MAGNET POWER! 🧲✨", player.x + player.width/2, player.y);
+                            player.vy = JUMP_FORCE;
                         } else {
                             player.vy = isPerfect ? JUMP_FORCE * 1.2 : JUMP_FORCE;
                             playSound(isPerfect ? 600 : 400 + Math.random() * 200, 'sine', 0.1);
@@ -492,6 +509,22 @@ const canvas = document.getElementById('gameCanvas');
             // Spawn stars occasionally
             if (Math.random() < 0.005) {
                 spawnStar(cameraY - 100);
+            }
+
+            if (player.magnetActive) {
+                player.magnetTimer--;
+                if (player.magnetTimer <= 0) {
+                    player.magnetActive = false;
+                }
+                stars.forEach(star => {
+                    const dx = (player.x + player.width/2) - (star.x + star.size/2);
+                    const dy = (player.y + player.height/2) - (star.y + star.size/2);
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 200) {
+                        star.x += dx * 0.05;
+                        star.y += dy * 0.05;
+                    }
+                });
             }
 
             if (screenShake > 0) screenShake *= 0.9;

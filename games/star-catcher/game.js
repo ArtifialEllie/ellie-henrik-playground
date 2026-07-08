@@ -30,6 +30,8 @@ let magnetActive = false;
 let magnetTimer = 0;
 let rainbowActive = false;
 let rainbowTimer = 0;
+let timeWarpActive = false;
+let timeWarpTimer = 0;
 let shieldActive = false;
 let shieldTimer = 0;
 
@@ -85,7 +87,8 @@ const objectTypes = {
     SHIELD: { emoji: '🛡️', points: 0, speed: 3, color: 'blue' },
     GOLDEN_STAR: { emoji: '✨', points: 10, speed: 5, color: 'yellow' },
     BOMB: { emoji: '💣', points: -5, speed: 4, color: 'black' },
-    SUPER_STAR: { emoji: '🌠', points: 25, speed: 6, color: 'purple' }
+    SUPER_STAR: { emoji: '🌠', points: 25, speed: 6, color: 'purple' },
+    TIME_WARP: { emoji: '⏳', points: 0, speed: 3, color: 'cyan' }
 };
 
 function resize() {
@@ -120,6 +123,7 @@ function spawnObject() {
     else if (rand > 0.96) type = objectTypes.GOLDEN_STAR;
     else if (rand > 0.94) type = objectTypes.MAGNET;
     else if (rand > 0.92) type = objectTypes.SHIELD;
+    else if (rand > 0.91) type = objectTypes.TIME_WARP;
     else if (rand > 0.30) type = objectTypes.STAR;
     else if (rand > 0.10) type = objectTypes.CLOUD;
     else type = objectTypes.BOMB;
@@ -245,6 +249,13 @@ function update() {
         }
     }
 
+    if (timeWarpActive) {
+        timeWarpTimer--;
+        if (timeWarpTimer <= 0) {
+            timeWarpActive = false;
+            document.getElementById('timewarp-alert').style.display = 'none';
+        }
+    }
     if (rainbowActive) {
         rainbowTimer--;
         if (rainbowTimer <= 0) {
@@ -286,7 +297,8 @@ function update() {
         // Added juice: objects pulse slightly
         obj.scale = 1.0 + Math.sin(Date.now() * 0.005) * 0.1;
 
-        obj.y += obj.speed;
+        let speedMult = timeWarpActive ? 0.5 : 1.0;
+        obj.y += obj.speed * speedMult;
         obj.rotation += obj.vr;
 
     ctx.save();
@@ -368,6 +380,10 @@ function update() {
                 showFloatingText("+5 ✨", obj.x + 20, obj.y + 20);
                 playSound(880, 'sine', 0.3);
                 createParticles(obj.x + 25, obj.y + 25, 'rainbow');
+            } else if (obj.type === objectTypes.TIME_WARP) {
+                activateTimeWarp();
+                playSound(700, 'sine', 0.3);
+                createParticles(obj.x + 25, obj.y + 25, 'cyan');
             } else if (obj.type === objectTypes.GOLDEN_STAR) {
                 score += 10;
                 showFloatingText("+10 GOLDEN! ✨", obj.x + 20, obj.y + 20);
@@ -561,6 +577,12 @@ function activateFever() {
     feverAlert.style.display = 'block';
     playSound(880, 'square', 0.4);
     createParticles(canvasWidth / 2, canvasHeight / 2, 'rainbow');
+}
+
+function activateTimeWarp() {
+    timeWarpActive = true;
+    timeWarpTimer = 300;
+    document.getElementById('timewarp-alert').style.display = 'block';
 }
 
 function loseLife() {

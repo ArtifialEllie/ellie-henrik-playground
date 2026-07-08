@@ -1006,7 +1006,7 @@ class MagicalPet {
                if (dist < superPopRadius) {
                    createPopEffect(b.x, b.y, b.color);
                    score += 10;
-                   totalPops++;
+                   updateTotalPops(1);
                    updateQuest();
                    b.popped = true;
                    updateScore();
@@ -1655,11 +1655,12 @@ function updateQuest() {
     questFill.style.width = `${percent}%`;
 
     if (progress >= quest.goal) {
-        score += quest.reward;
-        updateTotalGold(quest.rewardGold);
-        showFloatingText(`QUEST COMPLETE! +${quest.reward} pts ✨`, canvasWidth / 2, canvasHeight / 2, 'gold');
-        currentQuestIndex++;
-        localStorage.setItem('bubblePopCurrentQuest', currentQuestIndex);
+       score += quest.reward || 0;
+       updateTotalGold(quest.rewardGold || 0);
+       const rewardText = quest.reward ? ` +${quest.reward} pts` : '';
+       showFloatingText(`QUEST COMPLETE!${rewardText} ✨`, canvasWidth / 2, canvasHeight / 2, 'gold');
+       currentQuestIndex++;
+       localStorage.setItem('bubblePopCurrentQuest', currentQuestIndex);
         updateScore();
         updateQuest();
     }
@@ -1713,7 +1714,7 @@ function updateCombo() {
     // Oppdater multiplikator basert på combo og tilbehør
     let accessoryMultiplier = 1;
     if (currentAccessory === 'Diamond Bow') accessoryMultiplier = 1.2;
-
+    if (currentAccessory === 'Cosmic Cape') accessoryMultiplier *= 1.3;
     multiplier = (1 + Math.floor(combo / 5)) * accessoryMultiplier;
     multiplierEl.innerText = `x${multiplier}`;
     
@@ -1742,19 +1743,10 @@ function handlePop(e, isAutoPop = false) {
 
     if (audioCtx.state === 'suspended') {
         audioCtx.resume();
-    }
-
-   if (!isAutoPop) {
-   const petDistEarly = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
-    if (petDistEarly < pet.size) {
-       pet.gainEnergy(1);
-       if (Math.random() < 0.05) {
-           floatingTexts.push(new FloatingText(pet.x, pet.y, 'Purr! ❤️', '#ff80ab'));
-           playSound(600, 'sine', 0.1);
-       }
    }
+   
     if (bossActive && boss) {
-       const bossDist = Math.hypot(mouseX - boss.x, mouseY - boss.y);
+      const bossDist = Math.hypot(mouseX - boss.x, mouseY - boss.y);
         if (bossDist < boss.radius + 20) {
             damageBoss(20);
             floatingTexts.push(new FloatingText(boss.x, boss.y, 'DIRECT HIT! -20', 'white'));
@@ -1793,7 +1785,7 @@ function handlePop(e, isAutoPop = false) {
                 damageBoss(10);
                 floatingTexts.push(new FloatingText(b.x, b.y, 'BOSS DAMAGE! -10', 'white'));
                 b.popped = true;
-               totalPops++;
+               updateTotalPops(1);
                updateQuest();
                didPop = true;
                break;
@@ -2003,9 +1995,9 @@ function handlePop(e, isAutoPop = false) {
                     floatingTexts.push(new FloatingText(b.x, b.y, 'HEART VISION! +100 ❤️', '#ff4081'));
                 }
               bubbles.forEach(bub => {
-                  if (bub !== b) {
+                  if (bub !== b && !bub.popped) {
                       const dx = bub.x - b.x;
-                     const dy = bub.y - b.y;
+                      const dy = bub.y - b.y;
                      const dist = Math.hypot(dx, dy);
                      const force = 20;
                        bub.vx += (dx / (dist || 1)) * force;
@@ -2065,7 +2057,7 @@ function handlePop(e, isAutoPop = false) {
                         score += 5;
                         floatingTexts.push(new FloatingText(bub.x, bub.y, `+5`, bub.color));
                         bub.popped = true; // Mark for removal
-                        totalPops++;
+                        updateTotalPops(1);
                         updateQuest();
                     }
                 });
@@ -2213,7 +2205,7 @@ function handlePop(e, isAutoPop = false) {
                   bubbles.forEach(bub => {
                    if (bub !== b && !bub.popped) {
                        bub.popped = true;
-                       totalPops++;
+                       updateTotalPops(1);
                        updateQuest();
                    }
                });
@@ -2250,7 +2242,7 @@ function handlePop(e, isAutoPop = false) {
                             combo++;
                            createPopEffect(otherBubble.x, otherBubble.y, otherBubble.color);
                            score += 10;
-                           totalPops++;
+                           updateTotalPops(1);
                            updateQuest();
                        } else {
                            createPopEffect(otherBubble.x, otherBubble.y, '#444');
@@ -2370,8 +2362,8 @@ function handlePop(e, isAutoPop = false) {
                 didPop = true;
             }
            b.popped = true;
-            totalPops++;
-            localStorage.setItem('bubblePopTotalPops', totalPops);
+            updateTotalPops(1);
+            
             updateQuest();
         }
         if (didPop && currentAccessory === 'Cosmic Cape' && Math.random() < 0.002) {
@@ -2493,8 +2485,8 @@ function triggerShockwave(x, y, color = '#00ffff') {
            playPopSound(b.type === 'gold', b.type === 'stinky', b.color);
                b.popped = true;
                score += 10; // Small bonus for shockwave pop
-               totalPops++;
-               localStorage.setItem('bubblePopTotalPops', totalPops);
+               updateTotalPops(1);
+               
                updateQuest();
        }
    }
