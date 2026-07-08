@@ -603,6 +603,11 @@ function checkCollisions() {
                 updateComboBar();
                 showFloatingText(`x${combo}!`, player.x, player.y - 20);
                 playSound(600 + combo * 20, 'sine', 0.1);
+                
+                // Visual flair for combo growth
+                if (combo % 5 === 0) {
+                    createParticles(player.x, player.y, 'gold', 15);
+                }
             }
 
             if (combo > 0 && combo % 10 === 0) { 
@@ -1184,6 +1189,12 @@ function buyReefItem(id) {
     const item = REEF_SHOP_ITEMS.find(i => i.id === id);
     if (!item) return;
     
+    if (ownedShopItems.includes(id)) {
+        showFloatingText("You already own this! 🐚", canvas.width / 2, canvas.height / 2);
+        playSound(200, 'sawtooth', 0.1);
+        return;
+    }
+
     if (totalPearls >= item.cost) {
         totalPearls -= item.cost;
         localStorage.setItem('rainbowReefTotalPearls', totalPearls);
@@ -1197,7 +1208,7 @@ function buyReefItem(id) {
             player.baseSpeed *= item.speedBoost;
             player.speed = player.baseSpeed;
         } else if (item.type === 'permanent') {
-            if (item.effect === 'shield') playerStatus.shield = 1;
+            if (item.effect === 'shield') playerStatus.shield = 300;
             if (item.effect === 'magnet') player.magnetRange += 50;
             if (item.effect === 'speed') {
                 player.baseSpeed += 1;
