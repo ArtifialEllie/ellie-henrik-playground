@@ -834,7 +834,17 @@ function start() {
     
     overlay.style.opacity = '0';
     overlay.style.pointerEvents = 'none';
-    companion = new Companion();
+    const companions = REEF_SHOP_ITEMS.filter(item => item.type === 'companion' && ownedShopItems.includes(item.id));
+    if (companions.length > 0) {
+        companions.sort((a, b) => b.cost - a.cost);
+        const best = companions[0];
+        companion = new Companion();
+        companion.emoji = best.emoji;
+        companion.color = best.color;
+        player.baseSpeed *= best.speedBoost;
+    } else {
+        companion = new Companion();
+    }
     spawnEntities(true);
     requestAnimationFrame(gameLoop);
 }
