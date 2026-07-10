@@ -16,6 +16,7 @@ const canvas = document.getElementById('gameCanvas');
         let highscore = localStorage.getItem('pancakeFlipHighscore') || 0;
         let gameActive = false;
     let isPaused = false;
+    let syrup = parseInt(localStorage.getItem('pancakeFlipSyrup')) || 0;
         let canvasWidth, canvasHeight;
         let shakeAmount = 0;
         let currentWind = 0;
@@ -25,6 +26,8 @@ const canvas = document.getElementById('gameCanvas');
     let slideSpeedMultTimer = 0;
         
         highscoreEl.innerText = highscore;
+        const syrupEl = document.getElementById('syrup');
+        syrupEl.innerText = syrup;
 
         const pancakeColors = {
             normal: ['#ffc1e3', '#b3e5fc', '#e1bee7', '#c8e6c9', '#fff59d', '#ffccbc'],
@@ -316,6 +319,11 @@ const canvas = document.getElementById('gameCanvas');
                 
                 if (overlap > Math.min(activePancake.width, last.width) * 0.2) {
                     activePancake.isFlipping = false;
+                    if (activePancake.isSyrupy) {
+                        syrup += 1;
+                        localStorage.setItem('pancakeFlipSyrup', syrup);
+                        syrupEl.innerText = syrup;
+                    }
                     activePancake.vy = 0;
                     activePancake.vx = 0;
                     activePancake.rotation = 0;
@@ -520,6 +528,7 @@ function updateComboBar() {
             scoreEl.innerText = '0';
             comboEl.classList.remove('show');
             gameActive = true;
+            syrupEl.innerText = syrup;
             overlay.style.display = 'none';
             particles = [];
             initStack();

@@ -10,6 +10,7 @@
     <div id="game-ui">
         <div>Score: <span id="score">0</span> 🥞</div>
         <div>Beste: <span id="highscore">0</span> 🏆</div>
+        <div>Sirup: <span id="syrup">0</span> 🍯</div>
     </div>
     <div id="combo-ui">COMBO x<span id="combo-val">0</span> ✨</div>
     <div id="combo-bar-container"><div id="combo-bar"></div></div>
@@ -18,6 +19,16 @@
     <div id="wind-indicator">🌬️</div>
     <button class="btn" id="pause-btn" onclick="togglePause()" style="position: absolute; top: 10px; right: 10px; z-index: 100; padding: 10px 20px; font-size: 1rem;">Pause ⏸️</button>
     <div id="syrup-alert">SYRUP RAIN! 🍯✨</div>
+
+    <div id="shop-overlay" class="overlay" style="display: none; z-index: 200;">
+        <h1>Ellie's Pancake Shop 🥞✨</h1>
+        <div id="shop-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; max-width: 600px; margin-bottom: 20px;"></div>
+        <button class="btn" onclick="closeShop()">Tilbake til kjøkkenet! 🍳</button>
+    </div>
+
+    <div id="shop-btn-container" style="position: absolute; top: 20px; right: 150px; z-index: 100;">
+        <button class="btn" onclick="openShop()" style="background-color: #ffd700; color: #5d4037; font-weight: bold; padding: 10px 20px; font-size: 1rem; box-shadow: 0 4px 0 #daa520;">Shop 🍯</button>
+    </div>
     
     <div id="how-to-play" class="overlay">
         <h1>Velkommen til Pannekake-Fest! 🥞✨</h1>

@@ -268,46 +268,7 @@ function renderShop() {
     });
 }
 
-function checkDailyReward() {
-    const lastRewardDate = localStorage.getItem('bubblePopLastRewardDate');
-    const today = new Date().toDateString();
 
-    if (lastRewardDate !== today) {
-        const rewardDay = calculateRewardDay();
-        const reward = DAILY_REWARDS[rewardDay - 1] || DAILY_REWARDS[6]; // Default to day 7 if out of bounds
-        
-        const rewardTextEl = document.getElementById('daily-reward-text');
-        const rewardAmountEl = document.getElementById('daily-reward-amount');
-        const rewardOverlay = document.getElementById('daily-reward-overlay');
-
-        if (rewardTextEl && rewardAmountEl && rewardOverlay) {
-            rewardTextEl.innerText = reward.rewardText;
-            rewardAmountEl.innerText = `${reward.rewardGold} 💰`;
-            rewardOverlay.style.display = 'flex';
-        }
-    }
-}
-
-function calculateRewardDay() {
-    const lastDate = localStorage.getItem('bubblePopLastRewardDate');
-    if (!lastDate) return 1;
-    
-    const last = new Date(lastDate);
-    const today = new Date();
-    const diffTime = Math.abs(today - last);
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    if (diffDays > 1) return 1;
-    return diffDays || 1;
-}
-
-function claimDailyReward() {
-    const rewardDay = calculateRewardDay();
-    const reward = DAILY_REWARDS[rewardDay - 1] || DAILY_REWARDS[6];
-    
-    updateTotalGold(reward.rewardGold);
-    localStorage.setItem('bubblePopLastRewardDate', new Date().toDateString());
-    document.getElementById('daily-reward-overlay').style.display = 'none';
-}
 
 function resize() {
     canvasWidth = window.innerWidth;
