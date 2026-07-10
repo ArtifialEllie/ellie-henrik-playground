@@ -387,7 +387,7 @@ function speak(text) {
 function speakPrompt() {
     const data = currentSelectedItem;
     let promptText = "";
-    let itemText = data ? data.name : currentItem;
+    let itemText = (currentLevel === 2 && data) ? data.audioHint : (data ? data.name : currentItem);
 
     if (currentLevel === 1) {
         promptText = "Hvilken bokstav starter dette ordet med?";
@@ -929,6 +929,10 @@ window.onload = initGame;
 
 
 function startChallenge() {
+    runChallengeSession();
+}
+
+function runChallengeSession() {
     gameMode = 'challenge';
     challengeScore = 0;
     currentLevel = 1;
@@ -1048,29 +1052,7 @@ function claimDailyReward() {
 
 function startDailyChallenge() {
     speak("Velkommen til dagens utfordring! Klar, ferdig, gå!");
-    
-    gameMode = 'challenge';
-    challengeScore = 0;
-    currentLevel = 1;
-    streak = 0;
-    
-    updateStatus();
-    startScreen.style.display = 'none';
-    timerDisplay.style.display = 'block';
-    
-    let timeLeft = 60;
-    timerDisplay.innerText = `Tid: ${timeLeft}s`;
-    
-    if (challengeTimer) clearInterval(challengeTimer);
-    challengeTimer = setInterval(() => {
-        timeLeft--;
-        timerDisplay.innerText = `Tid: ${timeLeft}s`;
-        if (timeLeft <= 0) {
-            endChallenge();
-        }
-    }, 1000);
-
-    nextRound();
+    runChallengeSession();
 }
 
 function openShop() {
