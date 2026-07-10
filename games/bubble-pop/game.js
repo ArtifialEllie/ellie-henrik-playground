@@ -113,6 +113,7 @@ function playSound(freq, type, vol, duration = 0.1) {
 }
 
 function playPopSound(isGold = false, isStinky = false, popColor = null) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     if (isGold) {
         playSound(600, 'sine', 0.2);
         setTimeout(() => playSound(800, 'sine', 0.2), 100);
