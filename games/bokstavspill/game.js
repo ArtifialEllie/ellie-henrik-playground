@@ -463,6 +463,7 @@ function setupRound(itemKey) {
             placeholders += "_ ";
         }
         resultDiv.innerText = `${currentSelectedItem.emoji} ${placeholders}`;
+    }
     lastItem = currentItem;
     
     let options = [currentItem];
