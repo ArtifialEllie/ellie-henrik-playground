@@ -433,9 +433,9 @@ function checkMatch() {
             createParticles(card1.getBoundingClientRect().left + card1.offsetWidth/2, card1.getBoundingClientRect().top + card1.offsetHeight/2, 'gold', 30, 'star');
         }
         
-        const matchCelebrations = ["Yippie! Et parse! ✨", "Fantastisk! 🌸", "Du er superflink! 🌟", "Wow! For et treff! 💖", "Helt rått! 🚀"];
-        const matchSounds = [523.25, 659.25, 783.99, 1046.50];
-        updateEllieSpeech(matchCelebrations[Math.floor(Math.random() * matchCelebrations.length)]);
+    const matchCelebrations = ["Yippie! Et parse! ✨", "Fantastisk! 🌸", "Du er superflink! 🌟", "Wow! For et treff! 💖", "Helt rått! 🚀", "Magisk match! 🔮", "Du er en hukommelses-helt! 🦸‍♀️", "Sukkertopp-treff! 🍭"];
+    const matchSounds = [523.25, 659.25, 783.99, 1046.50];
+    updateEllieSpeech(matchCelebrations[Math.floor(Math.random() * matchCelebrations.length)]);
         
         handleMatch();
         disableCards();
