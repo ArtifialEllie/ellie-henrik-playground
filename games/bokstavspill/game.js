@@ -1,3 +1,30 @@
+var totalStars = 0;
+var totalGold = 0;
+var maxLevelReached = 1;
+var unlockedItems = [];
+var currentQuest = 0;
+var currentLevel = 1;
+var streak = 0;
+var comboCount = 0;
+var doubleStarsActive = false;
+var powerupEnergy = 0;
+var lastItem = '';
+var currentItem = '';
+var currentSelectedItem = null;
+var roundSolved = false;
+var roundStartTime = 0;
+var hasHadPerfect = false;
+var currentLetterIndex = 0;
+var achievements = [];
+var gameMode = 'normal';
+var challengeScore = 0;
+var challengeTimer = null;
+var isBonusRound = false;
+var bonusRoundTimer = null;
+var bossActive = false;
+var bossHealth = 0;
+var bossMaxHealth = 5;
+
 var levelData = {
     1: {
         name: "Enkel",
@@ -138,39 +165,31 @@ var levelData = {
     },
 };
     
-    const ellieFeedback = {
-        correct: [
-            "Helt riktig! Du er en stjerne! ⭐",
-            "Wow! For en fantastisk innsats! 🌈",
-            "Heia! Du knuser dette! 🚀",
-            "Riktig! Ellie er så stolt av deg! 💖",
-            "Kjempebra! Du er superflink! ✨",
-            "Ja! Du traff blink! 🎯",
-            "Utrolig! Du er en ekte bokstav-mester! 📚",
-            "Helt perfekt! Du er helt rå! 🌟",
-            "Super! Du får en virtuell klem! 🤗",
-            "Fantastisk! Du er ustopperlig! ⚡",
-            "Ja ja ja! Du er en ekte proff! 🎓",
-            "Helt magisk! Du stråler! ✨",
-            "Oi! Se på deg! En ekte bokstav-helt! 🦸‍♀️",
-            "Sukkertopp! Det var helt riktig! 🍭",
-            "Du er så flink at jeg nesten hopper av glede! 🐰",
-            "Oi, for en match! 🎈", "Du er en bokstav-magiker! 🪄", "Helt perfekt! 🍬", "Wow, du ser alt! 🔍"
-        ],
-        wrong: [
-            "Nesten! Prøv en gang til, du klarer det! 💪",
-            "Ikke helt, men du er på god vei! ✨",
-            "Ups! Prøv igjen, jeg heier på deg! 🌸",
-            "Liten bommert, men vi prøver bare igjen! 🎈",
-            "Helt greit! Prøv en annen bokstav! 🌈",
-            "Ingen fare! Vi lærer sammen! 🦄",
-            "Nesten der! Prøv en gang til! 🍭",
-            "Ikke tenk på det! Du er fortsatt super! 💖",
-            "Prøv en gang til, jeg vet du kan! 🌟",
-            "Bare en liten glipp! Du fikser det nå! 🚀",
-            "Ikke gi opp, du klarer det! 💖", "Litt til, så er du der! 🎈", "Hoppsann! Prøv en annen! 🍭"
-        ]
-    };
+const ellieFeedback = {
+    correct: [
+        "Helt riktig! Du er en stjerne! ⭐", "Wow! For en fantastisk innsats! 🌈", "Heia! Du knuser dette! 🚀",
+        "Riktig! Ellie er så stolt av deg! 💖", "Kjempebra! Du er superflink! ✨", "Ja! Du traff blink! 🎯",
+        "Utrolig! Du er en ekte bokstav-mester! 📚", "Helt perfekt! Du er helt rå! 🌟", "Super! Du får en virtuell klem! 🤗",
+        "Fantastisk! Du er ustopperlig! ⚡", "Ja ja ja! Du er en ekte proff! 🎓", "Helt magisk! Du stråler! ✨",
+        "Oi! Se på deg! En ekte bokstav-helt! 🦸‍♀️", "Sukkertopp! Det var helt riktig! 🍭", "Du er så flink at jeg nesten hopper av glede! 🐰",
+        "Oi, for en match! 🎈", "Du er en bokstav-magiker! 🪄", "Helt perfekt! 🍬", "Wow, du ser alt! 🔍",
+        "Riktig! 🎉", "Kjempebra! ✨", "Helt riktig! 🌟", "Du er superflink! 🦄", "Ja, det var den! 🌸", 
+        "Fantastisk! 🚀", "Du knuser dette! 💎", "Helt topp! 🌈"
+    ],
+    wrong: [
+        "Nesten! Prøv en gang til, du klarer det! 💪", "Ikke helt, men du er på god vei! ✨", "Ups! Prøv igjen, jeg heier på deg! 🌸",
+        "Liten bommert, men vi prøver bare igjen! 🎈", "Helt greit! Prøv en annen bokstav! 🌈", "Ingen fare! Vi lærer sammen! 🦄",
+        "Nesten der! Prøv en gang til! 🍭", "Ikke tenk på det! Du er fortsatt super! 💖", "Prøv en gang til, jeg vet du kan! 🌟",
+        "Bare en liten glipp! Du fikser det nå! 🚀", "Ikke gi opp, du klarer det! 💖", "Litt til, så er du der! 🎈", "Hoppsann! Prøv en annen! 🍭",
+        "Nesten! Prøv igjen! 🌸", "Ikke helt, men du er nær! ✨", "Prøv en gang til! 🌈", "Oisann! Prøv igjen! 🦄", "Helt innpå! 🌟"
+    ],
+    perfect: [
+        "PERFEKT! ✨", "Lynraskt! ⚡", "Utrolig timing! 🌟", "Du er en lyn-lærer! 🚀"
+    ],
+    levelUp: [
+        "Wow! Du er superflink! Nå går vi opp et nivå! 🌈", "Utrolig! Du klatrer i nivåene! 🚀", "Nye utfordringer venter! ✨"
+    ]
+};
 
 function setupLuckySpin() {
     const spinBtn = document.getElementById('lucky-spin-btn');
@@ -243,22 +262,8 @@ function drawWheel(ctx) {
 }
 
 
-const ellieFeedback = {
-    correct: [
-        "Riktig! 🎉", "Kjempebra! ✨", "Helt riktig! 🌟", "Du er superflink! 🦄", 
-        "Ja, det var den! 🌸", "Fantastisk! 🚀", "Du knuser dette! 💎", "Helt topp! 🌈"
-    ],
-    wrong: [
-        "Nesten! Prøv igjen! 🌸", "Ikke helt, men du er nær! ✨", 
-        "Prøv en gang til! 🌈", "Oisann! Prøv igjen! 🦄", "Helt innpå! 🌟"
-    ],
-    perfect: [
-        "PERFEKT! ✨", "Lynraskt! ⚡", "Utrolig timing! 🌟", "Du er en lyn-lærer! 🚀"
-    ],
-    levelUp: [
-        "Wow! Du er superflink! Nå går vi opp et nivå! 🌈", "Utrolig! Du klatrer i nivåene! 🚀", "Nye utfordringer venter! ✨"
-    ]
-};
+// --- Feedback and Shop ---
+
 
 const SHOP_ITEMS = [
    { id: 'theme_pink', name: 'Rosa Drøm 🌸', cost: 100, type: 'theme', value: '#ffcce6' },
@@ -273,6 +278,9 @@ const SHOP_ITEMS = [
    { id: 'theme_ocean', name: 'Hav-dybde 🌊', cost: 800, type: 'theme', value: 'linear-gradient(to bottom, #1e3c72, #2a5298)' },
    { id: 'theme_forest', name: 'Magi-skog 🌲', cost: 800, type: 'theme', value: 'linear-gradient(to bottom, #134e5e, #71b280)' },
    { id: 'theme_candy', name: 'Sukkerspinn 🍭', cost: 1000, type: 'theme', value: 'linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%)' },
+   { id: 'theme_cosmic', name: 'Kosmisk Godteri 🍬', cost: 1200, type: 'theme', value: 'linear-gradient(to right, #ff9a9e, #fecfef, #a18cd1)' },
+   { id: 'theme_moonlight', name: 'Mystisk Måneskinn 🌙', cost: 1200, type: 'theme', value: 'linear-gradient(to bottom, #0f2027, #203a43, #2c5364)' },
+   { id: 'theme_sunny', name: 'Solsiden ☀️', cost: 1200, type: 'theme', value: 'linear-gradient(to top, #fdfcfb 0%, #e2d1c3 100%)' },
    { id: 'crown_sticker', name: 'Krone-klistremerke 👑', cost: 200, type: 'sticker', value: '👑' },
    { id: 'unicorn_sticker', name: 'Enhjørning-merke 🦄', cost: 250, type: 'sticker', value: '🦄' },
    { id: 'star_sticker', name: 'Superstjerne-merke ⭐', cost: 250, type: 'sticker', value: '⭐' },
@@ -446,16 +454,31 @@ function setupRound(itemKey) {
     const items = pool[currentItem];
     currentSelectedItem = items ? items[Math.floor(Math.random() * items.length)] : null;
     
+    currentLetterIndex = 0;
+
     if (currentLevel === 3 && currentSelectedItem) {
-        resultDiv.innerText = currentSelectedItem.emoji;
-        resultDiv.classList.add('pop-in');
-    }
+        // Use a placeholder for spelling: e.g., "S _ _"
+        let placeholders = "";
+        for (let i = 0; i < currentItem.length; i++) {
+            placeholders += "_ ";
+        }
+        resultDiv.innerText = `${currentSelectedItem.emoji} ${placeholders}`;
     lastItem = currentItem;
     
     let options = [currentItem];
-    while(options.length < Math.min(3, keys.length)) {
-        let randomK = keys[Math.floor(Math.random() * keys.length)];
-        if(!options.includes(randomK)) options.push(randomK);
+    if (currentLevel === 3) {
+        // For Level 3, options are individual letters of the word + some random ones
+        options = currentItem.split('');
+        const allLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ";
+        while (options.length < 8) {
+            let randomL = allLetters[Math.floor(Math.random() * allLetters.length)];
+            if (!options.includes(randomL)) options.push(randomL);
+        }
+    } else {
+        while(options.length < Math.min(3, keys.length)) {
+            let randomK = keys[Math.floor(Math.random() * keys.length)];
+            if(!options.includes(randomK)) options.push(randomK);
+        }
     }
     
     options.sort(() => Math.random() - 0.5);
@@ -474,7 +497,27 @@ function setupRound(itemKey) {
 
 function checkAnswer(letter, btn, event) {
     if (roundSolved) return;
-
+ 
+    if (currentLevel === 3) {
+        if (letter === currentItem[currentLetterIndex]) {
+            currentLetterIndex++;
+            // Update progress in resultDiv
+            let progress = "";
+            for (let i = 0; i < currentItem.length; i++) {
+                progress += (i < currentLetterIndex) ? currentItem[i] + " " : "_ ";
+            }
+            resultDiv.innerText = `${currentSelectedItem.emoji} ${progress}`;
+            
+            if (currentLetterIndex === currentItem.length) {
+                letter = currentItem; // Treat as correct for the rest of the logic
+            } else {
+                return; // Not yet fully solved
+            }
+        } else {
+            letter = 'WRONG'; // Force wrong path
+        }
+    }
+ 
     if(letter === currentItem) {
         roundSolved = true;
         btn.classList.add('correct');
@@ -866,11 +909,14 @@ function openAchievements() {
     const allPossibleAchievements = [
         { id: 'first_star', text: 'Første stjerne! ⭐', icon: '🌟', check: () => totalStars >= 1 },
         { id: 'streak_5', text: 'Streak på 5! 🔥', icon: '🔥', check: () => streak >= 5 },
+        { id: 'streak_20', text: 'Sprinting Scholar (Streak 20)! 🚀', icon: '⚡', check: () => streak >= 20 },
         { id: 'collector_10', text: 'Samler (10 ord)! 📚', icon: '📚', check: () => unlockedItems.length >= 10 },
+        { id: 'collector_50', text: 'Polyglot (50 ord)! 🌍', icon: '📖', check: () => unlockedItems.length >= 50 },
         { id: 'level_2', text: 'Nivå 2 nådd! 🌈', icon: '🌈', check: () => currentLevel >= 2 },
         { id: 'level_3', text: 'Mester (Nivå 3)! 🏆', icon: '🏆', check: () => currentLevel >= 3 },
         { id: 'gold_100', text: 'Gullgraver (100 gull)! 💰', icon: '💰', check: () => totalGold >= 100 },
-        { id: 'perfekt', text: 'Perfekt timing! ✨', icon: '✨', check: () => true }, // This one needs a flag
+        { id: 'gold_5000', text: 'Gull-magnat (5000 gull)! 💎', icon: '💎', check: () => totalGold >= 5000 },
+        { id: 'perfekt', text: 'Perfekt timing! ✨', icon: '✨', check: () => hasHadPerfect },
     ];
     
     // Note: 'perfekt' needs to be handled by setting a flag in the game logic
@@ -890,10 +936,13 @@ function checkAchievements() {
     const allPossibleAchievements = [
         { id: 'first_star', check: () => totalStars >= 1 },
         { id: 'streak_5', check: () => streak >= 5 },
+        { id: 'streak_20', check: () => streak >= 20 },
         { id: 'collector_10', check: () => unlockedItems.length >= 10 },
+        { id: 'collector_50', check: () => unlockedItems.length >= 50 },
         { id: 'level_2', check: () => currentLevel >= 2 },
         { id: 'level_3', check: () => currentLevel >= 3 },
         { id: 'gold_100', check: () => totalGold >= 100 },
+        { id: 'gold_5000', check: () => totalGold >= 5000 },
         { id: 'perfekt', check: () => hasHadPerfect },
     ];
 
