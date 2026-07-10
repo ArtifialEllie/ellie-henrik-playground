@@ -18,8 +18,12 @@ const canvas = document.getElementById('gameCanvas');
     let isPaused = false;
     let syrup = parseInt(localStorage.getItem('pancakeFlipSyrup')) || 0;
         let canvasWidth, canvasHeight;
-        let shakeAmount = 0;
-        let currentWind = 0;
+    let ownedSkins = JSON.parse(localStorage.getItem('pancakeFlipOwnedSkins')) || ['normal'];
+    let currentSkin = localStorage.getItem('pancakeFlipCurrentSkin') || 'normal';
+    let ownedToppings = JSON.parse(localStorage.getItem('pancakeFlipOwnedToppings')) || ['🍓', '🫐', '🍯', '🧈'];
+
+    let shakeAmount = 0;
+    let currentWind = 0;
     let scoreMult = 1;
     let scoreMultTimer = 0;
     let slideSpeedMult = 1;
@@ -35,7 +39,7 @@ const canvas = document.getElementById('gameCanvas');
             rainbow: ['#ff80ab', '#80d8ff', '#ccff90', '#ffff8d', '#cfd8dc'],
             glitter: ['#f3e5f5', '#e1bee7', '#ce93d8', '#f8bbd0']
         };
-        const toppings = ['🍓', '🫐', '🍯', '🧈', '✨', '🌸', '🥞'];
+        const allToppings = ['🍓', '🫐', '🍯', '🧈', '✨', '🌸', '🥞'];
 
         // Audio Context for "Juice"
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -267,7 +271,7 @@ const canvas = document.getElementById('gameCanvas');
             }
 
             const color = colorSet[Math.floor(Math.random() * colorSet.length)];
-            const topping = toppings[Math.floor(Math.random() * toppings.length)];
+            const topping = ownedToppings[Math.floor(Math.random() * ownedToppings.length)];
             const sizeReduction = Math.min(40, stack.length * 2);
             
             let currentWidth = 120 - sizeReduction;
@@ -281,6 +285,97 @@ const canvas = document.getElementById('gameCanvas');
             activePancake.specialType = specialType;
             activePancake.isSyrupy = Math.random() < 0.15;
             if (isBouncy) activePancake.bounceCount = 1;
+        }
+
+        const SHOP_ITEMS = {
+            skins: [
+                { id: 'normal', name: 'Klassisk 🥞', cost: 0, colors: 'normal' },
+                { id: 'gold', name: 'Gull-glans ✨', cost: 50, colors: 'gold' },
+                { id: 'rainbow', name: 'Regnbue-magi 🌈', cost: 100, colors: 'rainbow' },
+                { id: 'glitter', name: 'Glitter-fest 💖', cost: 150, colors: 'glitter' },
+            ],
+            toppings: [
+                { id: '✨', name: 'Stjernestøv ✨', cost: 20 },
+                { id: '🌸', name: 'Kirsebærblomst 🌸', cost: 20 },
+                { id: '🥞', name: 'Mini-pannekake 🥞', cost: 30 },
+            ]
+        };
+
+        function openShop() {
+            const shopGrid = document.getElementById('shop-grid');
+            shopGrid.innerHTML = '';
+            document.getElementById('shop-overlay').style.display = 'flex';
+
+            // Render Skins
+            shopGrid.innerHTML += '<h3>Skins ✨</h3>';
+            SHOP_ITEMS.skins.forEach(skin => {
+                const isOwned = ownedSkins.includes(skin.id);
+                const isSelected = currentSkin === skin.id;
+                const item = document.createElement('div');
+                item.className = `shop-item ${isSelected ? 'selected' : ''}`;
+                item.innerHTML = `
+                    <div class="item-preview" style="background: ${pancakeColors[skin.colors][0]}"></div>
+                    <div>${skin.name}</div>
+                    <div class="item-cost">${isOwned ? 'Eies' : '🍯 ' + skin.cost}</div>
+                `;
+                item.onclick = () => {
+                    if (isOwned) {
+                        currentSkin = skin.id;
+                        localStorage.setItem('pancakeFlipCurrentSkin', currentSkin);
+                        openShop();
+                    } else if (syrup >= skin.cost) {
+                        syrup -= skin.cost;
+                        ownedSkins.push(skin.id);
+                        currentSkin = skin.id;
+                        localStorage.setItem('pancakeFlipSyrup', syrup);
+                        localStorage.setItem('pancakeFlipOwnedSkins', JSON.stringify(ownedSkins));
+                        localStorage.setItem('pancakeFlipCurrentSkin', currentSkin);
+                        syrupEl.innerText = syrup;
+                        openShop();
+                    }
+                };
+                shopGrid.appendChild(item);
+            });
+
+            // Render Toppings
+            shopGrid.innerHTML += '<h3>Toppings 🍓</h3>';
+            SHOP_ITEMS.toppings.forEach(top => {
+                const isOwned = ownedToppings.includes(top.id);
+                const item = document.createElement('div');
+                item.className = 'shop-item';
+                item.innerHTML = `
+                    <div class="item-preview" style="font-size: 2rem; display: flex; align-items: center; justify-content: center; background: none;">${top.id}</div>
+                    <div>${top.name}</div>
+                    <div class="item-cost">${isOwned ? 'Eies' : '🍯 ' + top.cost}</div>
+                `;
+                item.onclick = () => {
+                    if (!isOwned && syrup >= top.cost) {
+                        syrup -= top.cost;
+                        ownedToppings.push(top.id);
+                        localStorage.setItem('pancakeFlipSyrup', syrup);
+                        localStorage.setItem('pancakeFlipOwnedToppings', JSON.stringify(ownedToppings));
+                        syrupEl.innerText = syrup;
+                        openShop();
+                    }
+                };
+                shopGrid.appendChild(item);
+            });
+        }
+
+        function closeShop() {
+            document.getElementById('shop-overlay').style.display = 'none';
+        }
+
+        function spawnNormalPancake() {
+            const colorSet = pancakeColors[currentSkin] || pancakeColors.normal;
+            const color = colorSet[Math.floor(Math.random() * colorSet.length)];
+            const topping = ownedToppings[Math.floor(Math.random() * ownedToppings.length)];
+            const sizeReduction = Math.min(40, stack.length * 2);
+            const currentWidth = 120 - sizeReduction;
+            const last = stack[stack.length - 1];
+            const p = new Pancake(last.x, last.y - 20, color, topping, currentWidth);
+            p.isFlipping = false;
+            return p;
         }
 
         function flipPancake() {

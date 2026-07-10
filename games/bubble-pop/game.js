@@ -1763,9 +1763,11 @@ function handlePop(e, isAutoPop = false) {
                } else {
                    createPopEffect(b.x, b.y, b.color);
                    b.popped = true;
+                   updateTotalPops(1);
+                   updateQuest();
                    // Normal bubbles and most other bubbles give score
                    // and use the multiplier!
-                    let poppedSpecial = false;
+                   let poppedSpecial = false;
                     // Check for special types that handle their own scoring first
                     // (These will set poppedSpecial = true)
                     if (magicDustPopsRemaining > 0) {
@@ -1911,11 +1913,12 @@ function handlePop(e, isAutoPop = false) {
                         score += 10 * multiplier;
                     }
                 }
-                didPop = true;
-            }
-            if (b.type === 'cosmic-candy') {
-                poppedSpecial = true;
-                    playPopSound(true, false);
+               didPop = true;
+           }
+           if (didPop) break;
+           if (b.type === 'cosmic-candy') {
+               poppedSpecial = true;
+               playPopSound(true, false);
                     const candyBonus = 100;
                     score += candyBonus;
                     floatingTexts.push(new FloatingText(b.x, b.y, `COSMIC CANDY! 🍭 +${candyBonus}`, '#ff69b4'));
@@ -2126,11 +2129,12 @@ function handlePop(e, isAutoPop = false) {
                         combo++;
                     }
                     createPopEffect(target.x, target.y, target.color);
-                    score += 5;
-                    updateScore();
-                    updateQuest();
-                    target.popped = true;
-                    potentialTargets.splice(targetIndex, 1);
+                   score += 5;
+                   updateScore();
+                   updateTotalPops(1);
+                   updateQuest();
+                   target.popped = true;
+                   potentialTargets.splice(targetIndex, 1);
                     popped++;
                }
            } else if (b.type === 'pet-treat') {
