@@ -4,7 +4,7 @@ var levelData = {
         items: {
             'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }],
             'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }],
-            'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cykel', emoji: '🚲' }, { name: 'Camel', emoji: '🐫' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }],
+            'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }, { name: 'Cyklist', emoji: '🚴' }],
             'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }, { name: 'Dromedar', emoji: '🐪' }],
             'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }],
             'F': [{ name: 'Fisk', emoji: '🐟' }, { name: 'Fugl', emoji: '🐦' }, { name: 'Frosk', emoji: '🐸' }, { name: 'Fjell', emoji: '🏔️' }, { name: 'Frukt', emoji: '🍐' }, { name: 'Flue', emoji: '🪰' }, { name: 'Flagg', emoji: '🚩' }, { name: 'Farge', emoji: '🎨' }, { name: 'Fløyte', emoji: '🪈' }],
@@ -25,8 +25,8 @@ var levelData = {
             'V': [{ name: 'Vannlilje', emoji: '🪷' }, { name: 'Vaffel', emoji: '🧇' }, { name: 'Vinter', emoji: '❄️' }, { name: 'Vann', emoji: '💧' }, { name: 'Vogn', emoji: '🛒' }, { name: 'Vind', emoji: '💨' }, { name: 'Vampyr', emoji: '🧛' }],
             'Y': [{ name: 'Yak', emoji: '🐂' }, { name: 'Ytterdør', emoji: '🚪' }, { name: 'Yoyo', emoji: '🪀' }, { name: 'Yoghurt', emoji: '🍦' }, { name: 'Ymse', emoji: '🌀' }],
             'Z': [{ name: 'Zebra', emoji: '🦓' }, { name: 'Zipp', emoji: '🤐' }, { name: 'Zulu', emoji: '🇿🇼' }, { name: 'Zink', emoji: '⚙️' }, { name: 'Zen', emoji: '🧘' }, { name: 'Zoom', emoji: '🔍' }, { name: 'Zink-plate', emoji: '⬜' }],
-            'W': [{ name: 'Waffle', emoji: '🧇' }, { name: 'Web', emoji: '🕸️' }, { name: 'Wifi', emoji: '📶' }, { name: 'Walkman', emoji: '🎧' }, { name: 'Watt', emoji: '💡' }],
-            'X': [{ name: 'Xylofon', emoji: '🎹' }, { name: 'X-ray', emoji: '🩻' }, { name: 'Xenia', emoji: '👩' }, { name: 'Xenon', emoji: '💡' }, { name: 'Xylitol', emoji: '🍬' }],
+            'W': [{ name: 'Web', emoji: '🕸️' }, { name: 'Wifi', emoji: '📶' }, { name: 'Walkman', emoji: '🎧' }, { name: 'Watt', emoji: '💡' }, { name: 'Wombat', emoji: '🐨' }],
+            'X': [{ name: 'Xylofon', emoji: '🎹' }, { name: 'Røntgen', emoji: '🩻' }, { name: 'Xenia', emoji: '👩' }, { name: 'Xenon', emoji: '💡' }, { name: 'Xylitol', emoji: '🍬' }],
             'Q': [{ name: 'Quiz', emoji: '❓' }, { name: 'Quiche', emoji: '🥧' }, { name: 'Qatar', emoji: '🇶🇦' }, { name: 'Quinoa', emoji: '🌾' }, { name: 'Quark', emoji: '🧀' }, { name: 'Quartz', emoji: '💎' }],
             'Æ': [{ name: 'Ærfugl', emoji: '🦆' }, { name: 'Æble', emoji: '🍎' }, { name: 'Ætt', emoji: '🌳' }],
             'Ø': [{ name: 'Ørn', emoji: '🦅' }, { name: 'Øks', emoji: '🪓' }, { name: 'Øye', emoji: '👁️' }, { name: 'Øre', emoji: '👂' }, { name: 'Østers', emoji: '🦪' }, { name: 'Øyenvippe', emoji: '👁️' }],
@@ -250,14 +250,15 @@ const letterGrid = document.getElementById('letter-grid');
     const closeGalleryBtn = document.getElementById('close-gallery-btn');
     const bonusBanner = document.getElementById('bonus-banner');
     const reviewBtn = document.getElementById('review-btn');
-if (reviewBtn) {
-    reviewBtn.onclick = () => {
-        isReviewMode = true;
-        startScreen.style.display = 'none';
-        updateStatus();
-        nextRound();
-    };
-}
+    if (reviewBtn) {
+        reviewBtn.onclick = () => {
+            isReviewMode = true;
+            startScreen.style.display = 'none';
+            document.getElementById('game-container').style.display = 'block';
+            updateStatus();
+            nextRound();
+        };
+    }
 
 const achievementsBtn = document.getElementById('achievements-btn');
 if (achievementsBtn) {
@@ -273,6 +274,7 @@ const challengeBtn = document.getElementById('challenge-btn');
     var challengeHighScore = parseInt(localStorage.getItem('bokstavspillChallengeHighScore')) || 0;
     var isChallengeMode = false;
     var isZenMode = false;
+    var isReviewMode = false;
     var powerupProgress = 0;
     const ZEN_MODE_CHECKBOX = document.getElementById('zen-mode');
 
@@ -454,6 +456,10 @@ function checkAnswer(letter, btn) {
     if (isProcessing) return;
 
    if(letter === currentItem) {
+           const avatar = document.getElementById('ellie-avatar');
+           if (avatar) avatar.style.transform = 'scale(1.3) rotate(10deg)';
+           setTimeout(() => { if (avatar) avatar.style.transform = 'scale(1) rotate(0deg)'; }, 300);
+
            btn.classList.add('correct');
            const rect = btn.getBoundingClientRect();
            const elapsed = (Date.now() - roundStartTime) / 1000;
@@ -540,12 +546,16 @@ function checkAnswer(letter, btn) {
            isProcessing = false;
            nextRound();
         }, 3000);
-   } else {
-       btn.classList.add('wrong');
+    } else {
+        btn.classList.add('wrong');
         playSfx('wrong');
-       const container = document.getElementById('game-container');
-       container.classList.add('shake');
-       setTimeout(() => container.classList.remove('shake'), 500);
+        const avatar = document.getElementById('ellie-avatar');
+        if (avatar) avatar.style.transform = 'scale(0.8) rotate(-10deg)';
+        setTimeout(() => { if (avatar) avatar.style.transform = 'scale(1) rotate(0deg)'; }, 300);
+        
+        const container = document.getElementById('game-container');
+        container.classList.add('shake');
+        setTimeout(() => container.classList.remove('shake'), 500);
         
         streak = 0;
         updateStatus();

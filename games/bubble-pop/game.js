@@ -19,6 +19,7 @@ let score = 0;
 let totalPops = parseInt(localStorage.getItem('bubblePopTotalPops')) || 0;
 let emotionPops = parseInt(localStorage.getItem('bubblePopEmotionPops')) || 0;
 let timeLeft = 30; // Default time
+let sessionPops = 0;
 let highscore = localStorage.getItem('bubblePopHighscore') || 0;
 let totalGold = parseInt(localStorage.getItem('bubblePopTotalGold')) || 0;
 let totalGoldEarned = parseInt(localStorage.getItem('bubblePopTotalGoldEarned')) || 0;
@@ -1617,12 +1618,6 @@ function handlePop(e, isAutoPop = false) {
     if (audioCtx.state === 'suspended') {
         audioCtx.resume();
     }
-
-    if (!isAutoPop) {
-        const rect = canvas.getBoundingClientRect();
-        const mouseXRaw = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
-        const mouseYRaw = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
-    }
     
     const petDist = Math.hypot(mouseX - pet.x, mouseY - (pet.y + pet.floatOffset));
     if (!isAutoPop && petDist < pet.size) {
@@ -1663,9 +1658,10 @@ function handlePop(e, isAutoPop = false) {
         if (dist < b.radius + 10) {
             if (bossActive && b.type === 'stinky') {
                 damageBoss(10);
-                floatingTexts.push(new FloatingText(b.x, b.y, 'BOSS DAMAGE! -10', 'white'));
-                b.popped = true;
+               floatingTexts.push(new FloatingText(b.x, b.y, 'BOSS DAMAGE! -10', 'white'));
+               b.popped = true;
                totalPops++;
+               sessionPops++;
                updateQuest();
                didPop = true;
                break;
@@ -1923,13 +1919,14 @@ function handlePop(e, isAutoPop = false) {
                             combo++;
                         }
                         createPopEffect(bub.x, bub.y, bub.color);
-                        score += 5;
-                        floatingTexts.push(new FloatingText(bub.x, bub.y, `+5`, bub.color));
-                                bub.popped = true; // Mark for removal
-                        totalPops++;
-                        updateQuest();
-                    }
-                });
+                       score += 5;
+                       floatingTexts.push(new FloatingText(bub.x, bub.y, `+5`, bub.color));
+                               bub.popped = true; // Mark for removal
+                       totalPops++;
+                       sessionPops++;
+                       updateQuest();
+                   }
+               });
                
                triggerFrenzy();
                createPopEffect(b.x, b.y, 'rainbow');
@@ -2033,13 +2030,14 @@ function handlePop(e, isAutoPop = false) {
                         combo++;
                     }
                    createPopEffect(target.x, target.y, target.color);
-                   score += 10;
-                   floatingTexts.push(new FloatingText(target.x, target.y, `+10`, target.color));
-                   target.popped = true;
-                   totalPops++;
-                   updateQuest();
-                   potentialTargets.splice(targetIndex, 1);
-                   popped++;
+                  score += 10;
+                  floatingTexts.push(new FloatingText(target.x, target.y, `+10`, target.color));
+                  target.popped = true;
+                  totalPops++;
+                  sessionPops++;
+                  updateQuest();
+                  potentialTargets.splice(targetIndex, 1);
+                  popped++;
                }
            } else if (b.type === 'pet-treat') {
               playPopSound(true, false);
@@ -2111,12 +2109,13 @@ function handlePop(e, isAutoPop = false) {
                    if (otherBubble !== b) {
                        if (otherBubble.type !== 'bomb' && otherBubble.type !== 'stinky') {
                             combo++;
-                           createPopEffect(otherBubble.x, otherBubble.y, otherBubble.color);
-                           score += 10;
-                           totalPops++;
-                           updateQuest();
-                       } else {
-                           createPopEffect(otherBubble.x, otherBubble.y, '#444');
+                          createPopEffect(otherBubble.x, otherBubble.y, otherBubble.color);
+                          score += 10;
+                          totalPops++;
+                          sessionPops++;
+                          updateQuest();
+                      } else {
+                          createPopEffect(otherBubble.x, otherBubble.y, '#444');
                        }
                    }
                });
@@ -2231,12 +2230,13 @@ function handlePop(e, isAutoPop = false) {
 
            if (b.type !== 'bomb' && b.type !== 'stinky') {
                 didPop = true;
-            }
+           }
            b.popped = true;
-            totalPops++;
-            localStorage.setItem('bubblePopTotalPops', totalPops);
-            updateQuest();
-        }
+           totalPops++;
+           sessionPops++;
+           localStorage.setItem('bubblePopTotalPops', totalPops);
+           updateQuest();
+       }
         if (didPop && currentAccessory === 'Cosmic Cape' && Math.random() < 0.002) {
             triggerFrenzy();
         }
@@ -2623,17 +2623,18 @@ function gameOver() {
         highscoreEl.innerText = highscore;
         statusText.innerText = "NY REKORD! 🎉";
     } else {
-        statusText.innerText = "Tid er ute! 🌸";
-    }
-    
-    finalScoreEl.innerText = `Du poppet ${score} bobler!`;
-    overlay.style.display = 'block';
+       statusText.innerText = "Tid er ute! 🌸";
+   }
+   
+   finalScoreEl.innerText = `Du poppet ${sessionPops} bobler!`;
+   overlay.style.display = 'block';
 }
 
 function resetGame() {
     score = 0;
     timeLeft = 30;
     combo = 0;
+    sessionPops = 0;
     multiplier = 1;
     comboBar.style.width = '0%';
     comboText.innerText = ''; 
