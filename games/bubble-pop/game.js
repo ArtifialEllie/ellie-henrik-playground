@@ -56,7 +56,7 @@ let shieldActive = false;
 
 
 function checkBossMilestones() {
-    const milestone = BOSS_MILESTONES.find(m => score >= m.score && lastBossCheckpoint < m.score);
+    const milestone = BOSS_CONFIG.find(m => score >= m.score && lastBossCheckpoint < m.score);
     if (milestone) {
         floatingTexts.push(new FloatingText(canvasWidth / 2, canvasHeight / 2, milestone.text, 'orange'));
         if (!bossActive) {
@@ -1683,7 +1683,7 @@ function handlePop(e, isAutoPop = false) {
                     // Check for special types that handle their own scoring first
                     // (These will set poppedSpecial = true)
                     if (magicDustPopsRemaining > 0) {
-                        score += 5 * multiplier;
+                        score += Math.floor(5 * multiplier);
                         magicDustPopsRemaining--;
                         floatingTexts.push(new FloatingText(b.x, b.y, `+${5 * multiplier} ✨`, 'white'));
                     }
