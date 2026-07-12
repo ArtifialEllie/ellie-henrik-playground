@@ -1471,17 +1471,13 @@ function triggerStarfall() {
 
 function triggerMagnetism() {
     isMagnetic = true;
-    const magnetAlert = document.createElement('div');
-    magnetAlert.id = 'magnet-alert';
-    magnetAlert.className = 'alert-text';
-    magnetAlert.innerText = 'MAGNETIC PULL! 🧲';
-    document.body.appendChild(magnetAlert);
+    const magnetAlert = createAlert('magnet-alert', 'MAGNETIC PULL! 🧲');
     
     setTimeout(() => {
         magnetAlert.remove();
         isMagnetic = false;
     }, 5000);
-
+    
     const magnetInterval = setInterval(() => {
         if (!isMagnetic) {
             clearInterval(magnetInterval);
