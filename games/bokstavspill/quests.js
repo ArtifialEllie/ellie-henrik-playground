@@ -48,6 +48,7 @@ function completeQuest() {
     if (!quest) return;
 
     totalStars += quest.reward;
+    localStorage.setItem('bokstavspillStars', totalStars);
     // Since bokstavspill doesn't have gold, we can just give extra stars or maybe add gold later.
     // For now, let's just give stars.
     

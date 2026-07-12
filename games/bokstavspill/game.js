@@ -2,8 +2,8 @@ var levelData = {
     1: {
         name: "Enkel",
         items: {
-            'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }],
-            'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }],
+            'A': [{ name: 'Ape', emoji: '🐒' }, { name: 'Ananas', emoji: '🍍' }, { name: 'Appelsin', emoji: '🍊' }, { name: 'Albatros', emoji: '🐦' }, { name: 'Avis', emoji: '📰' }, { name: 'Aure', emoji: '🐟' }, { name: 'Apotek', emoji: '💊' }, { name: 'Asterix', emoji: '🛡️' }, { name: 'Akkord', emoji: '🎸' }, { name: 'Aure', emoji: '🐟' }],
+            'B': [{ name: 'Bjørn', emoji: '🐻' }, { name: 'Banan', emoji: '🍌' }, { name: 'Bil', emoji: '🚗' }, { name: 'Ball', emoji: '⚽' }, { name: 'Båt', emoji: '⛵' }, { name: 'Bok', emoji: '📖' }, { name: 'Bille', emoji: '🐞' }, { name: 'Bær', emoji: '🍓' }, { name: 'Bursdag', emoji: '🎂' }, { name: 'Buss', emoji: '🚌' }, { name: 'Bikube', emoji: '🐝' }, { name: 'Bølge', emoji: '🌊' }, { name: 'Blyant', emoji: '✏️' }, { name: 'Børste', emoji: '🪮' }],
             'C': [{ name: 'Cirkus', emoji: '🎪' }, { name: 'Cola', emoji: '🥤' }, { name: 'Candy', emoji: '🍬' }, { name: 'Cello', emoji: '🎻' }, { name: 'Champagne', emoji: '🍾' }, { name: 'Cyklist', emoji: '🚴' }],
             'D': [{ name: 'Delfin', emoji: '🐬' }, { name: 'Drage', emoji: '🐉' }, { name: 'Dukke', emoji: '🪆' }, { name: 'Dinosaur', emoji: '🦖' }, { name: 'Dør', emoji: '🚪' }, { name: 'Dykkermaske', emoji: '🤿' }, { name: 'Diamant', emoji: '💎' }, { name: 'Dromedar', emoji: '🐪' }],
             'E': [{ name: 'Elefant', emoji: '🐘' }, { name: 'Eple', emoji: '🍎' }, { name: 'Egg', emoji: '🥚' }, { name: 'Ekorrn', emoji: '🐿️' }, { name: 'Eland', emoji: '🦌' }, { name: 'Emu', emoji: '🐦' }],
@@ -21,7 +21,7 @@ var levelData = {
             'R': [{ name: 'Rødrev', emoji: '🦊' }, { name: 'Robot', emoji: '🤖' }, { name: 'Regnbue', emoji: '🌈' }, { name: 'Rake', emoji: '🧹' }, { name: 'Reker', emoji: '🦐' }, { name: 'Rute', emoji: '🏁' }, { name: 'Radio', emoji: '📻' }],
             'S': [{ name: 'Sel', emoji: '🦭' }, { name: 'Sol', emoji: '☀️' }, { name: 'Slange', emoji: '🐍' }, { name: 'Snegle', emoji: '🐌' }, { name: 'Svane', emoji: '🦢' }, { name: 'Sykkel', emoji: '🚲' }, { name: 'Seng', emoji: '🛏️' }, { name: 'Sugerør', emoji: '🥤' }],
             'T': [{ name: 'Tiger', emoji: '🐯' }, { name: 'Tog', emoji: '🚂' }, { name: 'Traktor', emoji: '🚜' }, { name: 'Turteldue', emoji: '🕊️' }, { name: 'Tann', emoji: '🦷' }, { name: 'Telt', emoji: '⛺' }, { name: 'Tromme', emoji: '🥁' }],
-            'U': [{ name: 'Ugle', emoji: '🦉' }, { name: 'Ur', emoji: '⌚' }, { name: 'Underbukse', emoji: '🩲' }, { name: 'Ulv', emoji: '🐺' }, { name: 'Ull', emoji: '🧶' }, { name: 'Utgang', emoji: '🚪' }, { name: 'UFO', emoji: '🛸' }],
+            'U': [{ name: 'Ugle', emoji: '🦉' }, { name: 'Ur', emoji: '⌚' }, { name: 'Underbukse', emoji: '🩲' }, { name: 'Ulv', emoji: '🐺' }, { name: 'Ull', emoji: '🧶' }, { name: 'Utgang', emoji: '🚪' }, { name: 'UFO', emoji: '🛸' }, { name: 'Ulike', emoji: '🌈' }],
             'V': [{ name: 'Vannlilje', emoji: '🪷' }, { name: 'Vaffel', emoji: '🧇' }, { name: 'Vinter', emoji: '❄️' }, { name: 'Vann', emoji: '💧' }, { name: 'Vogn', emoji: '🛒' }, { name: 'Vind', emoji: '💨' }, { name: 'Vampyr', emoji: '🧛' }],
             'Y': [{ name: 'Yak', emoji: '🐂' }, { name: 'Ytterdør', emoji: '🚪' }, { name: 'Yoyo', emoji: '🪀' }, { name: 'Yoghurt', emoji: '🍦' }, { name: 'Ymse', emoji: '🌀' }],
             'Z': [{ name: 'Zebra', emoji: '🦓' }, { name: 'Zipp', emoji: '🤐' }, { name: 'Zulu', emoji: '🇿🇼' }, { name: 'Zink', emoji: '⚙️' }, { name: 'Zen', emoji: '🧘' }, { name: 'Zoom', emoji: '🔍' }, { name: 'Zink-plate', emoji: '⬜' }],
@@ -36,7 +36,7 @@ var levelData = {
     2: {
         name: "Lure Lyder",
         items: {
-            'Kj': [{ name: 'Kjeks', emoji: '🍪', audioHint: 'lyden i starten av kjeks' }, { name: 'Kjole', emoji: '👗', audioHint: 'lyden i starten av kjole' }, { name: 'Kjele', emoji: '🍲', audioHint: 'lyden i starten av kjele' }, { name: 'Kjeft', emoji: '👄', audioHint: 'lyden i starten av kjeft' }, { name: 'Kjærlighet', emoji: '❤️', audioHint: 'lyden i starten av kjærlighet' }, { name: 'Kjelke', emoji: '🛷', audioHint: 'lyden i starten av kjelke' }],
+            'Kj': [{ name: 'Kjeks', emoji: '🍪', audioHint: 'lyden i starten av kjeks' }, { name: 'Kjole', emoji: '👗', audioHint: 'lyden i starten av kjole' }, { name: 'Kjele', emoji: '🍲', audioHint: 'lyden i starten av kjele' }, { name: 'Kjeft', emoji: '👄', audioHint: 'lyden i starten av kjeft' }, { name: 'Kjærlighet', emoji: '❤️', audioHint: 'lyden i starten av kjærlighet' }, { name: 'Kjelke', emoji: '🛷', audioHint: 'lyden i starten av kjelke' }, { name: 'Kjempe', emoji: '👹', audioHint: 'lyden i starten av kjempe' }],
             'Skj': [{ name: 'Skjorte', emoji: '👕', audioHint: 'lyden i starten av skjorte' }, { name: 'Skjold', emoji: '🛡️', audioHint: 'lyden i starten av skjold' }, { name: 'Skje', emoji: '🥄', audioHint: 'lyden i starten av skje' }, { name: 'Skjema', emoji: '📝', audioHint: 'lyden i starten av skjema' }],
             'Sj': [{ name: 'Sjø', emoji: '🌊', audioHint: 'lyden i starten av sjø' }, { name: 'Sjokolade', emoji: '🍫', audioHint: 'lyden i starten av sjokolade' }, { name: 'Sjiraff', emoji: '🦒', audioHint: 'lyden i starten av sjiraff' }, { name: 'Sjarm', emoji: '🌟', audioHint: 'lyden i starten av sjarm' }, { name: 'Sjåfør', emoji: '👨‍✈️', audioHint: 'lyden i starten av sjåfør' }, { name: 'Sjampansje', emoji: '🐒', audioHint: 'lyden i starten av sjampansje' }],
             'Ng': [{ name: 'Ring', emoji: '💍', audioHint: 'lyden i slutten av ring' }, { name: 'Sang', emoji: '🎶', audioHint: 'lyden i slutten av sang' }, { name: 'Lang', emoji: '📏', audioHint: 'lyden i slutten av lang' }, { name: 'Bang', emoji: '💥', audioHint: 'lyden i slutten av bang' }, { name: 'Kongle', emoji: '🌲', audioHint: 'lyden i starten av kongle' }],
@@ -47,7 +47,7 @@ var levelData = {
             'Hv': [{ name: 'Hva', emoji: '❓', audioHint: 'lyden i starten av hva' }, { name: 'Hvit', emoji: '⬜', audioHint: 'lyden i starten av hvit' }, { name: 'Hvor', emoji: '📍', audioHint: 'lyden i starten av hvor' }, { name: 'Hvem', emoji: '👤', audioHint: 'lyden i starten av hvem' }],
             'Gj': [{ name: 'Gjøk', emoji: '🐦', audioHint: 'lyden i starten av gjøk' }, { name: 'Gjørme', emoji: '💩', audioHint: 'lyden i starten av gjørme' }, { name: 'Gjøre', emoji: '🛠️', audioHint: 'lyden i starten av gjøre' }],
             'Sk': [{ name: 'Skole', emoji: '🏫', audioHint: 'lyden i starten av skole' }, { name: 'Skip', emoji: '🚢', audioHint: 'lyden i starten av skip' }, { name: 'Skje', emoji: '🥄', audioHint: 'lyden i starten av skje' }],
-            'St': [{ name: 'Stjerne', emoji: '⭐', audioHint: 'lyden i starten av stjerne' }, { name: 'Stol', emoji: '🪑', audioHint: 'lyden i starten av stol' }, { name: 'Stein', emoji: '🪨', audioHint: 'lyden i starten av stein' }],
+            'St': [{ name: 'Stjerne', emoji: '⭐', audioHint: 'lyden i starten av stjerne' }, { name: 'Stol', emoji: '🪑', audioHint: 'lyden i starten av stol' }, { name: 'Stein', emoji: '🪨', audioHint: 'lyden i starten av stein' }, { name: 'Strømpe', emoji: '🧦', audioHint: 'lyden i starten av strømpe' }],
             'Fl': [{ name: 'Flue', emoji: '🪰', audioHint: 'lyden i starten av flue' }, { name: 'Flagg', emoji: '🚩', audioHint: 'lyden i starten av flagg' }, { name: 'Flaske', emoji: '🍼', audioHint: 'lyden i starten av flaske' }],
             'Pr': [{ name: 'Prat', emoji: '🗣️', audioHint: 'lyden i starten av prat' }, { name: 'Prinsesse', emoji: '👸', audioHint: 'lyden i starten av prinsesse' }],
             'Tr': [{ name: 'Tre', emoji: '🌳', audioHint: 'lyden i starten av tre' }, { name: 'Tromme', emoji: '🥁', audioHint: 'lyden i starten av tromme' }, { name: 'Tog', emoji: '🚂', audioHint: 'lyden i starten av tog' }],
@@ -183,7 +183,11 @@ var levelData = {
             "Kjempebra! Du har helt kontroll på lydene! 🎧🌈",
             "Wow! Du er jo en bokstav-superhelt! 🦸‍♂️✨",
             "Helt fantastisk! Du gjør meg så glad! 🥰🌸",
-            "Suksess! Du er en ekte mester! 🏆✨"
+            "Suksess! Du er en ekte mester! 🏆✨",
+            "Du er jo en bokstav-magiker! 🎩✨",
+            "Helt utrolig! Du stråler av kunnskap! ☀️",
+            "Din hjerne er som en superdatamaskin! 🧠⚡",
+            "Ellie hopper av glede! Boing boing! 🐰💖"
         ],
         wrong: [
             "Nesten! Prøv en gang til, du klarer det! 💪",
@@ -215,7 +219,11 @@ var levelData = {
             "Pust ut, smil, og prøv igjen! Du fikser det! 😊✨",
             "Lille venn, bare et lite forsøk til! 🍭",
             "Ikke gi opp nå! Du er nesten i mål! 🚀",
-            "Det var en lure-bokstav! Prøv igjen! 😜✨"
+            "Det var en lure-bokstav! Prøv igjen! 😜✨",
+            "Helt greit! Til neste gang! 🌸",
+            "Ikke tenk på det, du er fortsatt superflink! 🌈",
+            "Prøv en gang til, jeg har full tro på deg! 🌟",
+            "Lille venn, bare ett lite forsøk til! 🍭"
         ]
     };
     // Add a little more a friendly encouragement to the wrong answers
@@ -382,8 +390,8 @@ function speakPrompt() {
     } else if (currentLevel === 2) {
         // Gjør det mer utfordrende: ikke si hva lyden er i prompten, 
         // men be brukeren lytte etter lyden i ordet som følger.
-        audioText = `Hvilken lyd starter dette ordet med? ... ${data.name}`;
-    } else {
+        audioText = `Hvilken lyd hører du i dette ordet? ... ${data.name}`;
+   } else {
         audioText = `Hvilket ord er dette? ... ${data.name}`;
     }
 
@@ -773,6 +781,9 @@ function updateBadges() {
     if (unlockedItems.length >= 200) badges.push('Bokstav-Bibliotekar 🏛️📚');
     if (totalStars >= 1000) badges.push('Kosmisk Lys 🌌✨');
     if (bestStreak >= 10) badges.push('Combo-Kongen 💥');
+    if (totalStars >= 2000) badges.push('Stjerne-Galakse 🌌⭐');
+    if (unlockedItems.length >= 300) badges.push('Lyd-Leksikon 📚✨');
+    if (bestStreak >= 150) badges.push('Uendelig Visdom ♾️👑');
     if (currentLevel === 3 && unlockedItems.length >= 50) badges.push('Lyd-Lærling 🎓');
     
     badges.forEach(b => {
