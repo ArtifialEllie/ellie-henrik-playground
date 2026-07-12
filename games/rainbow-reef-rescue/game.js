@@ -129,6 +129,30 @@ let companion = null;
 
 const COLORS = ['#FF69B4', '#00FF7F', '#00BFFF', '#FFD700', '#FF4500', '#DA70D6'];
 
+const FISH_SPECIES = {
+    NORMAL: [
+        { name: 'Clownfish', emoji: '🐠', color: '#FF8C00' },
+        { name: 'Blue Tang', emoji: '🐟', color: '#0000FF' },
+        { name: 'Yellow Tang', emoji: '🐡', color: '#FFFF00' },
+        { name: 'Parrotfish', emoji: '🌈', color: '#FF69B4' },
+    ],
+    FAST: [
+        { name: 'Tuna', emoji: '🐟', color: '#C0C0C0' },
+        { name: 'Marlin', emoji: '🐬', color: '#4682B4' },
+        { name: 'Swordfish', emoji: '🐟', color: '#708090' },
+    ],
+    SHY: [
+        { name: 'Seahorse', emoji: '🐴', color: '#FFA500' },
+        { name: 'Pufferfish', emoji: '🐡', color: '#E0FFFF' },
+        { name: 'Glassfish', emoji: '🫧', color: '#FFFFFF' },
+    ],
+    RARE: [
+        { name: 'Golden Fish', emoji: '🌟', color: '#FFD700' },
+        { name: 'Rainbow Fish', emoji: '🌈', color: '#FF00FF' },
+        { name: 'Crystal Fish', emoji: '💎', color: '#E0FFFF' },
+    ]
+};
+
 class Fish {
     constructor(isEnemy = false) {
         this.isEnemy = isEnemy;
@@ -161,8 +185,14 @@ class Fish {
         this.baseSpeed = this.speed;
 
         this.angle = Math.atan2(player.y - this.y, player.x - this.x);
-        this.color = this.isEnemy ? '#4B0082' : 
-                     (this.type === 'RARE' ? '#FFD700' : (this.type === 'SHY' ? '#E0FFFF' : (this.type === 'FAST' ? '#00FFFF' : COLORS[Math.floor(Math.random() * COLORS.length)])));
+        if (this.isEnemy) {
+            this.color = '#4B0082';
+        } else {
+            const speciesList = FISH_SPECIES[this.type];
+            const species = speciesList[Math.floor(Math.random() * speciesList.length)];
+            this.species = species;
+            this.color = species.color;
+        }
     }
 
     update() {
@@ -492,9 +522,11 @@ function checkCollisions() {
         if (dist < player.radius + friend.radius) {
             rescuedCount++;
             rescuedElement.innerText = `Friends Rescued: ${rescuedCount}`;
+            const speciesName = friend.species ? friend.species.name : 'friend';
+            const speciesEmoji = friend.species ? friend.species.emoji : '🐠';
 
             const feedback = ellieFeedback.rescue[Math.floor(Math.random() * ellieFeedback.rescue.length)];
-            showFloatingText(feedback, friend.x, friend.y - 40);
+            showFloatingText(`${speciesEmoji} ${speciesName}! ${feedback}`, friend.x, friend.y - 40);
 
             // Level Up Logic
             if (rescuedCount > 0 && rescuedCount % 5 === 0) {
