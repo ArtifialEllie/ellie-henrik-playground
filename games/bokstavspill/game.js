@@ -249,7 +249,22 @@ const letterGrid = document.getElementById('letter-grid');
     const collectionOverlay = document.getElementById('collection-overlay');
     const closeGalleryBtn = document.getElementById('close-gallery-btn');
     const bonusBanner = document.getElementById('bonus-banner');
-    const challengeBtn = document.getElementById('challenge-btn');
+    const reviewBtn = document.getElementById('review-btn');
+if (reviewBtn) {
+    reviewBtn.onclick = () => {
+        isReviewMode = true;
+        startScreen.style.display = 'none';
+        updateStatus();
+        nextRound();
+    };
+}
+
+const achievementsBtn = document.getElementById('achievements-btn');
+if (achievementsBtn) {
+    achievementsBtn.onclick = openAchievements;
+}
+
+const challengeBtn = document.getElementById('challenge-btn');
     const challengeRestartBtn = document.getElementById('challenge-restart-btn');
     const timerDisplay = document.getElementById('timer-display');
     const highScoreDisplay = document.getElementById('high-score-display');
