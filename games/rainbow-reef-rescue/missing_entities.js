@@ -98,7 +98,13 @@ class Coral {
     draw() {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        // Draw a more organic coral shape using multiple overlapping circles
+        for (let i = 0; i < 5; i++) {
+            const offsetX = Math.cos(i * Math.PI * 0.4) * (this.radius * 0.5);
+            const offsetY = Math.sin(i * Math.PI * 0.4) * (this.radius * 0.5);
+            ctx.moveTo(this.x + offsetX, this.y + offsetY);
+            ctx.arc(this.x + offsetX, this.y + offsetY, this.radius * 0.6, 0, Math.PI * 2);
+        }
         ctx.fillStyle = this.color;
         ctx.fill();
         ctx.strokeStyle = 'rgba(0,0,0,0.3)';
@@ -114,6 +120,7 @@ class MagicCoral extends Coral {
         this.isMagic = true;
         this.color = 'gold';
         this.pulse = 0;
+        this.cooldown = 0;
     }
     draw() {
         this.pulse += 0.05;

@@ -558,6 +558,24 @@ function checkCollisions() {
         });
     }
 
+    // Check Magic Coral interaction
+    corals.forEach(coral => {
+        if (coral.isMagic) {
+            const dist = Math.hypot(player.x - coral.x, player.y - coral.y);
+            if (dist < player.radius + coral.radius * 1.5) {
+                if (coral.cooldown <= 0) {
+                    const randomType = ['SHIELD', 'TURBO', 'MAGNET', 'FREEZE'][Math.floor(Math.random() * 4)];
+                    const key = randomType.toLowerCase();
+                    playerStatus[key] = 300;
+                    showFloatingText(`Magic Coral Gift: ${randomType}! ✨`, coral.x, coral.y - 40);
+                    playSound(700, 'sine', 0.3);
+                    createParticles(coral.x, coral.y, 'gold', 20);
+                    coral.cooldown = 600; // 10 seconds cooldown
+                }
+            }
+        }
+    });
+
     // Check friend rescue
     friends.forEach((friend, index) => {
         const dist = Math.hypot(player.x - friend.x, player.y - friend.y);
@@ -998,6 +1016,13 @@ function gameLoop() {
     if (currentEvent === 'PEARL_STORM' && Math.random() < 0.1) {
         pearls.push(new Pearl());
     }
+
+    // Update magic coral cooldowns
+    corals.forEach(coral => {
+        if (coral.isMagic && coral.cooldown > 0) {
+            coral.cooldown--;
+        }
+    });
 
     // Spawn power-ups occasionally
     if (Math.random() < 0.002) {
