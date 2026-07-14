@@ -46,6 +46,14 @@ body {
     opacity: 1;
     transform: scale(1.2);
 }
+.combo-bounce {
+    animation: comboBounce 0.3s ease-out;
+}
+@keyframes comboBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1.2); }
+}
 
 #combo-bar-container {
     position: absolute;

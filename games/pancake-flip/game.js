@@ -457,11 +457,15 @@ const canvas = document.getElementById('gameCanvas');
                 }
                 updateComboBar();
                 shakeAmount = 5; 
-                if (combo > 1) {
-                    comboEl.classList.add('show');
-                            comboValEl.innerText = combo;
-                        }
-                        if (combo >= 10) {
+                    if (combo > 1) {
+                        comboEl.classList.add('show');
+                        comboValEl.innerText = combo;
+                        
+                        // Add a little bounce effect when combo increases
+                        comboEl.classList.add('combo-bounce');
+                        setTimeout(() => comboEl.classList.remove('combo-bounce'), 300);
+                    }
+                    if (combo >= 10) {
                             document.body.classList.add('fever-mode');
                             feverText.classList.add('show');
                             
@@ -479,12 +483,13 @@ const canvas = document.getElementById('gameCanvas');
                             feverText.classList.remove('show');
                         }
                     } else {
-                    combo = 0;
-                    comboEl.classList.remove('show');
-                    score += 1;
-                    playSound(440, 'sine', 0.1);
-                    updateComboBar();
-                }
+                        combo = 0;
+                        comboEl.classList.remove('show');
+                        score += 1;
+                        playSound(440, 'sine', 0.1);
+                        updateComboBar();
+                        shakeAmount = 3; // Slight shake on combo break
+                    }
 
                     // Ellie's Sneeze! 🤧
                     if (Math.random() < 0.05) {
