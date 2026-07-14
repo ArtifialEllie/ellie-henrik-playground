@@ -143,6 +143,12 @@ class Balloon {
             this.points = 3;
             this.speedMultiplier = 1.3;
         } else if (rand < 0.25) {
+            this.type = 'SQUEEZE';
+            this.color = '#E6E6FA';
+            this.points = 4;
+            this.speedMultiplier = 0.7;
+            this.isSqueezable = true;
+        } else if (rand < 0.3) {
             this.type = 'CLUSTER';
             this.color = '#B2EBF2';
             this.points = 1;
@@ -438,6 +444,15 @@ function handleInput(e) {
             if (dist < balloon.radius) {
                 balloon.pop();
                 
+                if (balloon.isSqueezable) {
+                    // Squeeze effect: pop 2-3 more nearby balloons
+                    balloons.forEach(b => {
+                        if (b !== balloon && Math.hypot(b.x - balloon.x, b.y - balloon.y) < 150) {
+                            b.pop();
+                        }
+                    });
+                }
+
                 // Combo System
                 const now = Date.now();
                 if (now - lastPopTime < 1000) {
