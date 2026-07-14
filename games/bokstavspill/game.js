@@ -146,39 +146,7 @@ const ellieEncouragement = {
     bossSlay: ["Løven hadde ingen sjanse mot deg! 🦁💥", "Du knuste utfordringen! 🏆", "Helt magisk seier! ✨"]
 };
 
-    const ellieFeedback = {
-        correct: [
-            "Helt riktig! Du er en stjerne! ⭐",
-            "Wow! For en fantastisk innsats! 🌈",
-            "Heia! Du knuser dette! 🚀",
-            "Riktig! Ellie er så stolt av deg! 💖",
-            "Kjempebra! Du er superflink! ✨",
-            "Ja! Du traff blink! 🎯",
-            "Utrolig! Du er en ekte bokstav-mester! 📚",
-            "Helt perfekt! Du er helt rå! 🌟",
-            "Super! Du får en virtuell klem! 🤗",
-            "Fantastisk! Du er ustopperlig! ⚡",
-            "Ja ja ja! Du er en ekte proff! 🎓",
-            "Helt magisk! Du stråler! ✨",
-            "Oi! Se på deg! En ekte bokstav-helt! 🦸‍♀️",
-            "Sukkertopp! Det var helt riktig! 🍭",
-            "Du er så flink at jeg nesten hopper av glede! 🐰",
-            "Oi, for en match! 🎈", "Du er en bokstav-magiker! 🪄", "Helt perfekt! 🍬", "Wow, du ser alt! 🔍"
-        ],
-        wrong: [
-            "Nesten! Prøv en gang til, du klarer det! 💪",
-            "Ikke helt, men du er på god vei! ✨",
-            "Ups! Prøv igjen, jeg heier på deg! 🌸",
-            "Liten bommert, men vi prøver bare igjen! 🎈",
-            "Helt greit! Prøv en annen bokstav! 🌈",
-            "Ingen fare! Vi lærer sammen! 🦄",
-            "Nesten der! Prøv en gang til! 🍭",
-            "Ikke tenk på det! Du er fortsatt super! 💖",
-            "Prøv en gang til, jeg vet du kan! 🌟",
-            "Bare en liten glipp! Du fikser det nå! 🚀",
-            "Ikke gi opp, du klarer det! 💖", "Litt til, så er du der! 🎈", "Hoppsann! Prøv en annen! 🍭"
-        ]
-    };
+    // Removed duplicate ellieFeedback definition
 
 function setupLuckySpin() {
     const spinBtn = document.getElementById('lucky-spin-btn');
@@ -483,12 +451,15 @@ function setupRound(itemKey) {
 function checkAnswer(letter, btn, event) {
     if (roundSolved) return;
 
-    if(letter === currentItem) {
-        roundSolved = true;
-        btn.classList.add('correct');
-        if (streak === 5) speak(ellieEncouragement.streak5[Math.floor(Math.random() * ellieEncouragement.streak5.length)]);
-        if (streak === 10) speak(ellieEncouragement.streak10[Math.floor(Math.random() * ellieEncouragement.streak10.length)]);
-        if (streak === 20) speak(ellieEncouragement.streak20[Math.floor(Math.random() * ellieEncouragement.streak20.length)]);
+   if(letter === currentItem) {
+       roundSolved = true;
+       btn.classList.add('correct');
+       btn.classList.add('correct-bounce');
+       setTimeout(() => btn.classList.remove('correct-bounce'), 400);
+       streak++;
+       if (streak === 5) speak(ellieEncouragement.streak5[Math.floor(Math.random() * ellieEncouragement.streak5.length)]);
+       if (streak === 10) speak(ellieEncouragement.streak10[Math.floor(Math.random() * ellieEncouragement.streak10.length)]);
+       if (streak === 20) speak(ellieEncouragement.streak20[Math.floor(Math.random() * ellieEncouragement.streak20.length)]);
 
         if (bossActive) {
             bossHealth--;
