@@ -137,7 +137,15 @@ var levelData = {
         },
     },
 };
-    
+
+const ellieEncouragement = {
+    streak5: ["Du er helt rå! 🌟", "Fem på rad! Wow! 🚀", "Du flyr gjennom dette! 🌈"],
+    streak10: ["Tusen ganger bra! 💎", "Du er en ekte mester! 🏆", "Ingenting stopper deg nå! ✨"],
+    streak20: ["Helt utrolig! Du er i sonen! 🔥", "Dette er rekordnivå! 🌟", "Du er bokstav-kongen/dronningen! 👑"],
+    nearMiss: ["Sykkelen er nesten hjemme! 🚲", "Bare en liten bit til! ✨", "Du er så nær! 🌸"],
+    bossSlay: ["Løven hadde ingen sjanse mot deg! 🦁💥", "Du knuste utfordringen! 🏆", "Helt magisk seier! ✨"]
+};
+
     const ellieFeedback = {
         correct: [
             "Helt riktig! Du er en stjerne! ⭐",
@@ -478,7 +486,9 @@ function checkAnswer(letter, btn, event) {
     if(letter === currentItem) {
         roundSolved = true;
         btn.classList.add('correct');
-        streak++;
+        if (streak === 5) speak(ellieEncouragement.streak5[Math.floor(Math.random() * ellieEncouragement.streak5.length)]);
+        if (streak === 10) speak(ellieEncouragement.streak10[Math.floor(Math.random() * ellieEncouragement.streak10.length)]);
+        if (streak === 20) speak(ellieEncouragement.streak20[Math.floor(Math.random() * ellieEncouragement.streak20.length)]);
 
         if (bossActive) {
             bossHealth--;
@@ -580,6 +590,7 @@ function checkAnswer(letter, btn, event) {
         btn.classList.add('wrong');
     if (zenModeCheckbox && zenModeCheckbox.checked) {
         // Zen mode: no streak penalty, no game over in challenge
+        speak(ellieEncouragement.nearMiss[Math.floor(Math.random() * ellieEncouragement.nearMiss.length)]);
         streak = Math.max(0, streak - 1);
         
         // Track mistake
@@ -1153,6 +1164,7 @@ function defeatBoss() {
     
     speak(`Hurra! Du beseiret Lyd-Løven! Du fikk ${rewardStars} stjerner og ${rewardGold} gull!`);
     celebrate(`Lyd-Løven er beseiret! 🦁🏆`);
+    speak(ellieEncouragement.bossSlay[Math.floor(Math.random() * ellieEncouragement.bossSlay.length)]);
     createConfetti();
     playSfx('levelup');
 }
